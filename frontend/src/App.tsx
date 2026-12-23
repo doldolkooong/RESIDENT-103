@@ -1,4 +1,6 @@
-﻿import { GameLayoutPreview } from '@/pages/dev/GameLayoutPreview';
+﻿import { TitlePage } from '@/pages/game/TitlePage';
+import { GameEntryPage } from '@/pages/game/GameEntryPage';
+import { GameLayoutPreview } from '@/pages/dev/GameLayoutPreview';
 import { DesignSystemPage } from '@/pages/dev/DesignSystemPage';
 import { useQuery } from '@tanstack/react-query';
 import { Link, Route, Routes } from 'react-router-dom';
@@ -31,7 +33,7 @@ function Home() {
       <button onClick={() => setOverlay('none')}>닫기 테스트</button>
 
       <p>
-        <Link to="/game">게임 화면 이동 테스트</Link>
+        <Link to="/dev/health/game">게임 화면 이동 테스트</Link>
       </p>
     </main>
   );
@@ -40,10 +42,15 @@ function Home() {
 export default function App() {
   return (
     <Routes>
+      <Route path="/title" element={<TitlePage />} />
+      <Route path="/game/:sessionId" element={<GameEntryPage />} />
       {import.meta.env.DEV && <Route path="/dev/game-layout" element={<GameLayoutPreview />} />}
       {import.meta.env.DEV && <Route path="/dev/ui" element={<DesignSystemPage />} />}
-      <Route path="/" element={<Home />} />
-      <Route path="/game" element={<Link to="/">타이틀로 돌아가기</Link>} />
+      <Route path="/" element={<TitlePage />} />
+      {import.meta.env.DEV && <Route path="/dev/health" element={<Home />} />}
+      {import.meta.env.DEV && (
+        <Route path="/dev/health/game" element={<Link to="/dev/health">타이틀로 돌아가기</Link>} />
+      )}
       <Route path="*" element={<Link to="/">잘못된 경로입니다. 돌아가기</Link>} />
     </Routes>
   );

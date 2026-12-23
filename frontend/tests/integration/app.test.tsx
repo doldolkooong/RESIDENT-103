@@ -15,7 +15,7 @@ vi.mock('@/services/api/health', () => ({
 beforeEach(() => {
   useGameStore.getState().reset();
 
-  window.history.replaceState({}, '', '/');
+  window.history.replaceState({}, '', '/dev/health');
 
   vi.mocked(getHealth).mockReset();
   vi.mocked(getHealth).mockResolvedValue({
@@ -41,7 +41,7 @@ function renderAt(path: string) {
 }
 
 describe('Application Integration', () => {
-  it('renders the home page with application providers', async () => {
+  it('renders the development health page with application providers', async () => {
     render(
       <AppProviders>
         <App />
@@ -56,7 +56,7 @@ describe('Application Integration', () => {
   it('opens and closes the relationship overlay', async () => {
     const user = userEvent.setup();
 
-    renderAt('/');
+    renderAt('/dev/health');
 
     await user.click(screen.getByRole('button', { name: '관계도 열기 테스트' }));
 
@@ -67,10 +67,10 @@ describe('Application Integration', () => {
     expect(screen.getByText('Overlay: none')).toBeInTheDocument();
   });
 
-  it('navigates between title and game pages', async () => {
+  it('navigates between development test pages', async () => {
     const user = userEvent.setup();
 
-    renderAt('/');
+    renderAt('/dev/health');
 
     await user.click(screen.getByRole('link', { name: '게임 화면 이동 테스트' }));
 
@@ -92,7 +92,7 @@ describe('Application Integration', () => {
   it('displays loading and API error states', async () => {
     vi.mocked(getHealth).mockRejectedValue(new Error('API unavailable'));
 
-    renderAt('/');
+    renderAt('/dev/health');
 
     expect(screen.getByText('API Status: Loading')).toBeInTheDocument();
 
