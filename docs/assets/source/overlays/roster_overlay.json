@@ -1,0 +1,44 @@
+{
+  "image_size": [
+    1055,
+    1491
+  ],
+  "player_alias": {
+    "evidence_ids": [
+      "E04",
+      "E08"
+    ],
+    "center_px": [
+      654,
+      974
+    ],
+    "center_normalized": [
+      0.6199052132701421,
+      0.653252850435949
+    ],
+    "font_size_px": 43,
+    "text_align": "center",
+    "vertical_align": "middle",
+    "text_color": "#2A2B2C"
+  },
+  "rows": {
+    "E04": {
+      "201": "최정숙",
+      "202": "박도현",
+      "203": "이서윤",
+      "204": "{player_alias}",
+      "205": "공실"
+    },
+    "E08": {
+      "201": "최정숙",
+      "202": "박도현",
+      "203": "이서윤",
+      "204": "{player_alias}"
+    }
+  },
+  "files": {
+    "E04": "evidence/e04.png",
+    "E08": "evidence/e08.png"
+  },
+  "path_base": "assets_root"
+}

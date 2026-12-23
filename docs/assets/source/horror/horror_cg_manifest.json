@@ -1,0 +1,88 @@
+{
+  "scenario_version": "1.1",
+  "assets": [
+    {
+      "id": "H02",
+      "file": "horror/cg_h02.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "generated_sheet_crop"
+    },
+    {
+      "id": "H05",
+      "file": "horror/cg_h05.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "generated_sheet_crop"
+    },
+    {
+      "id": "H07",
+      "file": "horror/cg_h07.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "generated_sheet_crop"
+    },
+    {
+      "id": "H09",
+      "file": "horror/cg_h09.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "generated_sheet_crop"
+    },
+    {
+      "id": "H10",
+      "file": "horror/cg_h10.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "existing_master_derivative"
+    },
+    {
+      "id": "H12",
+      "file": "horror/cg_h12.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "existing_master_derivative"
+    },
+    {
+      "id": "H13",
+      "file": "horror/cg_h13.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "existing_master_derivative"
+    },
+    {
+      "id": "H15",
+      "file": "horror/cg_h15.png",
+      "resolution": [
+        1672,
+        940
+      ],
+      "method": "existing_master_derivative"
+    }
+  ],
+  "runtime_notes": {
+    "H02": "조명 지연 및 통신 잔상은 별도 효과",
+    "H05": "식기 소리는 별도 음향",
+    "H07": "E12 팝업 사용",
+    "H09": "유진의 음성은 별도 재생",
+    "H10": "E24 확인, 정상 조명",
+    "H12": "3표 성립 후 NPC 기억 손상; CCTV E15 별도",
+    "H13": "잠금 상태는 상태 엔진으로 제어",
+    "H15": "실시간 제한 없음; 초침 음향 별도"
+  },
+  "path_base": "assets_root"
+}

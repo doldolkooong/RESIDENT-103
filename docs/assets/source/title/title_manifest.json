@@ -1,0 +1,37 @@
+{
+  "project": "RESIDENT-103",
+  "scenario_version": "1.1",
+  "assets": [
+    {
+      "id": "title01",
+      "file": "title/title01.png",
+      "role": "P00 title background",
+      "size": [
+        1920,
+        1080
+      ],
+      "notes": "UI text and window light-off transition implemented separately; visible lit window count requires verification against P00."
+    },
+    {
+      "id": "title02",
+      "file": "title/title02.png",
+      "role": "portrait promotional poster",
+      "size": [
+        1080,
+        1620
+      ],
+      "notes": "Uses existing L07 master; tagline added for marketing."
+    },
+    {
+      "id": "title03",
+      "file": "title/title03.png",
+      "role": "landscape promotional banner",
+      "size": [
+        1920,
+        1080
+      ],
+      "notes": "Uses title background with typeset title and promotional tagline."
+    }
+  ],
+  "path_base": "assets_root"
+}

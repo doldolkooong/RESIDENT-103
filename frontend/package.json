@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "assets:import": "node scripts/import-assets.mjs",
+    "assets:generate": "node scripts/generate-assets.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
@@ -39,6 +41,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.5"
