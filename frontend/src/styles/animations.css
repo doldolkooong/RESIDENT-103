@@ -1,0 +1,51 @@
+﻿@keyframes r103-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes r103-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes r103-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.r103-fade-in {
+  animation: r103-fade-in var(--r103-duration-scene) var(--r103-easing) both;
+}
+
+.r103-fade-out {
+  animation: r103-fade-out var(--r103-duration-scene) var(--r103-easing) both;
+}
+
+.r103-panel-enter {
+  animation: r103-panel-enter var(--r103-duration-normal) var(--r103-easing) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r103-fade-in,
+  .r103-fade-out,
+  .r103-panel-enter {
+    animation: none;
+  }
+}
