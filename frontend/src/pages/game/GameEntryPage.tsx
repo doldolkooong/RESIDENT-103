@@ -1,4 +1,5 @@
-﻿import { useQuery } from '@tanstack/react-query';
+﻿import { OpeningCinematic } from '@/components/cinematic/OpeningCinematic';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 
 import { GameLayout } from '@/components/game';
@@ -49,15 +50,22 @@ export function GameEntryPage() {
   const state = session.data;
 
   return (
-    <GameLayout
-      chapterId={state.chapter.id}
-      chapterTitle={state.chapter.title}
-      gameTime={state.game_time}
-      locationName={state.location.name}
-      backgroundAssetId={state.location.background_asset_id}
-      overlayContent={{
-        pause: <Link to="/title">타이틀로 돌아가기</Link>,
-      }}
-    />
+    <OpeningCinematic
+      key={`${state.session_id}:${state.scenario_version}`}
+      sessionId={state.session_id}
+      scenarioVersion={state.scenario_version}
+      revision={state.revision}
+    >
+      <GameLayout
+        chapterId={state.chapter.id}
+        chapterTitle={state.chapter.title}
+        gameTime={state.game_time}
+        locationName={state.location.name}
+        backgroundAssetId={state.location.background_asset_id}
+        overlayContent={{
+          pause: <Link to="/title">타이틀로 돌아가기</Link>,
+        }}
+      />
+    </OpeningCinematic>
   );
 }
