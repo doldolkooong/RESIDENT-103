@@ -67,3 +67,11 @@ temp/
 *.tfstate.*
 *.tfvars
 !*.example.tfvars
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+.pytest_cache/
+.coverage
+htmlcov/
