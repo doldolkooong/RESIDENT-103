@@ -1,0 +1,116 @@
+﻿.r103-title-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 88%) 0%,
+    rgb(0 0 0 / 65%) 30%,
+    rgb(0 0 0 / 15%) 70%,
+    transparent 100%
+  );
+}
+
+.r103-title-content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 7%;
+  width: 65%;
+  transform: translateY(-50%);
+}
+
+.r103-title-caption {
+  margin-bottom: 20px;
+  color: var(--r103-accent);
+  font-family: var(--r103-font-hud);
+  font-size: 14px;
+  letter-spacing: 5px;
+}
+
+.r103-title-heading {
+  font-family: var(--r103-font-display);
+  font-size: clamp(28px, 4.5vw, 76px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 24px rgb(0 0 0 / 65%);
+}
+
+.r103-title-subtitle {
+  margin-top: 16px;
+  color: var(--r103-text-muted);
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.r103-title-menu {
+  display: grid;
+  gap: 12px;
+  width: min(270px, 100%);
+  margin-top: clamp(20px, 4vw, 64px);
+}
+
+.r103-title-menu .r103-button {
+  justify-content: flex-start;
+  min-height: 48px;
+  padding-left: 24px;
+}
+
+.r103-title-menu .r103-button--secondary {
+  background: rgb(0 0 0 / 60%);
+}
+
+.r103-title-footer {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 4%;
+  left: 7%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-xs);
+}
+
+.r103-title-form {
+  display: grid;
+  gap: var(--r103-space-4);
+}
+
+.r103-title-hint {
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-xs);
+}
+
+.r103-save-card {
+  display: grid;
+  justify-content: start;
+  gap: 4px;
+  padding: 16px;
+  text-align: left;
+}
+
+.r103-save-card span {
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-xs);
+}
+
+@media (max-width: 900px), (max-height: 650px) {
+  .r103-title-caption {
+    margin-bottom: 8px;
+  }
+
+  .r103-title-menu {
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .r103-title-menu .r103-button {
+    min-height: 36px;
+    padding-block: 5px;
+  }
+}
