@@ -1,14 +1,17 @@
-﻿import { useRef } from 'react';
+﻿import { useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 
 import { GameLayout } from './GameLayout';
 import { SceneHotspot } from './SceneHotspot';
+import { EvidenceViewer } from './EvidenceViewer';
+
 import { MOVE_HOTSPOTS } from './explorationHotspots';
+import { EVIDENCE_HOTSPOTS } from './evidenceHotspots';
 
 import { GameApiError, getGameApi } from '@/services/api/game';
 
-import type { GameState, GameActionRequest } from '@/types/game';
+import type { GameState, GameActionRequest, GameAction } from '@/types/game';
 
 import '@/styles/exploration.css';
 
@@ -18,12 +21,16 @@ interface ExplorationSceneProps {
 
 export function ExplorationScene({ state }: ExplorationSceneProps) {
   const queryClient = useQueryClient();
-
   const requestLock = useRef(false);
+
+  const [selected, setSelected] = useState<{
+    id: string;
+    newlyAcquired: boolean;
+  } | null>(null);
 
   const sessionKey = ['game', 'session', state.session_id];
 
-  const movement = useMutation({
+  const actionMutation = useMutation({
     retry: false,
 
     mutationFn: async (request: GameActionRequest) => {
@@ -37,11 +44,21 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
       return api.performAction(state.session_id, request);
     },
 
-    onSuccess: ({ state: nextState }) => {
-      // 이전 응답이 최신 게임 상태를 덮어쓰지 않도록 한다.
-      queryClient.setQueryData<GameState>(sessionKey, (current) =>
-        current && current.revision > nextState.revision ? current : nextState,
+    onSuccess: ({ state: nextState }, request) => {
+      const current = queryClient.setQueryData<GameState>(sessionKey, (previous) =>
+        previous && previous.revision > nextState.revision ? previous : nextState,
       );
+
+      if (
+        request.action.type === 'inspect' &&
+        current?.location.id === state.location.id &&
+        current.evidence.some((item) => item.evidence_id === request.action.target_id)
+      ) {
+        setSelected({
+          id: request.action.target_id,
+          newlyAcquired: true,
+        });
+      }
 
       void queryClient.invalidateQueries({
         queryKey: ['game', 'sessions'],
@@ -49,7 +66,6 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
     },
 
     onError: async () => {
-      // Revision 충돌 또는 응답 유실 시 서버 상태를 재조회한다.
       await queryClient.invalidateQueries({
         queryKey: sessionKey,
         exact: true,
@@ -61,74 +77,137 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
     },
   });
 
-  function move(targetId: string) {
-    if (requestLock.current || movement.isPending) {
+  function perform(action: GameAction) {
+    if (requestLock.current || actionMutation.isPending) {
       return;
     }
 
     const allowed = state.available_actions.some(
-      (action) => action.type === 'move' && action.target_id === targetId,
+      (item) => item.type === action.type && item.target_id === action.target_id,
     );
 
     if (!allowed) return;
 
     requestLock.current = true;
 
-    movement.mutate({
+    actionMutation.mutate({
       request_id: crypto.randomUUID(),
       expected_revision: state.revision,
+      action,
+    });
+  }
 
-      action: {
-        type: 'move',
-        target_id: targetId,
-      },
+  function inspect(evidenceId: string) {
+    if (requestLock.current || actionMutation.isPending) {
+      return;
+    }
+
+    const collected = state.evidence.find((item) => item.evidence_id === evidenceId);
+
+    if (collected) {
+      setSelected({
+        id: evidenceId,
+        newlyAcquired: false,
+      });
+
+      return;
+    }
+
+    perform({
+      type: 'inspect',
+      target_id: evidenceId,
     });
   }
 
   const moveActions = state.available_actions.filter((action) => action.type === 'move');
 
-  const hotspots = MOVE_HOTSPOTS[state.location.background_asset_id];
+  const backgroundId = state.location.background_asset_id;
+
+  const moveHotspots = MOVE_HOTSPOTS[backgroundId];
+
+  const evidenceHotspots = EVIDENCE_HOTSPOTS[backgroundId] ?? [];
+
+  const selectedEvidence = state.evidence.find((item) => item.evidence_id === selected?.id);
 
   return (
-    <GameLayout
-      chapterId={state.chapter.id}
-      chapterTitle={state.chapter.title}
-      gameTime={state.game_time}
-      locationName={state.location.name}
-      backgroundAssetId={state.location.background_asset_id}
-      overlayContent={{
-        pause: <Link to="/title">타이틀로 돌아가기</Link>,
-      }}
-    >
-      {moveActions.map((action) => {
-        const bounds = hotspots?.[action.target_id];
+    <>
+      <GameLayout
+        chapterId={state.chapter.id}
+        chapterTitle={state.chapter.title}
+        gameTime={state.game_time}
+        locationName={state.location.name}
+        backgroundAssetId={backgroundId}
+        overlayContent={{
+          pause: <Link to="/title">타이틀로 돌아가기</Link>,
+        }}
+      >
+        {moveActions.map((action) => {
+          const bounds = moveHotspots?.[action.target_id];
 
-        if (!bounds) return null;
+          if (!bounds) return null;
 
-        return (
-          <SceneHotspot
-            key={action.target_id}
-            label={action.label}
-            {...bounds}
-            disabled={movement.isPending}
-            onClick={() => move(action.target_id)}
-          />
-        );
-      })}
+          return (
+            <SceneHotspot
+              key={action.target_id}
+              label={action.label}
+              {...bounds}
+              disabled={actionMutation.isPending}
+              onClick={() =>
+                perform({
+                  type: 'move',
+                  target_id: action.target_id,
+                })
+              }
+            />
+          );
+        })}
 
-      {movement.isPending && (
-        <p className="r103-exploration-feedback" role="status">
-          이동 중...
-        </p>
+        {evidenceHotspots.map(({ evidenceId, ...bounds }) => {
+          const available = state.available_actions.find(
+            (action) => action.type === 'inspect' && action.target_id === evidenceId,
+          );
+
+          const collected = state.evidence.find((item) => item.evidence_id === evidenceId);
+
+          if (!available && !collected) return null;
+
+          return (
+            <SceneHotspot
+              key={evidenceId}
+              kind="inspect"
+              label={collected?.title ?? available?.label ?? evidenceId}
+              {...bounds}
+              disabled={actionMutation.isPending}
+              onClick={() => inspect(evidenceId)}
+            />
+          );
+        })}
+
+        {actionMutation.isPending && (
+          <p className="r103-exploration-feedback" role="status">
+            {actionMutation.variables?.action.type === 'inspect' ? '증거 조사 중...' : '이동 중...'}
+          </p>
+        )}
+
+        {actionMutation.isError && (
+          <p className="r103-exploration-feedback r103-exploration-error" role="alert">
+            {actionMutation.error instanceof GameApiError
+              ? actionMutation.error.message
+              : actionMutation.variables?.action.type === 'inspect'
+                ? '증거 조사에 실패했습니다. 다시 시도해 주세요.'
+                : '이동에 실패했습니다. 다시 시도해 주세요.'}
+          </p>
+        )}
+      </GameLayout>
+
+      {selected && selectedEvidence && (
+        <EvidenceViewer
+          key={selectedEvidence.evidence_id}
+          evidence={selectedEvidence}
+          newlyAcquired={selected.newlyAcquired}
+          onClose={() => setSelected(null)}
+        />
       )}
-
-      {movement.isError && (
-        <p className="r103-exploration-feedback r103-exploration-error" role="alert">
-          {movement.error instanceof GameApiError
-            ? movement.error.message
-            : '이동에 실패했습니다. 다시 시도해 주세요.'}
-        </p>
-      )}
-    </GameLayout>
+    </>
   );
 }

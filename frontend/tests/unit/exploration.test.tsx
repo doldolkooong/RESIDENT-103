@@ -118,7 +118,7 @@ beforeEach(() => {
 });
 
 describe('Exploration Scene', () => {
-  it('renders only available movement actions', () => {
+  it('renders available movement and inspection actions', () => {
     renderScene();
 
     expect(
@@ -128,10 +128,10 @@ describe('Exploration Scene', () => {
     ).toBeVisible();
 
     expect(
-      screen.queryByRole('button', {
+      screen.getByRole('button', {
         name: '임대차계약서',
       }),
-    ).not.toBeInTheDocument();
+    ).toBeVisible();
 
     expect(
       screen.queryByRole('button', {
