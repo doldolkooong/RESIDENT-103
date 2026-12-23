@@ -1,4 +1,5 @@
-﻿import { useRef, useState } from 'react';
+﻿import { NpcDialogueScene } from './NpcDialogueScene';
+import { useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 
@@ -129,6 +130,20 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
 
   const selectedEvidence = state.evidence.find((item) => item.evidence_id === selected?.id);
 
+  const pendingEvent = state.pending_events[0];
+
+  if (
+    pendingEvent?.type === 'dialogue_started' &&
+    pendingEvent.payload.scene_id === 'P03' &&
+    pendingEvent.payload.npc_id === 'NPC04'
+  ) {
+    return <NpcDialogueScene key={pendingEvent.event_id} state={state} event={pendingEvent} />;
+  }
+
+  const contactActions = state.available_actions.filter(
+    (action) => action.type === 'interact' && action.target_id.startsWith('first_contact_'),
+  );
+
   return (
     <>
       <GameLayout
@@ -141,6 +156,27 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
           pause: <Link to="/title">타이틀로 돌아가기</Link>,
         }}
       >
+        {contactActions.length > 0 && (
+          <section className="r103-npc-contacts" aria-label="현관 상호작용">
+            {contactActions.map((action) => (
+              <button
+                key={action.target_id}
+                type="button"
+                className="r103-npc-contact-button"
+                disabled={actionMutation.isPending}
+                onClick={() =>
+                  perform({
+                    type: 'interact',
+                    target_id: action.target_id,
+                  })
+                }
+              >
+                {action.label}
+              </button>
+            ))}
+          </section>
+        )}
+
         {moveActions.map((action) => {
           const bounds = moveHotspots?.[action.target_id];
 
