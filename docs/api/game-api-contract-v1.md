@@ -464,3 +464,40 @@ Later milestones:
 - OpenAI NPC dialogue
 - 실제 인증 및 권한 검증
 - 정식 OpenAPI Schema
+
+## 21. Adapter Implementation Decisions
+
+- GameApi 인터페이스는 총 11개 메서드를 제공한다.
+- 목록 조회 API의 data는 해당 DTO 배열이다.
+- 기존 Axios baseURL /api와 Adapter 경로 /v1을 결합한다.
+- 요청 및 응답은 Zod 스키마로 검증한다.
+- GameApi Factory는 환경변수에 따라 구현체를 선택한다.
+- Singleton과 Dynamic Import를 사용한다.
+- 초기화 실패 시 재시도를 허용한다.
+- Real API 실패 시 Mock API로 자동 전환하지 않는다.
+- 체크포인트 생성은 게임 revision을 증가시키지 않는다.
+- 체크포인트 복원은 게임 및 수사 기록 revision을 증가시킨다.
+- 수사 관계도 저장은 독립적인 revision을 사용한다.
+- Mock 저장소는 LocalStorage 기반 개발용 구현이다.
+- 동일 요청의 재시도는 최초 처리 결과를 반환한다.
+- 클라이언트는 이전 revision 응답으로 최신 상태를 덮어쓰지 않는다.
+
+## 22. Additional Adapter Errors
+
+| Code | Meaning |
+| --- | --- |
+| UNAUTHORIZED | 인증 필요 |
+| STORAGE_ERROR | 로컬 저장소 접근 또는 기록 실패 |
+| NETWORK_ERROR | 서버 연결 실패 |
+| INVALID_RESPONSE | API 응답 스키마 불일치 |
+| HTTP_ERROR | 공통 오류 Envelope를 따르지 않는 HTTP 오류 |
+
+## 23. Remaining Limitations
+
+- 실제 FastAPI 게임 Endpoint는 후속 구현 대상이다.
+- 실제 인증 및 세션 소유권 검증은 미구현이다.
+- Mock 저장소의 다중 탭 동시 수정은 지원하지 않는다.
+- 요청 처리 기록 및 저장 공간의 장기적인 관리는 별도로 구현한다.
+- 출시 빌드에서는 Mock 시나리오 및 스포일러 에셋 노출을 방지해야 한다.
+- CH01 이후의 게임 진행은 후속 마일스톤에서 구현한다.
+
