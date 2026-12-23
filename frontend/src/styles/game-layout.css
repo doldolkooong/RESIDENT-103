@@ -1,0 +1,239 @@
+﻿.r103-game-viewport {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #080908;
+}
+
+.r103-game-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--r103-bg);
+}
+
+.r103-scene-background {
+  position: absolute;
+  inset: 0;
+  z-index: var(--r103-z-background);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.r103-scene-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.r103-scene-image--enter {
+  animation: r103-fade-in var(--r103-duration-scene) var(--r103-easing) both;
+}
+
+.r103-scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 45%),
+    transparent 25%,
+    transparent 70%,
+    rgb(0 0 0 / 55%)
+  );
+}
+
+.r103-scene-status {
+  position: absolute;
+  inset: 0;
+  z-index: var(--r103-z-hotspot);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--r103-space-3);
+  padding: var(--r103-space-5);
+  text-align: center;
+  background: rgb(0 0 0 / 35%);
+}
+
+.r103-game-topbar {
+  position: absolute;
+  z-index: var(--r103-z-hud);
+  top: clamp(12px, 2vw, 32px);
+  left: clamp(12px, 2vw, 32px);
+  right: clamp(12px, 2vw, 32px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.r103-hud-panel {
+  display: grid;
+  gap: 4px;
+  padding: 10px 16px;
+  border-left: 2px solid var(--r103-accent);
+  background: rgb(16 18 17 / 88%);
+}
+
+.r103-hud-label {
+  color: var(--r103-accent);
+  font-family: var(--r103-font-hud);
+  font-size: var(--r103-text-xs);
+  letter-spacing: 2px;
+}
+
+.r103-hud-chapter {
+  font-family: var(--r103-font-display);
+  font-size: clamp(16px, 1.6vw, 26px);
+  font-weight: 500;
+}
+
+.r103-hud-clock {
+  text-align: right;
+  border-left: none;
+  border-right: 2px solid var(--r103-accent);
+}
+
+.r103-hud-time {
+  font-family: var(--r103-font-hud);
+  font-size: clamp(22px, 2.5vw, 36px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.r103-hud-location {
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-sm);
+}
+
+.r103-game-bottom {
+  position: absolute;
+  z-index: var(--r103-z-hud);
+  bottom: clamp(12px, 2vw, 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--r103-space-1);
+  padding: 6px;
+  border: 1px solid var(--r103-border);
+  background: rgb(16 18 17 / 92%);
+}
+
+.r103-hud-button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 80px;
+  padding: 8px 12px;
+  font-size: var(--r103-text-xs);
+  white-space: nowrap;
+}
+
+.r103-hud-button svg {
+  color: var(--r103-accent);
+}
+
+.r103-hud-button kbd {
+  color: var(--r103-text-muted);
+  font-family: var(--r103-font-hud);
+  font-size: 11px;
+}
+
+.r103-stage-content {
+  position: absolute;
+  inset: 0;
+  z-index: var(--r103-z-hotspot);
+  pointer-events: none;
+}
+
+.r103-stage-content > * {
+  pointer-events: auto;
+}
+
+.r103-layout-preview-controls {
+  position: absolute;
+  bottom: clamp(100px, 10vw, 150px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--r103-panel);
+}
+
+@media (max-width: 900px) {
+  .r103-hud-button {
+    min-width: 54px;
+    padding: 6px 8px;
+  }
+
+  .r103-hud-location {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r103-scene-image--enter {
+    animation: none;
+  }
+}
+
+.r103-hotspot {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.r103-hotspot-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 60%);
+  color: #e6e0d4;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 1;
+  pointer-events: none;
+  transition:
+    background var(--r103-duration-fast),
+    color var(--r103-duration-fast),
+    border-color var(--r103-duration-fast);
+}
+
+.r103-hotspot:hover .r103-hotspot-label,
+.r103-hotspot:focus-visible .r103-hotspot-label {
+  background: rgb(0 0 0 / 90%);
+  border-color: var(--r103-accent);
+  color: var(--r103-accent);
+}
+
+.r103-hotspot:disabled {
+  visibility: hidden;
+}
+
+.r103-game-stage:has(.r103-scene-status) .r103-hotspot {
+  visibility: hidden;
+}
+
+.r103-game-stage:has(.r103-scene-image--enter[src*='fallback.svg']) .r103-hotspot {
+  visibility: hidden;
+}

@@ -1,4 +1,5 @@
-﻿import { DesignSystemPage } from '@/pages/dev/DesignSystemPage';
+﻿import { GameLayoutPreview } from '@/pages/dev/GameLayoutPreview';
+import { DesignSystemPage } from '@/pages/dev/DesignSystemPage';
 import { useQuery } from '@tanstack/react-query';
 import { Link, Route, Routes } from 'react-router-dom';
 import { getHealth } from '@/services/api/health';
@@ -39,6 +40,7 @@ function Home() {
 export default function App() {
   return (
     <Routes>
+      {import.meta.env.DEV && <Route path="/dev/game-layout" element={<GameLayoutPreview />} />}
       {import.meta.env.DEV && <Route path="/dev/ui" element={<DesignSystemPage />} />}
       <Route path="/" element={<Home />} />
       <Route path="/game" element={<Link to="/">타이틀로 돌아가기</Link>} />
