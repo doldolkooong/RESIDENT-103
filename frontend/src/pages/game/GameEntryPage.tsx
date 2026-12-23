@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 
-import { GameLayout } from '@/components/game';
+import { ExplorationScene } from '@/components/game/ExplorationScene';
 import { GameButton, GameLoader } from '@/components/ui';
 import { getGameApi } from '@/services/api/game';
 
@@ -33,7 +33,7 @@ export function GameEntryPage() {
     );
   }
 
-  if (session.isError || !session.data) {
+  if (!session.data) {
     return (
       <main className="r103-game-viewport">
         <section className="r103-panel r103-title-form">
@@ -56,16 +56,7 @@ export function GameEntryPage() {
       scenarioVersion={state.scenario_version}
       revision={state.revision}
     >
-      <GameLayout
-        chapterId={state.chapter.id}
-        chapterTitle={state.chapter.title}
-        gameTime={state.game_time}
-        locationName={state.location.name}
-        backgroundAssetId={state.location.background_asset_id}
-        overlayContent={{
-          pause: <Link to="/title">타이틀로 돌아가기</Link>,
-        }}
-      />
+      <ExplorationScene state={state} />
     </OpeningCinematic>
   );
 }
