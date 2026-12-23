@@ -1,0 +1,121 @@
+﻿.r103-cinematic-advance {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.r103-cinematic-advance:focus-visible {
+  outline: 1px solid var(--r103-accent);
+  outline-offset: -4px;
+}
+
+.r103-cinematic-caption {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  left: 6%;
+  z-index: 21;
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 32px);
+  border-top: 1px solid rgb(196 174 125 / 45%);
+  background: rgb(0 0 0 / 85%);
+  pointer-events: none;
+}
+
+.r103-cinematic-speaker {
+  color: var(--r103-accent);
+  font-size: clamp(13px, 1.2vw, 18px);
+  letter-spacing: 1px;
+}
+
+.r103-cinematic-text {
+  min-height: 3em;
+  color: var(--r103-text);
+  font-size: clamp(16px, 1.6vw, 26px);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.r103-cinematic-time {
+  color: var(--r103-text-muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.r103-cinematic-hint {
+  color: var(--r103-text-muted);
+  font-size: clamp(11px, 0.9vw, 14px);
+  text-align: right;
+}
+
+.r103-cinematic-controls {
+  position: absolute;
+  z-index: 30;
+  top: 4%;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 8px;
+  background: rgb(0 0 0 / 60%);
+}
+
+.r103-cinematic-progress {
+  color: var(--r103-text-muted);
+  font-family: var(--r103-font-hud);
+  font-size: 13px;
+}
+
+.r103-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.r103-cinematic-window-out {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: none;
+  pointer-events: none;
+  clip-path: polygon(62.7% 18.1%, 66.8% 14.3%, 66.8% 20.6%, 62.7% 24%);
+  background: rgb(0 0 0 / 45%);
+  backdrop-filter: brightness(0.22) saturate(0.3);
+  opacity: 0;
+}
+
+.r103-game-stage:has(.r103-scene-image--enter:not([src*='fallback.svg']))
+  > .r103-cinematic-window-out {
+  display: block;
+  animation: r103-window-out 1200ms 800ms ease-in-out forwards;
+}
+
+@keyframes r103-window-out {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r103-game-stage:has(.r103-scene-image--enter) > .r103-cinematic-window-out {
+    animation: none;
+    opacity: 1;
+  }
+}

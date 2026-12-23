@@ -1,4 +1,5 @@
-﻿import { TitlePage } from '@/pages/game/TitlePage';
+﻿import { CinematicPreview } from '@/pages/dev/CinematicPreview';
+import { TitlePage } from '@/pages/game/TitlePage';
 import { GameEntryPage } from '@/pages/game/GameEntryPage';
 import { GameLayoutPreview } from '@/pages/dev/GameLayoutPreview';
 import { DesignSystemPage } from '@/pages/dev/DesignSystemPage';
@@ -42,6 +43,7 @@ function Home() {
 export default function App() {
   return (
     <Routes>
+      {import.meta.env.DEV && <Route path="/dev/cinematic" element={<CinematicPreview />} />}
       <Route path="/title" element={<TitlePage />} />
       <Route path="/game/:sessionId" element={<GameEntryPage />} />
       {import.meta.env.DEV && <Route path="/dev/game-layout" element={<GameLayoutPreview />} />}

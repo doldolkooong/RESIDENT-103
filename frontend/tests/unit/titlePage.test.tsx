@@ -107,6 +107,13 @@ describe('Title Page', () => {
 
     clickButton('입주 시작');
 
+    // Complete opening cinematic
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: '건너뛰기',
+      }),
+    );
+
     expect(await screen.findByRole('heading', { name: '프롤로그' })).toBeVisible();
 
     const sessions = await api.listSessions();
@@ -135,6 +142,13 @@ describe('Title Page', () => {
     fireEvent.click(
       await screen.findByRole('button', {
         name: /저장 테스트/,
+      }),
+    );
+
+    // Complete opening cinematic
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: '건너뛰기',
       }),
     );
 
@@ -173,6 +187,13 @@ describe('Game Entry Page', () => {
     });
 
     renderPage(`/game/${session.session_id}`);
+
+    // Complete opening cinematic
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: '건너뛰기',
+      }),
+    );
 
     expect(await screen.findByRole('heading', { name: '프롤로그' })).toBeVisible();
 

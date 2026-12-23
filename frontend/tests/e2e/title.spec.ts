@@ -38,6 +38,14 @@ test('creates a new game session', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/game\/[a-f0-9-]+$/);
 
+  // Complete opening cinematic
+  await page
+    .getByRole('button', {
+      name: '건너뛰기',
+      exact: true,
+    })
+    .click();
+
   await expect(page.getByRole('heading', { name: '프롤로그' })).toBeVisible();
 
   await expect(page.getByText('20:00', { exact: true })).toBeVisible();
@@ -75,6 +83,14 @@ test('resumes a previously created session', async ({ page }) => {
     .click();
 
   await expect(page).toHaveURL(/\/game\/[a-f0-9-]+$/);
+
+  // Complete opening cinematic
+  await page
+    .getByRole('button', {
+      name: '건너뛰기',
+      exact: true,
+    })
+    .click();
 
   const sessionUrl = page.url();
 
