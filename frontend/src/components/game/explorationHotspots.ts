@@ -27,7 +27,7 @@ export const MOVE_HOTSPOTS: Partial<Record<string, Partial<Record<string, Hotspo
       x: 36,
       y: 10,
       width: 32,
-      height: 78,
+      height: 60,
     },
   },
 

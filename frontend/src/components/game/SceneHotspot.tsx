@@ -1,4 +1,4 @@
-﻿import { DoorOpen } from 'lucide-react';
+﻿import { DoorOpen, Search } from 'lucide-react';
 
 interface SceneHotspotProps {
   label: string;
@@ -8,6 +8,7 @@ interface SceneHotspotProps {
   height: number;
   onClick: () => void;
   disabled?: boolean;
+  kind?: 'move' | 'inspect';
 }
 
 export function SceneHotspot({
@@ -18,6 +19,7 @@ export function SceneHotspot({
   height,
   onClick,
   disabled = false,
+  kind = 'move',
 }: SceneHotspotProps) {
   return (
     <button
@@ -34,7 +36,11 @@ export function SceneHotspot({
       }}
     >
       <span className="r103-hotspot-label" aria-hidden="true">
-        <DoorOpen size={16} aria-hidden="true" />
+        {kind === 'inspect' ? (
+          <Search size={16} aria-hidden="true" />
+        ) : (
+          <DoorOpen size={16} aria-hidden="true" />
+        )}
         {label}
       </span>
     </button>
