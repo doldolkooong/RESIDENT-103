@@ -1,0 +1,215 @@
+﻿.r103-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--r103-space-2);
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--r103-environment);
+  border-radius: var(--r103-radius-sm);
+  background: transparent;
+  color: var(--r103-text);
+  transition:
+    background var(--r103-duration-fast),
+    border-color var(--r103-duration-fast),
+    color var(--r103-duration-fast);
+}
+
+.r103-button:hover:not(:disabled) {
+  border-color: var(--r103-accent);
+  background: rgb(196 174 125 / 10%);
+}
+
+.r103-button--primary {
+  border-color: var(--r103-accent);
+  background: var(--r103-accent);
+  color: var(--r103-bg);
+}
+
+.r103-button--primary:hover:not(:disabled) {
+  background: #d8c69e;
+}
+
+.r103-button--danger {
+  border-color: var(--r103-danger);
+  color: var(--r103-danger);
+}
+
+.r103-button--ghost {
+  border-color: transparent;
+}
+
+.r103-button:disabled {
+  opacity: 0.4;
+}
+
+.r103-button--block {
+  width: 100%;
+}
+
+.r103-field {
+  display: grid;
+  gap: var(--r103-space-2);
+}
+
+.r103-label {
+  color: var(--r103-text);
+  font-size: var(--r103-text-sm);
+}
+
+.r103-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--r103-environment);
+  border-radius: var(--r103-radius-sm);
+  background: var(--r103-bg);
+  color: var(--r103-text);
+}
+
+.r103-input:focus {
+  border-color: var(--r103-accent);
+}
+
+.r103-input[aria-invalid='true'] {
+  border-color: var(--r103-danger);
+}
+
+.r103-input::placeholder {
+  color: var(--r103-text-muted);
+}
+
+.r103-field-hint {
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-xs);
+}
+
+.r103-field-error {
+  color: var(--r103-danger);
+  font-size: var(--r103-text-sm);
+}
+
+.r103-panel {
+  padding: var(--r103-space-5);
+  border: 1px solid var(--r103-border);
+  border-radius: var(--r103-radius-md);
+  background: var(--r103-panel);
+}
+
+.r103-panel-heading {
+  margin-bottom: var(--r103-space-4);
+  color: var(--r103-accent);
+  font-size: var(--r103-text-lg);
+  font-weight: 500;
+}
+
+.r103-modal {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+  padding: var(--r103-space-6);
+  border: 1px solid var(--r103-environment);
+  border-radius: var(--r103-radius-md);
+  background: var(--r103-surface);
+  color: var(--r103-text);
+}
+
+.r103-modal::backdrop {
+  background: var(--r103-overlay);
+}
+
+.r103-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r103-space-4);
+  margin-bottom: var(--r103-space-4);
+}
+
+.r103-modal-title {
+  font-family: var(--r103-font-display);
+  font-size: var(--r103-text-xl);
+}
+
+.r103-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.r103-tooltip {
+  position: absolute;
+  z-index: var(--r103-z-overlay);
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: min(240px, 70vw);
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  border: 1px solid var(--r103-border);
+  background: var(--r103-surface);
+  color: var(--r103-text);
+  font-size: var(--r103-text-xs);
+}
+
+.r103-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r103-space-3);
+  color: var(--r103-text-muted);
+}
+
+.r103-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--r103-border);
+  border-top-color: var(--r103-accent);
+  border-radius: 50%;
+  animation: r103-spin 900ms linear infinite;
+}
+
+@keyframes r103-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r103-spinner {
+    animation: none;
+  }
+}
+
+.r103-design-preview {
+  display: grid;
+  gap: var(--r103-space-5);
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: var(--r103-space-6);
+}
+
+.r103-design-caption {
+  color: var(--r103-accent);
+  font-family: var(--r103-font-hud);
+  font-size: var(--r103-text-xs);
+  letter-spacing: 2px;
+}
+
+.r103-design-title {
+  margin: var(--r103-space-4) 0;
+  font-family: var(--r103-font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 500;
+}
+
+.r103-design-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r103-space-3);
+  margin-top: var(--r103-space-4);
+}
+
+.r103-design-preview .r103-field + .r103-field {
+  margin-top: var(--r103-space-5);
+}

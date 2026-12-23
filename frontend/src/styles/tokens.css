@@ -1,0 +1,65 @@
+﻿:root {
+  /* Color */
+  --r103-bg: #101211;
+  --r103-surface: #191b19;
+  --r103-environment: #64695a;
+  --r103-accent: #c4ae7d;
+  --r103-danger: #b87e73;
+  --r103-text: #e6e0d4;
+  --r103-text-muted: #b0b1a6;
+  --r103-border: #373a35;
+  --r103-overlay: rgb(0 0 0 / 72%);
+  --r103-panel: rgb(25 27 25 / 94%);
+
+  /* Typography */
+  --r103-font-display: 'Noto Serif KR', Batang, serif;
+  --r103-font-body: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --r103-font-hud: Inter, Arial, sans-serif;
+
+  --r103-text-xs: 13px;
+  --r103-text-sm: 14px;
+  --r103-text-md: 16px;
+  --r103-text-lg: 20px;
+  --r103-text-xl: 28px;
+  --r103-text-title: clamp(32px, 4vw, 64px);
+
+  /* Spacing */
+  --r103-space-1: 4px;
+  --r103-space-2: 8px;
+  --r103-space-3: 12px;
+  --r103-space-4: 16px;
+  --r103-space-5: 24px;
+  --r103-space-6: 32px;
+  --r103-space-7: 48px;
+  --r103-space-8: 64px;
+
+  /* Border */
+  --r103-radius-sm: 2px;
+  --r103-radius-md: 4px;
+
+  /* Layer */
+  --r103-z-background: 0;
+  --r103-z-hotspot: 10;
+  --r103-z-hud: 20;
+  --r103-z-dialogue: 30;
+  --r103-z-overlay: 40;
+  --r103-z-modal: 50;
+  --r103-z-notification: 60;
+  --r103-z-transition: 70;
+
+  /* Motion */
+  --r103-duration-fast: 150ms;
+  --r103-duration-normal: 300ms;
+  --r103-duration-scene: 650ms;
+  --r103-duration-cinematic: 1200ms;
+  --r103-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --r103-duration-fast: 0ms;
+    --r103-duration-normal: 0ms;
+    --r103-duration-scene: 0ms;
+    --r103-duration-cinematic: 0ms;
+  }
+}
