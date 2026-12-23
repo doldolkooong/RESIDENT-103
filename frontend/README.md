@@ -36,3 +36,36 @@ npm run build
 
 - VITE_API_MODE=mock: 백엔드 없이 개발
 - VITE_API_MODE=real: FastAPI 서버 연동
+
+## 자동화 테스트
+
+### Frontend
+
+- Vitest: 단위 및 통합 테스트
+- React Testing Library: UI 테스트
+- Playwright: Chromium E2E 테스트
+- V8: 코드 커버리지 측정
+
+### Commands
+
+- npm run test
+- npm run test:watch
+- npm run test:coverage
+- npm run test:e2e
+- npm run test:e2e:ui
+
+### Coverage Thresholds
+
+- Statements: 85%
+- Branches: 75%
+- Functions: 85%
+- Lines: 85%
+
+### Backend
+
+- pytest
+- pytest-asyncio
+- pytest-cov
+- 개발 의존성 설치: pip install -e ".[dev]"
+- 테스트 실행: python -m pytest
+- 커버리지: python -m pytest --cov=app
