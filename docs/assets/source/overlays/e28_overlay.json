@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "evidence_id": "E28",
+  "image": "evidence/e28.png",
+  "image_size": [
+    3072,
+    2048
+  ],
+  "coordinate_origin": "top-left",
+  "scenario_version": "V1.1",
+  "source": "부록 A E28; LAW-07",
+  "min_chapter": "CH03",
+  "location_id": "L11",
+  "category": "hidden",
+  "interaction": {
+    "acquire_on": "inspect",
+    "take_physical_item": false
+  },
+  "ledger": {
+    "building": "서림아파트 103동",
+    "start_year": 1992,
+    "records": [
+      {
+        "room": "201",
+        "resident_name": "최은채",
+        "record_period": "2013년 이전 기록"
+      },
+      {
+        "room": "205",
+        "resident_name": "한유진",
+        "move_in_year": 2025
+      },
+      {
+        "room": "204",
+        "resident_name": "{player_alias}"
+      }
+    ],
+    "immune_to_existence_erasure": true
+  },
+  "player_alias": {
+    "center_px": [
+      1934,
+      1164
+    ],
+    "center_normalized": [
+      0.6295572916666666,
+      0.568359375
+    ],
+    "bounds_px": [
+      1704,
+      1074,
+      2164,
+      1254
+    ],
+    "bounds_normalized": [
+      0.5546875,
+      0.5244140625,
+      0.7044270833333334,
+      0.6123046875
+    ],
+    "font_size_px": 70,
+    "min_font_size_px": 36,
+    "font_family": "UnPilgia, serif",
+    "text_color": "#332B20",
+    "text_align": "center",
+    "vertical_align": "middle",
+    "overflow": "shrink_then_ellipsis",
+    "render_as_text": true,
+    "preserve_after_erasure": true
+  },
+  "path_base": "assets_root"
+}

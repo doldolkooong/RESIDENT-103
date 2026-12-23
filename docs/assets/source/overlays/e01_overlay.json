@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "evidence_id": "E01",
+  "image": "evidence/e01.png",
+  "image_size": [
+    1055,
+    1491
+  ],
+  "path_base": "assets_root",
+  "coordinate_origin": "top_left",
+  "player_alias": {
+    "center_normalized": [
+      0.645,
+      0.619
+    ],
+    "center_px": [
+      680,
+      923
+    ],
+    "bounds_normalized": [
+      0.37,
+      0.605,
+      0.92,
+      0.633
+    ],
+    "bounds_px": [
+      390,
+      902,
+      971,
+      944
+    ],
+    "font_size_px": 36,
+    "text_align": "center",
+    "vertical_align": "middle",
+    "text_color": "#302c27",
+    "render_as_text": true,
+    "visibility": "hide_when_existence_erasure_active",
+    "status": "proposed_needs_ui_test"
+  },
+  "note": "이미지 육안 기준으로 새로 제안한 좌표; 실제 엔진 상태 및 획득 스냅샷은 별도 구현."
+}

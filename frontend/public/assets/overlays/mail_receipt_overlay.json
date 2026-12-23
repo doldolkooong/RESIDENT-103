@@ -1,0 +1,29 @@
+{
+  "e03": {
+    "recipient": "illegible",
+    "address": "서림아파트 103동 205호",
+    "postmark_date": null,
+    "file": "evidence/e03.png"
+  },
+  "e09": {
+    "recipient": null,
+    "address": "서림아파트 103동 205호",
+    "status": "배송완료",
+    "date": {
+      "source": "scenario.game_date",
+      "offset_days": -1,
+      "calendar_year": 2026,
+      "format": "YYYY-MM-DD",
+      "position_px": {
+        "x": 453,
+        "y": 312
+      },
+      "image_size_px": [1086, 1448],
+      "font_size_px": 29,
+      "color": "#2c2b28",
+      "note": "게임 날짜의 정확한 월일은 V1.1에 명시되지 않음. 실제 시스템 날짜가 아닌 게임 내 날짜 사용."
+    },
+    "file": "evidence/e09.png"
+  },
+  "path_base": "assets_root"
+}

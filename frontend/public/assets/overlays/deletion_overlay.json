@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "image_size": [1055, 1491],
+  "coordinate_origin": "top_left",
+  "source": "RESIDENT-103 Scenario Bible V1.1, Appendix A",
+  "assets": {
+    "E19": {
+      "file": "evidence/e19.png",
+      "chapter": "CH03",
+      "target_unit": "205",
+      "target_name": null,
+      "signatures": ["201", "202", "203"],
+      "document_date_relation": "day_before_game",
+      "overlays": {
+        "document_date": {
+          "center_px": [666, 660],
+          "center_normalized": [0.63127962, 0.44265594],
+          "font_size_px": 35,
+          "text_align": "center",
+          "vertical_align": "middle",
+          "text_color": "#30312F"
+        }
+      },
+      "note": "작성일은 게임 기준 날짜가 확정된 경우에만 표시. 서명은 비식별 필기 흔적."
+    },
+    "E22": {
+      "file": "evidence/e22.png",
+      "chapter": "CH02",
+      "processing_time": "00:00",
+      "target_ledger_id": null,
+      "designated_households": 3,
+      "note": "일반 양식. 대상 원장 ID, 가구 및 동의 여부는 정본에 값이 지정되지 않아 공란."
+    },
+    "E24": {
+      "file": "evidence/e24.png",
+      "chapter": "CH04",
+      "target_unit": "204",
+      "scheduled_time": "00:00",
+      "document_status": "확인 요청",
+      "note": "문서 제목은 증거 내용을 기반으로 구성한 인게임 양식."
+    },
+    "E25": {
+      "file": "evidence/e25.png",
+      "chapter": "CH04",
+      "target_unit": "204",
+      "snapshot_policy": "freeze_on_first_acquisition",
+      "overlays": {
+        "201": {
+          "center_px": [702, 884],
+          "center_normalized": [0.66540284, 0.59289068],
+          "font_size_px": 38,
+          "text_align": "center",
+          "vertical_align": "middle",
+          "text_color": "#30312F"
+        },
+        "202": {
+          "center_px": [702, 1014],
+          "center_normalized": [0.66540284, 0.68008048],
+          "font_size_px": 38,
+          "text_align": "center",
+          "vertical_align": "middle",
+          "text_color": "#30312F"
+        },
+        "203": {
+          "center_px": [702, 1144],
+          "center_normalized": [0.66540284, 0.76727029],
+          "font_size_px": 38,
+          "text_align": "center",
+          "vertical_align": "middle",
+          "text_color": "#30312F"
+        }
+      },
+      "status_labels": {
+        "PENDING": "미결정",
+        "SIGNED": "동의",
+        "REFUSED": "거부",
+        "WITHDRAWN": "철회"
+      },
+      "note": "최초 획득 시 서버에서 확정된 각 가구의 상태를 스냅샷으로 저장하여 표시. 이후 현재 상태로 덮어쓰지 않음."
+    }
+  },
+  "path_base": "assets_root"
+}

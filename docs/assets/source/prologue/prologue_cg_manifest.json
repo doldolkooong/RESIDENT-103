@@ -1,0 +1,42 @@
+{
+  "path_base": "assets_root",
+  "scenario_version": "1.1",
+  "assets": [
+    {
+      "id": "P01",
+      "title": "입주",
+      "file": "prologue/cg_p01.png",
+      "size": [
+        1672,
+        940
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "첫 안내",
+      "file": "prologue/cg_p02.png",
+      "size": [
+        1672,
+        940
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "첫 이웃",
+      "file": "prologue/cg_p03.png",
+      "size": [
+        1672,
+        940
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "막간",
+      "file": "prologue/cg_p05.png",
+      "size": [
+        1672,
+        940
+      ]
+    }
+  ]
+}

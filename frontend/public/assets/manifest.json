@@ -1,0 +1,1087 @@
+{
+  "version": 1,
+  "project": "RESIDENT-103",
+  "scenarioVersion": "1.1",
+  "assets": [
+    {
+      "id": "bg/l01_anomaly",
+      "category": "bg",
+      "path": "assets/bg/l01_anomaly.webp",
+      "sourcePath": "bg/l01_anomaly.png",
+      "type": "image",
+      "size": 131444,
+      "hash": "e3c5fcef121b2e6d62e79aa3506af4aed38a6b66e582b034b2cf026a8f7b6e7f"
+    },
+    {
+      "id": "bg/l01_normal",
+      "category": "bg",
+      "path": "assets/bg/l01_normal.webp",
+      "sourcePath": "bg/l01_normal.png",
+      "type": "image",
+      "size": 155006,
+      "hash": "93bd927439763a677c22d55dbc1d82acf2211ad8b5a33cbf8b0d3acbedcd6907"
+    },
+    {
+      "id": "bg/l02_ajar",
+      "category": "bg",
+      "path": "assets/bg/l02_ajar.webp",
+      "sourcePath": "bg/l02_ajar.png",
+      "type": "image",
+      "size": 77120,
+      "hash": "d684eb09fa492329505e782b38e401f63c0581919afcd20ac03f9e0a9c29c5de"
+    },
+    {
+      "id": "bg/l02_normal",
+      "category": "bg",
+      "path": "assets/bg/l02_normal.webp",
+      "sourcePath": "bg/l02_normal.png",
+      "type": "image",
+      "size": 88182,
+      "hash": "e3463828f5237964f6e4613bd00c16ccdc1f6baffb141ef52db8007825df1e53"
+    },
+    {
+      "id": "bg/l02_notice",
+      "category": "bg",
+      "path": "assets/bg/l02_notice.webp",
+      "sourcePath": "bg/l02_notice.png",
+      "type": "image",
+      "size": 105402,
+      "hash": "ab62b5a359f1a22c94a54cf55737f54dd5751fe41326b2c2a52121733e957814"
+    },
+    {
+      "id": "bg/l03_205_wall",
+      "category": "bg",
+      "path": "assets/bg/l03_205_wall.webp",
+      "sourcePath": "bg/l03_205_wall.png",
+      "type": "image",
+      "size": 105888,
+      "hash": "3a581dfd0271110ed8aaf7b4dcb21933e3f1fc5331e2b13185da0ee2229f99a5"
+    },
+    {
+      "id": "bg/l03_distorted",
+      "category": "bg",
+      "path": "assets/bg/l03_distorted.webp",
+      "sourcePath": "bg/l03_distorted.png",
+      "type": "image",
+      "size": 111056,
+      "hash": "18bf547e387d0c332796cdd8a4a39b863f338fdef9704756b0a497519fe14bbb"
+    },
+    {
+      "id": "bg/l03_no_plate",
+      "category": "bg",
+      "path": "assets/bg/l03_no_plate.webp",
+      "sourcePath": "bg/l03_no_plate.png",
+      "type": "image",
+      "size": 103828,
+      "hash": "d5518868bac56aa1059c90fae4d227e8a31e428614841cdb68973f7a376f7e83"
+    },
+    {
+      "id": "bg/l03_normal",
+      "category": "bg",
+      "path": "assets/bg/l03_normal.webp",
+      "sourcePath": "bg/l03_normal.png",
+      "type": "image",
+      "size": 123362,
+      "hash": "c938e9b00e23591493be6ec03f338faacfc382ed0b0ae70d54b8250aa62360f8"
+    },
+    {
+      "id": "bg/l04_normal",
+      "category": "bg",
+      "path": "assets/bg/l04_normal.webp",
+      "sourcePath": "bg/l04_normal.png",
+      "type": "image",
+      "size": 210816,
+      "hash": "f30d6e10279f4e24acd4802074832506c4e97e69f938d71585f1ad330b71d743"
+    },
+    {
+      "id": "bg/l05_monitor_glitch",
+      "category": "bg",
+      "path": "assets/bg/l05_monitor_glitch.webp",
+      "sourcePath": "bg/l05_monitor_glitch.png",
+      "type": "image",
+      "size": 129740,
+      "hash": "84e432c3f36413c1bda7fe37cdc9d1efc1ad805620176b25fa9e4078da4045e7"
+    },
+    {
+      "id": "bg/l05_normal",
+      "category": "bg",
+      "path": "assets/bg/l05_normal.webp",
+      "sourcePath": "bg/l05_normal.png",
+      "type": "image",
+      "size": 147384,
+      "hash": "870296dffff97c3ac4353590c0fd9edddb91afc44df5e95e650ca838be589478"
+    },
+    {
+      "id": "bg/l06_normal",
+      "category": "bg",
+      "path": "assets/bg/l06_normal.webp",
+      "sourcePath": "bg/l06_normal.png",
+      "type": "image",
+      "size": 164216,
+      "hash": "09b3cfbcba8d4cd00de8b4403c5c7ee8514f4bb0151232f2985c12f6509afb6e"
+    },
+    {
+      "id": "bg/l06_photo_erased",
+      "category": "bg",
+      "path": "assets/bg/l06_photo_erased.webp",
+      "sourcePath": "bg/l06_photo_erased.png",
+      "type": "image",
+      "size": 169210,
+      "hash": "5a1e163305d577f43bce395c7e40cca64d824e0444f8f2f57e4b79d5112a150d"
+    },
+    {
+      "id": "bg/l07_no_plate",
+      "category": "bg",
+      "path": "assets/bg/l07_no_plate.webp",
+      "sourcePath": "bg/l07_no_plate.png",
+      "type": "image",
+      "size": 70620,
+      "hash": "134888ca09bf38bdd37f9fc9c97c21254ff0c28a2c47c1c05e13d65aba046329"
+    },
+    {
+      "id": "bg/l07_normal",
+      "category": "bg",
+      "path": "assets/bg/l07_normal.webp",
+      "sourcePath": "bg/l07_normal.png",
+      "type": "image",
+      "size": 94880,
+      "hash": "7ab9a4931241fd36a1cd5a550e3e16dc26018e2f76d365efaa0b3102bc0ef77e"
+    },
+    {
+      "id": "bg/l07_wall",
+      "category": "bg",
+      "path": "assets/bg/l07_wall.webp",
+      "sourcePath": "bg/l07_wall.png",
+      "type": "image",
+      "size": 90370,
+      "hash": "f93a7efac0b56b09fae20fa3725c0914a6f0b7a1bc1b68cacca64ce59f11f846"
+    },
+    {
+      "id": "bg/l08_lights_off",
+      "category": "bg",
+      "path": "assets/bg/l08_lights_off.webp",
+      "sourcePath": "bg/l08_lights_off.png",
+      "type": "image",
+      "size": 72634,
+      "hash": "a9629e08d84bd454acaf2890d9f1f5c12fa903b5a99f15b2c8df2d7929ca7b1f"
+    },
+    {
+      "id": "bg/l08_normal",
+      "category": "bg",
+      "path": "assets/bg/l08_normal.webp",
+      "sourcePath": "bg/l08_normal.png",
+      "type": "image",
+      "size": 121274,
+      "hash": "a2dcac80e6e7bccd944967d2e47fa402afbb4f66c8a58ce7ed91ab1023632458"
+    },
+    {
+      "id": "bg/l09_floor_13",
+      "category": "bg",
+      "path": "assets/bg/l09_floor_13.webp",
+      "sourcePath": "bg/l09_floor_13.png",
+      "type": "image",
+      "size": 133174,
+      "hash": "6e0c26d2431a95cd5a25e252d85215e1f5f98f48da90fa28abaed566c2c9b19a"
+    },
+    {
+      "id": "bg/l09_normal",
+      "category": "bg",
+      "path": "assets/bg/l09_normal.webp",
+      "sourcePath": "bg/l09_normal.png",
+      "type": "image",
+      "size": 174390,
+      "hash": "73c3f8f01e1e94c41178c3b12804697d9c527d0d05c145ae2b3ba032a35dff4b"
+    },
+    {
+      "id": "bg/l10_map_103_erased",
+      "category": "bg",
+      "path": "assets/bg/l10_map_103_erased.webp",
+      "sourcePath": "bg/l10_map_103_erased.png",
+      "type": "image",
+      "size": 187354,
+      "hash": "4961317e0adfd0286e2553c9ac838417a7772917a2c4d3bc9d98761fad4b68b5"
+    },
+    {
+      "id": "bg/l10_normal",
+      "category": "bg",
+      "path": "assets/bg/l10_normal.webp",
+      "sourcePath": "bg/l10_normal.png",
+      "type": "image",
+      "size": 178134,
+      "hash": "40c1129fa720d29babc5aee469863898c8af3c4c0a9f59d5dcc22e2dd4b50bd3"
+    },
+    {
+      "id": "bg/l10_records_erased",
+      "category": "bg",
+      "path": "assets/bg/l10_records_erased.webp",
+      "sourcePath": "bg/l10_records_erased.png",
+      "type": "image",
+      "size": 191004,
+      "hash": "4c31b9c9cdbe012d9102a986d70d9bf824e56f760dd9d7ed8737fb7a11c1efc5"
+    },
+    {
+      "id": "bg/l11_normal",
+      "category": "bg",
+      "path": "assets/bg/l11_normal.webp",
+      "sourcePath": "bg/l11_normal.png",
+      "type": "image",
+      "size": 177156,
+      "hash": "e867ec109b312d9f08568695c6f76d99dcf151a096d5fb9e0e13ba16934b7877"
+    },
+    {
+      "id": "bg/l11_records_erased",
+      "category": "bg",
+      "path": "assets/bg/l11_records_erased.webp",
+      "sourcePath": "bg/l11_records_erased.png",
+      "type": "image",
+      "size": 148266,
+      "hash": "cd5a1a0da18ee04b1f96238a4dd35897d93d646ec7ad91e0e58789e3a51b6036"
+    },
+    {
+      "id": "bg/l12_building_erased",
+      "category": "bg",
+      "path": "assets/bg/l12_building_erased.webp",
+      "sourcePath": "bg/l12_building_erased.png",
+      "type": "image",
+      "size": 349894,
+      "hash": "c3d6e037e7dc81b1026b38814ae4ed760ab0bb245b35b2e5e55c177d7b6bd824"
+    },
+    {
+      "id": "bg/l12_no_building_number",
+      "category": "bg",
+      "path": "assets/bg/l12_no_building_number.webp",
+      "sourcePath": "bg/l12_no_building_number.png",
+      "type": "image",
+      "size": 358104,
+      "hash": "1efdd768f944786a19884028c62bb69d0b7ac4f506e82a56025a76447d7fcd5b"
+    },
+    {
+      "id": "bg/l12_normal",
+      "category": "bg",
+      "path": "assets/bg/l12_normal.webp",
+      "sourcePath": "bg/l12_normal.png",
+      "type": "image",
+      "size": 399010,
+      "hash": "af19eef9d3af4c8a456fe2c3e4bb239673e4614199c47eb540f039218557d45b"
+    },
+    {
+      "id": "ending/end01_climax",
+      "category": "ending",
+      "path": "assets/ending/end01_climax.webp",
+      "sourcePath": "ending/end01_climax.png",
+      "type": "image",
+      "size": 92688,
+      "hash": "39242cfeb64a7ca1e2d9a816d567a69205aef3c4a94c0ef318b1a55bed3a8411"
+    },
+    {
+      "id": "ending/end01_final",
+      "category": "ending",
+      "path": "assets/ending/end01_final.webp",
+      "sourcePath": "ending/end01_final.png",
+      "type": "image",
+      "size": 154802,
+      "hash": "51c59b6d3ffed34c77734f2b35d74b86a5f6fed7fbdb3a36ff2a8e247b568ab2"
+    },
+    {
+      "id": "ending/end01_intro",
+      "category": "ending",
+      "path": "assets/ending/end01_intro.webp",
+      "sourcePath": "ending/end01_intro.png",
+      "type": "image",
+      "size": 88132,
+      "hash": "a4ba499f426f23809b4c3d6fdf46f49896083f52c864b7a829b37020b22ab86e"
+    },
+    {
+      "id": "ending/end02_climax",
+      "category": "ending",
+      "path": "assets/ending/end02_climax.webp",
+      "sourcePath": "ending/end02_climax.png",
+      "type": "image",
+      "size": 48364,
+      "hash": "38c6017f1df49388ceb2d6ca1b5830189d2ca77ad82d87da0d7aa19bb6725cba"
+    },
+    {
+      "id": "ending/end02_final",
+      "category": "ending",
+      "path": "assets/ending/end02_final.webp",
+      "sourcePath": "ending/end02_final.png",
+      "type": "image",
+      "size": 99524,
+      "hash": "5c013d4615217d68011cc0905145dae8efc9b605b6704223c0d953cd4c7797c6"
+    },
+    {
+      "id": "ending/end02_intro",
+      "category": "ending",
+      "path": "assets/ending/end02_intro.webp",
+      "sourcePath": "ending/end02_intro.png",
+      "type": "image",
+      "size": 75106,
+      "hash": "929ddb6471bb0cc04122decb3ad685db8c64522d96840877903a54ef1d5f079d"
+    },
+    {
+      "id": "ending/end03_climax",
+      "category": "ending",
+      "path": "assets/ending/end03_climax.webp",
+      "sourcePath": "ending/end03_climax.png",
+      "type": "image",
+      "size": 38786,
+      "hash": "de564d97c8236b57662baef6a53768af9016a549e85ba395e78481213798d886"
+    },
+    {
+      "id": "ending/end03_final",
+      "category": "ending",
+      "path": "assets/ending/end03_final.webp",
+      "sourcePath": "ending/end03_final.png",
+      "type": "image",
+      "size": 66664,
+      "hash": "3e19791e946db20bafb77ed6b3db080a63def9f286f2bade452509b700de22e7"
+    },
+    {
+      "id": "ending/end03_intro",
+      "category": "ending",
+      "path": "assets/ending/end03_intro.webp",
+      "sourcePath": "ending/end03_intro.png",
+      "type": "image",
+      "size": 56450,
+      "hash": "4efc3ec3774887fad15440d9cd4a1b4e7a5ab2bbbc778605762ab73bcb602681"
+    },
+    {
+      "id": "ending/end04_climax",
+      "category": "ending",
+      "path": "assets/ending/end04_climax.webp",
+      "sourcePath": "ending/end04_climax.png",
+      "type": "image",
+      "size": 68776,
+      "hash": "08e5c66ca2aebeb5dbecf8e3315d8d5f3c3f1468cd3490680d7a5aa303c0015f"
+    },
+    {
+      "id": "ending/end04_final",
+      "category": "ending",
+      "path": "assets/ending/end04_final.webp",
+      "sourcePath": "ending/end04_final.png",
+      "type": "image",
+      "size": 150384,
+      "hash": "7b15e3621a0d879af0c0ab32ec884eb612b1ade36ab03ee9c7f05ac443cf9eb8"
+    },
+    {
+      "id": "ending/end04_intro",
+      "category": "ending",
+      "path": "assets/ending/end04_intro.webp",
+      "sourcePath": "ending/end04_intro.png",
+      "type": "image",
+      "size": 76430,
+      "hash": "f53de5103fe30df5c2ae64ce39537584bba08cba3e5f0c05c4ea2cc2b0210d7a"
+    },
+    {
+      "id": "ending/end05_climax",
+      "category": "ending",
+      "path": "assets/ending/end05_climax.webp",
+      "sourcePath": "ending/end05_climax.png",
+      "type": "image",
+      "size": 85648,
+      "hash": "927a0c7645e6088265163d85b61ad4ade1e504a62a5ca1335a396c9f8b8bf235"
+    },
+    {
+      "id": "ending/end05_final",
+      "category": "ending",
+      "path": "assets/ending/end05_final.webp",
+      "sourcePath": "ending/end05_final.png",
+      "type": "image",
+      "size": 170612,
+      "hash": "7c6fecd931a151e49dfd1a32de509bd4d162e8e0c7d729ab297713b3443c9d8f"
+    },
+    {
+      "id": "ending/end05_intro",
+      "category": "ending",
+      "path": "assets/ending/end05_intro.webp",
+      "sourcePath": "ending/end05_intro.png",
+      "type": "image",
+      "size": 75826,
+      "hash": "1af572f72fcdeeb676ef3ceed8fd766c054f90698de44f99249eda595b8938aa"
+    },
+    {
+      "id": "evidence/e01",
+      "category": "evidence",
+      "path": "assets/evidence/e01.webp",
+      "sourcePath": "evidence/e01.png",
+      "type": "image",
+      "size": 1565686,
+      "hash": "9a22340deba7f1747313fd223ae19accd88d0181a70b9ee0838789c17fc80528"
+    },
+    {
+      "id": "evidence/e02",
+      "category": "evidence",
+      "path": "assets/evidence/e02.webp",
+      "sourcePath": "evidence/e02.png",
+      "type": "image",
+      "size": 1607346,
+      "hash": "f2ba6832017f4e59d6d239a7ea912fb908c075e9dcd30216609d8b516294bb24"
+    },
+    {
+      "id": "evidence/e03",
+      "category": "evidence",
+      "path": "assets/evidence/e03.webp",
+      "sourcePath": "evidence/e03.png",
+      "type": "image",
+      "size": 1691194,
+      "hash": "fe6a6a5428d83e47b81c4b5bf0070ba9fbfd58ca62fbfba6a9ff0910207ee648"
+    },
+    {
+      "id": "evidence/e04",
+      "category": "evidence",
+      "path": "assets/evidence/e04.webp",
+      "sourcePath": "evidence/e04.png",
+      "type": "image",
+      "size": 1506582,
+      "hash": "e68efa5aeb5d39de085fadda1a4a3b6f3c4d9b437c80241d3d8520c882f05dd8"
+    },
+    {
+      "id": "evidence/e06",
+      "category": "evidence",
+      "path": "assets/evidence/e06.webp",
+      "sourcePath": "evidence/e06.png",
+      "type": "image",
+      "size": 1432614,
+      "hash": "cd4760a429d17d6b6a4a2eebc127b8a7970c880f4087869e09897697acb58dcb"
+    },
+    {
+      "id": "evidence/e07",
+      "category": "evidence",
+      "path": "assets/evidence/e07.webp",
+      "sourcePath": "evidence/e07.png",
+      "type": "image",
+      "size": 1534208,
+      "hash": "e5a6a42bf7110fd0d268ee93a866416691a84e8ad558e6373279bcae44b0010d"
+    },
+    {
+      "id": "evidence/e08",
+      "category": "evidence",
+      "path": "assets/evidence/e08.webp",
+      "sourcePath": "evidence/e08.png",
+      "type": "image",
+      "size": 1504536,
+      "hash": "f497f3d0aa7f3b12d1ac6ae60d131051d898d43d79274caa4ac987f844581f09"
+    },
+    {
+      "id": "evidence/e09",
+      "category": "evidence",
+      "path": "assets/evidence/e09.webp",
+      "sourcePath": "evidence/e09.png",
+      "type": "image",
+      "size": 1706162,
+      "hash": "61265b6a57c29e246287f72e95044326b12b6b63d5acc871c1b64ecf4f70e97b"
+    },
+    {
+      "id": "evidence/e10",
+      "category": "evidence",
+      "path": "assets/evidence/e10.webp",
+      "sourcePath": "evidence/e10.png",
+      "type": "image",
+      "size": 1797086,
+      "hash": "30a2bd344cb3e4968a8e6b769e878d9576f1b20a9052c0405ecf51a084af28e8"
+    },
+    {
+      "id": "evidence/e11",
+      "category": "evidence",
+      "path": "assets/evidence/e11.webp",
+      "sourcePath": "evidence/e11.png",
+      "type": "image",
+      "size": 1680028,
+      "hash": "a9eee8aacfadf32db016f12880fef97690474e5a9e91c2b858cf523f4f875769"
+    },
+    {
+      "id": "evidence/e12",
+      "category": "evidence",
+      "path": "assets/evidence/e12.webp",
+      "sourcePath": "evidence/e12.png",
+      "type": "image",
+      "size": 1652492,
+      "hash": "907d5ce85618fe7ee4c45fc7d22e30f280cef768bd1d900c47fb2df9c75de656"
+    },
+    {
+      "id": "evidence/e13",
+      "category": "evidence",
+      "path": "assets/evidence/e13.webp",
+      "sourcePath": "evidence/e13.png",
+      "type": "image",
+      "size": 2229186,
+      "hash": "1546cb6ac2a8b065d0c15a7ffbae80e4e6a8ad41f9d1fbf2210466ed98968714"
+    },
+    {
+      "id": "evidence/e16",
+      "category": "evidence",
+      "path": "assets/evidence/e16.webp",
+      "sourcePath": "evidence/e16.png",
+      "type": "image",
+      "size": 1580804,
+      "hash": "f8c553ee69f8a2a002c85a56955225084dcc2a5e6bd7490f52804a6ca4c2bcfe"
+    },
+    {
+      "id": "evidence/e17",
+      "category": "evidence",
+      "path": "assets/evidence/e17.webp",
+      "sourcePath": "evidence/e17.png",
+      "type": "image",
+      "size": 1551822,
+      "hash": "ac773f5e3c8b3b4bbbc4c2370af69777c5418f4b0f819ef289f6338d5ff232fd"
+    },
+    {
+      "id": "evidence/e19",
+      "category": "evidence",
+      "path": "assets/evidence/e19.webp",
+      "sourcePath": "evidence/e19.png",
+      "type": "image",
+      "size": 1147682,
+      "hash": "14402b9bd7544ef274f8d80d03222d75cacabf1a98432dbabe0dbf06d3c40f18"
+    },
+    {
+      "id": "evidence/e20",
+      "category": "evidence",
+      "path": "assets/evidence/e20.webp",
+      "sourcePath": "evidence/e20.png",
+      "type": "image",
+      "size": 1540220,
+      "hash": "dd666f433d0ab6ab3b2e18c2388ed875f43790b1b208002117f942397dcd86b7"
+    },
+    {
+      "id": "evidence/e21",
+      "category": "evidence",
+      "path": "assets/evidence/e21.webp",
+      "sourcePath": "evidence/e21.png",
+      "type": "image",
+      "size": 1146142,
+      "hash": "9247558745f063c00c7cf7d2ac027213ff589526dd980326e31f16190439b01c"
+    },
+    {
+      "id": "evidence/e22",
+      "category": "evidence",
+      "path": "assets/evidence/e22.webp",
+      "sourcePath": "evidence/e22.png",
+      "type": "image",
+      "size": 1141612,
+      "hash": "d1946e86294b0c408a75b959a474bb24cbf20f62d088b602722bad02171d1ffd"
+    },
+    {
+      "id": "evidence/e23",
+      "category": "evidence",
+      "path": "assets/evidence/e23.webp",
+      "sourcePath": "evidence/e23.png",
+      "type": "image",
+      "size": 1148268,
+      "hash": "b889a89f59cb98d3a179b75e6a93edf78a9f5e927f8ef7c595c9a40278464ffe"
+    },
+    {
+      "id": "evidence/e24",
+      "category": "evidence",
+      "path": "assets/evidence/e24.webp",
+      "sourcePath": "evidence/e24.png",
+      "type": "image",
+      "size": 1143286,
+      "hash": "f412f5a13b2451e2b1edd5cbd0c325c2f926d327b9d5a877d98cd0e35f4cca68"
+    },
+    {
+      "id": "evidence/e25",
+      "category": "evidence",
+      "path": "assets/evidence/e25.webp",
+      "sourcePath": "evidence/e25.png",
+      "type": "image",
+      "size": 1141256,
+      "hash": "6bfbdae9a89ed121baac1cfe1602c57091af2800ff22861f8bfc428e8ed153c7"
+    },
+    {
+      "id": "evidence/e26",
+      "category": "evidence",
+      "path": "assets/evidence/e26.webp",
+      "sourcePath": "evidence/e26.png",
+      "type": "image",
+      "size": 1152556,
+      "hash": "6ad749411b42114693825e556d060199698696f4f71e15df626204fbdbeb6be4"
+    },
+    {
+      "id": "evidence/e27",
+      "category": "evidence",
+      "path": "assets/evidence/e27.webp",
+      "sourcePath": "evidence/e27.png",
+      "type": "image",
+      "size": 1153602,
+      "hash": "5fa0ab081a5fd8ad947ebfd2e14d58aca23813d7dd9a53fc1fef1bf7a536a224"
+    },
+    {
+      "id": "evidence/e28",
+      "category": "evidence",
+      "path": "assets/evidence/e28.webp",
+      "sourcePath": "evidence/e28.png",
+      "type": "image",
+      "size": 5521914,
+      "hash": "008a059e3e76269ae35e4b3234a335d6f8179959754c21b9cb643027f9c80886"
+    },
+    {
+      "id": "evidence/e29",
+      "category": "evidence",
+      "path": "assets/evidence/e29.webp",
+      "sourcePath": "evidence/e29.png",
+      "type": "image",
+      "size": 1152226,
+      "hash": "d8d21ab1b646175774531288bb8fb7c9491bb1d9d5f2bdf792899786b4f7d58c"
+    },
+    {
+      "id": "evidence/e30",
+      "category": "evidence",
+      "path": "assets/evidence/e30.webp",
+      "sourcePath": "evidence/e30.png",
+      "type": "image",
+      "size": 1530494,
+      "hash": "eb97a8e48b1bf744ebdb2a6cf377fd796b400f5d7d8fe1aca5525be0215a37ff"
+    },
+    {
+      "id": "horror/cg_h02",
+      "category": "horror",
+      "path": "assets/horror/cg_h02.webp",
+      "sourcePath": "horror/cg_h02.png",
+      "type": "image",
+      "size": 73626,
+      "hash": "5d0c7bc3ce39814d0d22b7d2c6196a13ba063399f0d25e7849359102b62edb69"
+    },
+    {
+      "id": "horror/cg_h05",
+      "category": "horror",
+      "path": "assets/horror/cg_h05.webp",
+      "sourcePath": "horror/cg_h05.png",
+      "type": "image",
+      "size": 110668,
+      "hash": "9f2bae1fc70a148b9dcea6a89146f58b0e8338ca50a50f7c0c0627b518e9c00e"
+    },
+    {
+      "id": "horror/cg_h07",
+      "category": "horror",
+      "path": "assets/horror/cg_h07.webp",
+      "sourcePath": "horror/cg_h07.png",
+      "type": "image",
+      "size": 117146,
+      "hash": "092b937f8f66c7133945d7542d0b42f1d890e239c9f234239346d5dfac484798"
+    },
+    {
+      "id": "horror/cg_h09",
+      "category": "horror",
+      "path": "assets/horror/cg_h09.webp",
+      "sourcePath": "horror/cg_h09.png",
+      "type": "image",
+      "size": 71510,
+      "hash": "3d8992228869c2ad9e695b1075fc7a3682c48bdd225ceb58a3af816e5811f272"
+    },
+    {
+      "id": "horror/cg_h10",
+      "category": "horror",
+      "path": "assets/horror/cg_h10.webp",
+      "sourcePath": "horror/cg_h10.png",
+      "type": "image",
+      "size": 69310,
+      "hash": "e922cc5697890fb3ef8b93998062d5ccea13c21b84ac062b0617067915b488ac"
+    },
+    {
+      "id": "horror/cg_h12",
+      "category": "horror",
+      "path": "assets/horror/cg_h12.webp",
+      "sourcePath": "horror/cg_h12.png",
+      "type": "image",
+      "size": 58612,
+      "hash": "3e4d439c5b851a639685522f593800b933b7d69699698d33be797cbc63ae8496"
+    },
+    {
+      "id": "horror/cg_h13",
+      "category": "horror",
+      "path": "assets/horror/cg_h13.webp",
+      "sourcePath": "horror/cg_h13.png",
+      "type": "image",
+      "size": 110646,
+      "hash": "8351b1d35284d75fe1aca4067713836ad597949296499921d1462ead0b4ef45b"
+    },
+    {
+      "id": "horror/cg_h15",
+      "category": "horror",
+      "path": "assets/horror/cg_h15.webp",
+      "sourcePath": "horror/cg_h15.png",
+      "type": "image",
+      "size": 38668,
+      "hash": "7b1c146ba3551ddc6421fbc49889d9a812d89cf7a38bd112642a5ca172912e4e"
+    },
+    {
+      "id": "npc/npc01/npc01_anxiety",
+      "category": "npc",
+      "path": "assets/npc/npc01/npc01_anxiety.webp",
+      "sourcePath": "npc/npc01/npc01_anxiety.png",
+      "type": "image",
+      "size": 31742,
+      "hash": "2c4879bbf6728d4aa8f3ccebbcf5a9e53680d120387120fb8547fcc8c2df6e75"
+    },
+    {
+      "id": "npc/npc01/npc01_avoid",
+      "category": "npc",
+      "path": "assets/npc/npc01/npc01_avoid.webp",
+      "sourcePath": "npc/npc01/npc01_avoid.png",
+      "type": "image",
+      "size": 32536,
+      "hash": "729e7345336ab861c78819fce4f3c261375e4125717a317f32e7ddc7ccb2d419"
+    },
+    {
+      "id": "npc/npc01/npc01_confusion",
+      "category": "npc",
+      "path": "assets/npc/npc01/npc01_confusion.webp",
+      "sourcePath": "npc/npc01/npc01_confusion.png",
+      "type": "image",
+      "size": 33212,
+      "hash": "364c52da4a2b8bbc44fbadaf4abe51a201377a07629585c3f85c5c393df1830a"
+    },
+    {
+      "id": "npc/npc01/npc01_full",
+      "category": "npc",
+      "path": "assets/npc/npc01/npc01_full.webp",
+      "sourcePath": "npc/npc01/npc01_full.png",
+      "type": "image",
+      "size": 89798,
+      "hash": "619e3fac8bb0dc881f93881f65233cccef5ddf1a5f1f235c33eb2ba40aecb695"
+    },
+    {
+      "id": "npc/npc01/npc01_neutral",
+      "category": "npc",
+      "path": "assets/npc/npc01/npc01_neutral.webp",
+      "sourcePath": "npc/npc01/npc01_neutral.png",
+      "type": "image",
+      "size": 211126,
+      "hash": "91754359c416fbe3804a01e7fb90832c09a3ca5aaade8101e15ea2f983bcb90d"
+    },
+    {
+      "id": "npc/npc01/npc01_sadness",
+      "category": "npc",
+      "path": "assets/npc/npc01/npc01_sadness.webp",
+      "sourcePath": "npc/npc01/npc01_sadness.png",
+      "type": "image",
+      "size": 32710,
+      "hash": "0d34db84beb31e139c9643993234ca776a5862ef6add6828f9cac76c3cd01d01"
+    },
+    {
+      "id": "npc/npc01/npc01_sobbing",
+      "category": "npc",
+      "path": "assets/npc/npc01/npc01_sobbing.webp",
+      "sourcePath": "npc/npc01/npc01_sobbing.png",
+      "type": "image",
+      "size": 31918,
+      "hash": "5d2903296acdfd823828e5129474106a2c4e19c0b230f6c5dc69ed313f038e19"
+    },
+    {
+      "id": "npc/npc02/npc02_anger",
+      "category": "npc",
+      "path": "assets/npc/npc02/npc02_anger.webp",
+      "sourcePath": "npc/npc02/npc02_anger.png",
+      "type": "image",
+      "size": 22670,
+      "hash": "317c35fd1674bd5dca2cfe822fec97da969ef42443639f8f562b88685161a7f0"
+    },
+    {
+      "id": "npc/npc02/npc02_confusion",
+      "category": "npc",
+      "path": "assets/npc/npc02/npc02_confusion.webp",
+      "sourcePath": "npc/npc02/npc02_confusion.png",
+      "type": "image",
+      "size": 24228,
+      "hash": "a6e865ed3493135d6f53094b175dbd303180ebdcffa9f085616100f38363c203"
+    },
+    {
+      "id": "npc/npc02/npc02_fear",
+      "category": "npc",
+      "path": "assets/npc/npc02/npc02_fear.webp",
+      "sourcePath": "npc/npc02/npc02_fear.png",
+      "type": "image",
+      "size": 23360,
+      "hash": "a2ff2bc5031b3ab33af1f633b2e933d1b0c80a3b68523fca7e8aaf5f89dc8f6e"
+    },
+    {
+      "id": "npc/npc02/npc02_focus",
+      "category": "npc",
+      "path": "assets/npc/npc02/npc02_focus.webp",
+      "sourcePath": "npc/npc02/npc02_focus.png",
+      "type": "image",
+      "size": 23082,
+      "hash": "9d2eb7fdc40aa8f50183d4c675ad3a2befd4211b4efde7458de5d6ab11235ad1"
+    },
+    {
+      "id": "npc/npc02/npc02_full",
+      "category": "npc",
+      "path": "assets/npc/npc02/npc02_full.webp",
+      "sourcePath": "npc/npc02/npc02_full.png",
+      "type": "image",
+      "size": 62434,
+      "hash": "e436abd416202c8f094c60478209cb15b0c2407f5d21af66b40872ccbb8da5b4"
+    },
+    {
+      "id": "npc/npc02/npc02_neutral",
+      "category": "npc",
+      "path": "assets/npc/npc02/npc02_neutral.webp",
+      "sourcePath": "npc/npc02/npc02_neutral.png",
+      "type": "image",
+      "size": 163594,
+      "hash": "ff3e82bc4268705e826a11154b51306b27707cf8bed1a0006bce5b7759d0f888"
+    },
+    {
+      "id": "npc/npc02/npc02_suspicion",
+      "category": "npc",
+      "path": "assets/npc/npc02/npc02_suspicion.webp",
+      "sourcePath": "npc/npc02/npc02_suspicion.png",
+      "type": "image",
+      "size": 24834,
+      "hash": "5dbb9f2bab6fe9af146ab25558bd0adc9bdb49050db847f8aa45e1349745202d"
+    },
+    {
+      "id": "npc/npc03/npc03_anxiety",
+      "category": "npc",
+      "path": "assets/npc/npc03/npc03_anxiety.webp",
+      "sourcePath": "npc/npc03/npc03_anxiety.png",
+      "type": "image",
+      "size": 24630,
+      "hash": "e0133d53c6364a63520d021955cf1e8a2348b5e58a14114c16f37fcdc19055f0"
+    },
+    {
+      "id": "npc/npc03/npc03_full",
+      "category": "npc",
+      "path": "assets/npc/npc03/npc03_full.webp",
+      "sourcePath": "npc/npc03/npc03_full.png",
+      "type": "image",
+      "size": 70674,
+      "hash": "4aa2b33c25dfdc919cb163197468736f5a2ae652ae664a353ca04b6eec8e7683"
+    },
+    {
+      "id": "npc/npc03/npc03_guarded",
+      "category": "npc",
+      "path": "assets/npc/npc03/npc03_guarded.webp",
+      "sourcePath": "npc/npc03/npc03_guarded.png",
+      "type": "image",
+      "size": 25204,
+      "hash": "b2834679920e9f0f02af4b18f938922e2091a156119f13d93adaebdf56735d39"
+    },
+    {
+      "id": "npc/npc03/npc03_guilt",
+      "category": "npc",
+      "path": "assets/npc/npc03/npc03_guilt.webp",
+      "sourcePath": "npc/npc03/npc03_guilt.png",
+      "type": "image",
+      "size": 25112,
+      "hash": "6cf00fffbdcaaf97db891bf12d042caacb22fafd463e7c526f233d81e1d842bf"
+    },
+    {
+      "id": "npc/npc03/npc03_neutral",
+      "category": "npc",
+      "path": "assets/npc/npc03/npc03_neutral.webp",
+      "sourcePath": "npc/npc03/npc03_neutral.png",
+      "type": "image",
+      "size": 166532,
+      "hash": "5a15abf90c8310d4c743fef8aeb5584419c390bf4a4d0b40b5d4a21046e6147b"
+    },
+    {
+      "id": "npc/npc03/npc03_tears",
+      "category": "npc",
+      "path": "assets/npc/npc03/npc03_tears.webp",
+      "sourcePath": "npc/npc03/npc03_tears.png",
+      "type": "image",
+      "size": 24854,
+      "hash": "26bd34ff1e5b421018cf5e0a70fb81ae52ca670b10b07882241553828b21ed70"
+    },
+    {
+      "id": "npc/npc03/npc03_terror",
+      "category": "npc",
+      "path": "assets/npc/npc03/npc03_terror.webp",
+      "sourcePath": "npc/npc03/npc03_terror.png",
+      "type": "image",
+      "size": 26044,
+      "hash": "176b19313d6a1db4e86a1eb63292f354a46520ff1da11f4c0e33236aeec2340f"
+    },
+    {
+      "id": "npc/npc04/npc04_blank",
+      "category": "npc",
+      "path": "assets/npc/npc04/npc04_blank.webp",
+      "sourcePath": "npc/npc04/npc04_blank.png",
+      "type": "image",
+      "size": 26572,
+      "hash": "a771dc9f45aeacca9a6e722b01e9a5eca68f4745d4142874fa392121e8e25be1"
+    },
+    {
+      "id": "npc/npc04/npc04_confusion",
+      "category": "npc",
+      "path": "assets/npc/npc04/npc04_confusion.webp",
+      "sourcePath": "npc/npc04/npc04_confusion.png",
+      "type": "image",
+      "size": 26518,
+      "hash": "6516e25896cd733dc86776666b9f02c2dc0abedb8c05ad5a4d7fda8e8dd63c4d"
+    },
+    {
+      "id": "npc/npc04/npc04_desperation",
+      "category": "npc",
+      "path": "assets/npc/npc04/npc04_desperation.webp",
+      "sourcePath": "npc/npc04/npc04_desperation.png",
+      "type": "image",
+      "size": 25080,
+      "hash": "200aad8ec3e3f48f737c2bcf4c0358d27a7ed3e64ea37b5b556f5a03d67964f5"
+    },
+    {
+      "id": "npc/npc04/npc04_fear",
+      "category": "npc",
+      "path": "assets/npc/npc04/npc04_fear.webp",
+      "sourcePath": "npc/npc04/npc04_fear.png",
+      "type": "image",
+      "size": 26986,
+      "hash": "54b3fd7b6c337611554023989d5acd82005e65f44e65750f8d87372518ba13bf"
+    },
+    {
+      "id": "npc/npc04/npc04_full",
+      "category": "npc",
+      "path": "assets/npc/npc04/npc04_full.webp",
+      "sourcePath": "npc/npc04/npc04_full.png",
+      "type": "image",
+      "size": 70594,
+      "hash": "521ed0a8bf22176d1324fd8283d1173550445ff73a0e337e072c1a73c6bc785f"
+    },
+    {
+      "id": "npc/npc04/npc04_neutral",
+      "category": "npc",
+      "path": "assets/npc/npc04/npc04_neutral.webp",
+      "sourcePath": "npc/npc04/npc04_neutral.png",
+      "type": "image",
+      "size": 121750,
+      "hash": "7d3442b137865a41825a67a8f03758e79b78ebb90e09b364a2b9a5c64759a423"
+    },
+    {
+      "id": "npc/npc04/npc04_worry",
+      "category": "npc",
+      "path": "assets/npc/npc04/npc04_worry.webp",
+      "sourcePath": "npc/npc04/npc04_worry.png",
+      "type": "image",
+      "size": 25928,
+      "hash": "941eeabc75a20529dbb9eaa6b784a7a6f65a420dc1655c066f6de40c9b47277f"
+    },
+    {
+      "id": "npc/npc05/npc05_anxiety",
+      "category": "npc",
+      "path": "assets/npc/npc05/npc05_anxiety.webp",
+      "sourcePath": "npc/npc05/npc05_anxiety.png",
+      "type": "image",
+      "size": 20742,
+      "hash": "06f744b9ba272d7ab28dec6e4b61998a4839dffcb7396e434e62c798c17030d7"
+    },
+    {
+      "id": "npc/npc05/npc05_cold",
+      "category": "npc",
+      "path": "assets/npc/npc05/npc05_cold.webp",
+      "sourcePath": "npc/npc05/npc05_cold.png",
+      "type": "image",
+      "size": 19960,
+      "hash": "4f7b657737e6ba639ec068cba897b506a762d438dbe2916f7b40370c6cb08ef8"
+    },
+    {
+      "id": "npc/npc05/npc05_friendly",
+      "category": "npc",
+      "path": "assets/npc/npc05/npc05_friendly.webp",
+      "sourcePath": "npc/npc05/npc05_friendly.png",
+      "type": "image",
+      "size": 21354,
+      "hash": "8b08d474fef050907f161eef9666e67867edb6682561eb54bac0a328e7665e47"
+    },
+    {
+      "id": "npc/npc05/npc05_full",
+      "category": "npc",
+      "path": "assets/npc/npc05/npc05_full.webp",
+      "sourcePath": "npc/npc05/npc05_full.png",
+      "type": "image",
+      "size": 49972,
+      "hash": "cb40d094691f48f95b0a6512d58b5a13be3aec317f7dd7beeda97f7bc173cb0b"
+    },
+    {
+      "id": "npc/npc05/npc05_neutral",
+      "category": "npc",
+      "path": "assets/npc/npc05/npc05_neutral.webp",
+      "sourcePath": "npc/npc05/npc05_neutral.png",
+      "type": "image",
+      "size": 119536,
+      "hash": "cef3ec22da62c5bdf4a2372e2ea1ce0dc5fdb1d85ab9685afc558eebc274d98f"
+    },
+    {
+      "id": "npc/npc05/npc05_stare",
+      "category": "npc",
+      "path": "assets/npc/npc05/npc05_stare.webp",
+      "sourcePath": "npc/npc05/npc05_stare.png",
+      "type": "image",
+      "size": 20546,
+      "hash": "47d282d84c5ef716797818b6f4bbf2eb95f55749be0cce824fccc0633f4e49ae"
+    },
+    {
+      "id": "npc/npc05/npc05_suspicion",
+      "category": "npc",
+      "path": "assets/npc/npc05/npc05_suspicion.webp",
+      "sourcePath": "npc/npc05/npc05_suspicion.png",
+      "type": "image",
+      "size": 20574,
+      "hash": "097e613e23533cfb68f6cf05bb56efe2d6185d9c49e5534fd829e93e02305acb"
+    },
+    {
+      "id": "prologue/cg_p01",
+      "category": "prologue",
+      "path": "assets/prologue/cg_p01.webp",
+      "sourcePath": "prologue/cg_p01.png",
+      "type": "image",
+      "size": 97526,
+      "hash": "bdb69d2b06b9f803829e7a9602d6f7b608586fcf02689c99ec271500dc4c9a9a"
+    },
+    {
+      "id": "prologue/cg_p02",
+      "category": "prologue",
+      "path": "assets/prologue/cg_p02.webp",
+      "sourcePath": "prologue/cg_p02.png",
+      "type": "image",
+      "size": 117268,
+      "hash": "4cde4c5147f03be264c464c3676a2ce7ee432cfb15539ffc0fb6399de619f6d7"
+    },
+    {
+      "id": "prologue/cg_p03",
+      "category": "prologue",
+      "path": "assets/prologue/cg_p03.webp",
+      "sourcePath": "prologue/cg_p03.png",
+      "type": "image",
+      "size": 74534,
+      "hash": "38d98cfceb60c429962b892e93c2da87fba7d5df438deea2a52edb7eaa23f30e"
+    },
+    {
+      "id": "prologue/cg_p05",
+      "category": "prologue",
+      "path": "assets/prologue/cg_p05.webp",
+      "sourcePath": "prologue/cg_p05.png",
+      "type": "image",
+      "size": 76044,
+      "hash": "d9d22ea0ef225c499072d39f7c5add6c058f977c0304ba79b4444716ab561c60"
+    },
+    {
+      "id": "title/title01",
+      "category": "title",
+      "path": "assets/title/title01.webp",
+      "sourcePath": "title/title01.png",
+      "type": "image",
+      "size": 196524,
+      "hash": "b3dc682ef635caa73724b617a121f7e24144c8653b11f013482554dc6258c9dd"
+    },
+    {
+      "id": "title/title02",
+      "category": "title",
+      "path": "assets/title/title02.webp",
+      "sourcePath": "title/title02.png",
+      "type": "image",
+      "size": 62648,
+      "hash": "2c14c2d69625c90f936a4ff622d1c3fe3579c52f4ea3107e60c3055dbe63fccc"
+    },
+    {
+      "id": "title/title03",
+      "category": "title",
+      "path": "assets/title/title03.webp",
+      "sourcePath": "title/title03.png",
+      "type": "image",
+      "size": 180914,
+      "hash": "458004001317d4f0b2e8a4e21526873bbfaae038d21953d72cefc1b36c7b8aeb"
+    }
+  ]
+}

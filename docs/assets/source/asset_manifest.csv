@@ -1,0 +1,129 @@
+﻿asset_id,category,path,original_path,width,height,bytes,sha256,status,runtime_candidate,notes
+l03_wall_missing_202,archive,archive/bg/l03_wall_missing_202.png,205호가 사라진 복도 벽.png,1671,941,2023755,03ec437febc7bc209b0f14d702a8f2e68b240de50e13a6d2152f3e52df086031,reference_only,False,202호까지 벽으로 바뀐 이전 시안
+l10_name_erased,archive,archive/bg/l10_name_erased.png,"지워진 아파트 이름, 관리사무소.png",1672,941,2063149,0833147a84f679c67b71d256bebc805ae4d062c5e647df1541be573381451771,reference_only,False,아파트 명칭까지 지워진 이전 시안
+l11_sign_erased,archive,archive/bg/l11_sign_erased.png,사라진 표지판의 기록보관실.png,1671,941,1996645,5ec3c9d18ad7083a5ec80cb28441dfa0220ec597d65ec90634b203b780ee6576,reference_only,False,간판까지 지워진 이전 시안
+npc01_neutral_sheet,archive,archive/npc/npc01/npc01_neutral_sheet.png,npc01_neutral.png,504,504,345372,f39c85b2b625a0c1ea1cc9df9d78f8d4feeaeb03a5009938d1961ae3af03ba70,reference_only,False,저해상도 표정 시트 기본 표정; 고해상도 기본 프로필 우선
+npc02_neutral_sheet,archive,archive/npc/npc02/npc02_neutral_sheet.png,npc02_neutral.png,507,507,322229,28fe3a555f9aa1bec1a5a4689d25aceef0e3f5b09c422827a58f490ca1f6263b,reference_only,False,저해상도 표정 시트 기본 표정; 고해상도 기본 프로필 우선
+npc03_neutral_sheet,archive,archive/npc/npc03/npc03_neutral_sheet.png,npc03_neutral.png,508,508,327230,10d5882b776abb3ffaf31679d7a14350ce5ab9b775db5b918c3902e5297b7c56,reference_only,False,저해상도 표정 시트 기본 표정; 고해상도 기본 프로필 우선
+npc04_neutral_sheet,archive,archive/npc/npc04/npc04_neutral_sheet.png,npc04_neutral.png,508,508,326120,b9f08c7927d587dda6cc6951492d400a63994ffbd74e17b98bb6edd0e2bd3190,reference_only,False,저해상도 표정 시트 기본 표정; 고해상도 기본 프로필 우선
+npc05_neutral_sheet,archive,archive/npc/npc05/npc05_neutral_sheet.png,npc05_neutral.png,508,508,316376,1abf9e24dd63c0e4e1c658d23719414db4584b90a2d8ded983a3590ab3a78667,reference_only,False,저해상도 표정 시트 기본 표정; 고해상도 기본 프로필 우선
+l01_anomaly,bg,bg/l01_anomaly.png,bg/l01_anomaly.png,1672,941,2075187,27490d4d91441dfd4fd04b76439d4d1db3f27cb4d99e24705cf80d645c7b16dd,organized,True,
+l01_normal,bg,bg/l01_normal.png,bg/l01_normal.png,1672,941,2182297,20f012bc9822e64b5542d0a179a0a005868d08973a28a5e4d61861aaca3ea163,organized,True,
+l02_ajar,bg,bg/l02_ajar.png,bg/l02_ajar.png,1672,941,1793180,f262b180b5afc31702f22ce8fd89d78e420c50b6c5582576831d229aa441b0c3,organized,True,
+l02_normal,bg,bg/l02_normal.png,bg/l02_normal.png,1672,941,1877274,c783c12055fd911c59a08be16788a9ccb03f39d73eb66ea2819b34e14b3387c5,organized,True,
+l02_notice,bg,bg/l02_notice.png,bg/l02_notice.png,1672,941,2039888,6cb3da6a372c3098106499a843a56cd217c976c23b9ce8612f30b3290b505ef6,organized,True,
+l03_205_wall,bg,bg/l03_205_wall.png,문이 사라진 복도의 밤.png,1671,941,1938795,373131e6b773a45c44d6f173d7ecb0b426a4489716afbaacb786e4fbfe57eda2,organized,True,
+l03_distorted,bg,bg/l03_distorted.png,끝없이 이어지는 복도.png,1670,941,1984262,a871c998f901a08d75bf3275e53fcdff7a4ef2247c154704127bae915ff314ee,organized,True,
+l03_no_plate,bg,bg/l03_no_plate.png,205번 표지 없는 아파트 복도.png,1672,941,1942800,345de91241540bd2a0f90439965d7a96d4ee8816ba1335ba6b2be1e4a049e6d8,organized,True,
+l03_normal,bg,bg/l03_normal.png,bg/l03_normal.png,1672,941,2252023,cdafed14e04c114bbb976b0f4c909967be2ad091f17ed94ab0b440b2b7c33730,organized,True,
+l04_normal,bg,bg/l04_normal.png,bg/l04_normal.png,1672,941,2377897,496849917355890f818f45b322e7307c10dc2ec1b1c7dd8f6858448714eeab79,organized,True,
+l05_monitor_glitch,bg,bg/l05_monitor_glitch.png,글리치 이상현상이 나타난 개발자 방.png,1671,941,1843497,0481af6422474b86473573a7896f9f48e865619ef397c1c25a7a20febd97b323,organized,True,
+l05_normal,bg,bg/l05_normal.png,bg/l05_normal.png,1671,941,1929995,3f7d7cddfa21dc5261ff4400999e47f4853abcd6e7436372041f63d68da792ed,organized,True,
+l06_normal,bg,bg/l06_normal.png,bg/l06_normal.png,1672,941,2090691,b6a56d8b00dd806cea170d027c9848916e5f6eecf1f060b2c80fe562bb9e7cb6,organized,True,
+l06_photo_erased,bg,bg/l06_photo_erased.png,사람 없는 풍경 사진의 아늑한 침실.png,1671,941,2045684,a22e64527d4d72fb7cba56d0eba1f5408618c8673a52944a36d751811cf8f158,organized,True,
+l07_no_plate,bg,bg/l07_no_plate.png,번호판 자국이 남은 낡은 복도 문.png,1672,941,1943926,2f2e0d88126a532ee5d6ba145e09957d0c4c2a76c8ebd98e2566340f5bbc3a7c,organized,True,
+l07_normal,bg,bg/l07_normal.png,bg/l07_normal.png,1672,941,2153268,05063e3ea5f62cc1416d74136fd12a458c36ce1ed1f7670e0ab7c1d31eac4d42,organized,True,
+l07_wall,bg,bg/l07_wall.png,문이 사라진 낡은 복도 벽.png,1672,941,2109086,5b3d0c9ac2800d759009b93d1933b7887d4fbe1e0edfdba9ae067932a31ed954,organized,True,
+l08_lights_off,bg,bg/l08_lights_off.png,비상등만 켜진 어두운 계단실.png,1672,941,1806439,bd1eb2baa229030e7142bef12e0eb1b8adb51af7aad8aaa8ac8abfd663a7fca2,organized,True,
+l08_normal,bg,bg/l08_normal.png,bg/l08_normal.png,1672,941,2114082,d34ab55e25366a3f2a73fb1f9afc0a16fa03d4606ea8191e1561a31c98b8bfaa,organized,True,
+l09_floor_13,bg,bg/l09_floor_13.png,엘리베이터 13층 표시 복도.png,1672,941,2124895,84760e037b71083909058034e2f97aac363b8f34f93920dad9f1f4e7e973b2d4,organized,True,
+l09_normal,bg,bg/l09_normal.png,bg/l09_normal.png,1671,941,2339395,3597542830b4b90f113087190093b40e64c8489f0f3ef58bc289add403bca717,organized,True,
+l10_map_103_erased,bg,bg/l10_map_103_erased.png,서림아파트 단지 안내도 변경 관리사무소.png,1670,941,2161298,4edcc417c2969a4c586d5e6af2567aa48164974928431461069b530afa1dc026,organized,True,
+l10_normal,bg,bg/l10_normal.png,bg/l10_normal.png,1671,941,2153887,3e9abb269a36d50e77384ebfa04ab8695770926d97623896bb07fce6ca967281,organized,True,
+l10_records_erased,bg,bg/l10_records_erased.png,기록이 사라진 서림아파트 관리사무소.png,1670,941,2218409,1196ff0a8375db95695e4f1d564a7909a14673275d2e0f6c1b58d88326695307,organized,True,
+l11_normal,bg,bg/l11_normal.png,bg/l11_normal.png,1672,941,2105739,cbe712e7fcf8727b25abc167665c75a8905caa8e89e560c2d1afe71431227c67,organized,True,
+l11_records_erased,bg,bg/l11_records_erased.png,텍스트가 사라진 기록보관실.png,1672,941,1949258,0e4fd8f0f6326ddb16ffed681ad3caa955eabb3fe8c44460293025c3fcfd3869,organized,True,
+l12_building_erased,bg,bg/l12_building_erased.png,비 내린 아파트 단지의 빈터.png,1671,941,2851680,794235c44a1af7001c1e6e79af4132d1b9870d929696715ca8b285466e12d7c5,organized,True,
+l12_no_building_number,bg,bg/l12_no_building_number.png,비 내린 아파트 입구 풍경.png,1671,941,2958104,60758336ca3e1fd174a62afbe6feb25f0862ddf8f5b539333cd11ae42982a177,organized,True,
+l12_normal,bg,bg/l12_normal.png,bg/l12_normal.png,1672,941,3120450,06995d9d746137f7fdf56ce923aae4d57231dae96f451000ec23908659fe3907,organized,True,
+end01_climax,ending,ending/end01_climax.png,end01_climax.png,506,1024,758646,374d8f85f002f0088a87c8e36514cfe94a3d5f0e4c75d89e0ca017a73c283ade,draft,False,세로형 원본; 유진의 육체 귀환 및 단체 화해 장면은 원문과 불일치.
+end01_final,ending,ending/end01_final.png,end01_final.png,506,1024,954532,32fcd20d318389092e2c721eafea883fedb5d8d369b7382557a6b2569acb3e7d,draft,False,세로형 원본; 유진의 육체 귀환 및 단체 화해 장면은 원문과 불일치.
+end01_intro,ending,ending/end01_intro.png,end01_intro.png,506,1024,744490,59a547231f2dbf6574cb4fce2bdd26da52e0c602097a1b9a061f734208ac9593,draft,False,세로형 원본; 유진의 육체 귀환 및 단체 화해 장면은 원문과 불일치.
+end02_climax,ending,ending/end02_climax.png,end02_climax.png,506,1024,648180,b6346465b935188efd0c30fd4535ebbecfe2de8ee3daf0e82cb3b5dd318ef190,draft,False,세로형 원본; 입주민 기록 조사·유진 외부 등은 이사 대본과 불일치.
+end02_final,ending,ending/end02_final.png,end02_final.png,506,1024,777182,03c21ccc96886bcd982e798b66b68930aa6f52c0d102743549303eab8139659f,draft,False,세로형 원본; 입주민 기록 조사·유진 외부 등은 이사 대본과 불일치.
+end02_intro,ending,ending/end02_intro.png,end02_intro.png,506,1024,684308,6ca96220eb4cf097fbf32bb9c8e2f202ed84cddaa4d16ad76fd766c4f3510a10,draft,False,세로형 원본; 입주민 기록 조사·유진 외부 등은 이사 대본과 불일치.
+end03_climax,ending,ending/end03_climax.png,end03_climax.png,506,1024,579746,fe99fd469c731a2264eccc3a897f4dfd4bcab84f591b41c8920cbd800f7247b1,draft,False,세로형 원본; 205호와 유진의 등장 및 소장 장면은 204호 삭제 대본과 불일치.
+end03_final,ending,ending/end03_final.png,end03_final.png,506,1024,669622,32ee3caf4282a5f7725611861e369316a6d1ad1e95cc4bfa4dd17ec16f96a956,draft,False,세로형 원본; 205호와 유진의 등장 및 소장 장면은 204호 삭제 대본과 불일치.
+end03_intro,ending,ending/end03_intro.png,end03_intro.png,506,1024,663466,e4ec2ce05764cc29aadeaaf714204fc1b19eec73f626eefe8aba6c1ef3067a27,draft,False,세로형 원본; 205호와 유진의 등장 및 소장 장면은 204호 삭제 대본과 불일치.
+end04_climax,ending,ending/end04_climax.png,end04_climax.png,506,1024,684804,ede63b55bb19a330507aa87655744b1e68899f1a8b1acdcfb24dea2ed7e24aba,draft,False,세로형 원본; 공터 및 소장 직인 장면은 203호 후보 지정 엔딩과 불일치.
+end04_final,ending,ending/end04_final.png,end04_final.png,506,1024,927051,145963cebf492be5fda2ccdcc6dd5c3cfb10ca669f457a262cc5fc1ef04f0cc7,draft,False,세로형 원본; 공터 및 소장 직인 장면은 203호 후보 지정 엔딩과 불일치.
+end04_intro,ending,ending/end04_intro.png,end04_intro.png,506,1024,696232,2e1e2bd539c73e3dc800f894becd13f0d514d0061ca22fe407dfac9ccb4180cb,draft,False,세로형 원본; 공터 및 소장 직인 장면은 203호 후보 지정 엔딩과 불일치.
+end05_climax,ending,ending/end05_climax.png,end05_climax.png,506,1024,751646,8cbfdd159937b4e18c7a6606f70e9f31f12b7ceed76c12bf2d171b2afe2dc27e,draft,False,세로형 원본; 103호 현관 및 복도 반복은 관리자 인계 대본과 불일치.
+end05_final,ending,ending/end05_final.png,end05_final.png,506,1024,1000822,1013b34b5226d8e0589dcc69d929c23136fbe3c54af6ebc061a88f78030e7330,draft,False,세로형 원본; 103호 현관 및 복도 반복은 관리자 인계 대본과 불일치.
+end05_intro,ending,ending/end05_intro.png,end05_intro.png,506,1024,716142,d336db5cd66d9561141b273ae97abcf8f145bac703b4350c0896625bf36fa5a7,draft,False,세로형 원본; 103호 현관 및 복도 반복은 관리자 인계 대본과 불일치.
+e01,evidence,evidence/e01.png,e01.png,1055,1491,2449947,b9f6e7d627c510f695bc056743d720d237af56b1bb83a594397bff2f26503ca0,review_required,True,임차인 이름 동적 표시 필요; 좌표 신규 제안
+e02,evidence,evidence/e02.png,e02.png,1055,1491,2336846,97d1e6dc9aff3b7ee19198ae641177dac1d45c29879184a36356929234276940,organized,True,
+e03,evidence,evidence/e03.png,e03.png,1448,1086,2450870,3d33183cfafa736187aade0b08b437288249cf395a7683d29a10e953bd946bf8,organized,True,
+e04,evidence,evidence/e04.png,e04.png,1055,1491,2129381,743a9db93b6dd304a4957071c35e33c37ef9ded462f8816d864925c68bcf9679,organized,True,
+e06,evidence,evidence/e06.png,e06.png,1448,1086,2218509,af86f1b4f6598c43f96fc506edcaf64c1d5094c2e5da9fa585c45821edaa2ead,organized,True,
+e07,evidence,evidence/e07.png,e07.png,1055,1491,2181657,feefb111b9bb1caaea4b0ef36637d1a7cd2c464e4a412e46cf02eef0621574fd,organized,True,
+e08,evidence,evidence/e08.png,e08.png,1055,1491,2127264,af8e7921cad8cfc4303f13eed0895b0547bcb926c411ab0aa60fcb60ca7c24ef,organized,True,
+e09,evidence,evidence/e09.png,e09.png,1086,1448,2499557,3759a28438da927a2952c3dc8f3e806de2bb0d12ccc64d03f63fbc1b12ec4dad,organized,True,
+e10,evidence,evidence/e10.png,e10.png,1240,1664,2397537,0cb8225a9bd44b820b843c23c67f2a89171d4fad327f9feb768e2d317a1a41e0,organized,True,
+e11,evidence,evidence/e11.png,e11.png,1448,1086,2240146,b0b87e8e37d1401ed61b68704d5cf28f8494f0c31d6595dddbe528cfdcb4268c,organized,True,
+e12,evidence,evidence/e12.png,e12.png,1240,1664,2116360,c1d29baf9a84ae5a0e012a3c94aaa2dda3ca9ee8a2be870a78c538b9874e07b2,organized,True,
+e13,evidence,evidence/e13.png,e13.png,1086,1448,3227074,3f451f1158a7f1a8a290494eeb15d91274e54675ed610c3e826d1c23a12e32d2,organized,True,
+e16,evidence,evidence/e16.png,e16.png,1240,1664,2022094,e0e38c84656b674699ce64555ba5211eb2ab88a9d584223cbc7d09f927b7e329,organized,True,
+e17,evidence,evidence/e17.png,e17.png,1536,1024,2447983,48e7baab540d4dc7d598c0bc6749ce94511e1b13d6f9400cd904285b0e002594,review_required,True,NPC 기본 머리 묶음과 달리 풀린 머리
+e19,evidence,evidence/e19.png,e19.png,1055,1491,1478817,510988dcf62ac9f0764d446166b48c88295946787d9193aa07e6022ff234caee,organized,True,
+e20,evidence,evidence/e20.png,e20.png,1055,1491,2192589,2f361017bdb36d2bcd1626db680ca9859e5cae1045dbdf7f56ded82c2b70cd57,organized,True,
+e21,evidence,evidence/e21.png,e21.png,1055,1491,1462819,cb752dc5a50387376637befcddd15c57f055ed11cd1e683eefff7bf7c96b5dd8,organized,True,
+e22,evidence,evidence/e22.png,e22.png,1055,1491,1461970,001de041f0865eadca200ee906135ce221c6a5fa04e37d411bf1b3ab2fbe1e76,organized,True,
+e23,evidence,evidence/e23.png,e23.png,1055,1491,1474832,e151a7a721afcc3f5564068aba142c06cbe9bd1c4494e2147812c6bc26f63a27,organized,True,
+e24,evidence,evidence/e24.png,e24.png,1055,1491,1456289,94092b9b61c4c7f6bfae542d51c1d8009bfbc4beaccfb514e5742fc747c46b77,organized,True,
+e25,evidence,evidence/e25.png,e25.png,1055,1491,1467583,db7f4ccdd75e7262065af7c458bdb78d1c9bcc3811fb59d46daed7e2f3bbd7a7,organized,True,
+e26,evidence,evidence/e26.png,e26.png,1055,1491,1476374,ea1add5a591e54c6cc585ea9ea5b92a9eab5dc39d2d7f04313a3c738f3814948,organized,True,
+e27,evidence,evidence/e27.png,e27.png,1055,1491,1485347,015b8c8f803e93e406d75c5f3e419106834f6bbf8d0a6408d303c3a2128da0f1,organized,True,
+e28,evidence,evidence/e28.png,e28.png,3072,2048,7323610,18b5c6fca164da6796438a1808ea617b74cc992599cd5d6d1d619757c2352f8a,organized,True,
+e29,evidence,evidence/e29.png,e29.png,1055,1491,1478180,1c063f6dacad6a868f83a546fb03d7e0e1de0642b6d81435176a135e278fda02,organized,True,
+e30,evidence,evidence/e30.png,e30.png,1055,1491,2179166,13ed28575d2934edd5b324dc6918e2736be2a8db848aedb15415b45f3c516f64,organized,True,
+cg_h02,horror,horror/cg_h02.png,cg_h02.png,1672,940,1040559,0e2e41474641b2b52fbb844ff03480f09305ed0ea1b8d7872211cebcf23f1816,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_h05,horror,horror/cg_h05.png,cg_h05.png,1672,940,1496246,79102ad28921acdf7588814932c8a440c2881eb42d02666dbbda71bab0923c9e,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_h07,horror,horror/cg_h07.png,cg_h07.png,1672,940,1284720,40aecca7ad0a9731bb257407b2acf97e3624bdbb2c516699abe3ce7a02564fd3,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_h09,horror,horror/cg_h09.png,cg_h09.png,1672,940,980744,de4443bd7a744acc2c595f2be08b192d0cd4f93338e1316b1099b8faf220b3cd,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_h10,horror,horror/cg_h10.png,cg_h10.png,1672,940,1139515,3218acb69abbb596cf27e02203c496c132fa10a9b5297f498a97acb333c125fe,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_h12,horror,horror/cg_h12.png,cg_h12.png,1672,940,826136,f35e8ae6801f7a7e09b06604349ca6c0c93cf716128cec8b8a106d22c5e57ec3,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_h13,horror,horror/cg_h13.png,cg_h13.png,1672,940,1674573,bc14d62a3337afa6d3ddf783bc01b2f3db57a65455933bfc49d1613832c6b0ad,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_h15,horror,horror/cg_h15.png,cg_h15.png,1672,940,582983,3db2c8f8ec822351a5d47d79be1a89235f30a995d1f45b11b34dafb6b758ad31,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+npc01_anxiety,npc,npc/npc01/npc01_anxiety.png,npc01_anxiety.png,504,504,339781,d1dba6fac605d55996bc6d53fbe778cd5e008cb9c225ca12ab704af8fb16b4f2,organized,True,
+npc01_avoid,npc,npc/npc01/npc01_avoid.png,npc01_avoid.png,504,504,340590,c042952a630068f0e8e7f681b19866504c8cbe26d1f81b7757ef185bc9a76b82,organized,True,
+npc01_confusion,npc,npc/npc01/npc01_confusion.png,npc01_confusion.png,504,504,339877,1cdc41ba4c0434870f41a9de41e01e8b294571158e2d765c8fdf39fa199b5e42,organized,True,
+npc01_full,npc,npc/npc01/npc01_full.png,npc/npc01_full.png,1086,1448,1916526,d4c866d5c54968fc4eef6d8f168a3907b6ced76394b7d2cdc4174bb1fcc06024,organized,True,
+npc01_neutral,npc,npc/npc01/npc01_neutral.png,npc/npc01_neutral.png,1086,1448,2415376,40a99ce28585d08a8511bdc7b59148c32a2e9d7a79e04af4524226d82adab0a8,organized,True,
+npc01_sadness,npc,npc/npc01/npc01_sadness.png,npc01_sadness.png,504,504,338251,d90d9fcb58aa532b862ad47c43cb76fc9d16afcf9d546ae982823342f1532d26,organized,True,
+npc01_sobbing,npc,npc/npc01/npc01_sobbing.png,npc01_sobbing.png,504,504,342891,05914b54eec110cdaf8907351344f9a6e6bb04592cf8417e2ec184fa806f014c,organized,True,
+npc02_anger,npc,npc/npc02/npc02_anger.png,npc02_anger.png,507,507,313633,81c1700bdacf926c956757340ec220a900b4afddebbe7e8e9c074175b8da85b5,organized,True,
+npc02_confusion,npc,npc/npc02/npc02_confusion.png,npc02_confusion.png,507,507,319341,f2f7b09c08c7299b245f5c8193e0985c28be4f14f078a2aa9768f592f992a9b0,organized,True,
+npc02_fear,npc,npc/npc02/npc02_fear.png,npc02_fear.png,507,507,314837,0bd9fa3224caa1580019cc476f9dc7b46b2344e867bc2b0ec42ae99c979c1b06,organized,True,
+npc02_focus,npc,npc/npc02/npc02_focus.png,npc02_focus.png,507,507,313693,af95f01a9c9d77d043cb9d9ce5d02a49d79128bb3d552f6d583cb1204e6ac6a5,organized,True,
+npc02_full,npc,npc/npc02/npc02_full.png,npc/npc02_full.png,1086,1448,1784575,caaa047b050e88fa0521e0c08d176dcfccda3cff69ddc6caecd9bf34aa1b5238,organized,True,
+npc02_neutral,npc,npc/npc02/npc02_neutral.png,npc/npc02_neutral.png,1086,1448,2268853,f0af6a5db61c3b4d58ad2b313d51efd96c2743df8f05505236b54a9428b19515,organized,True,
+npc02_suspicion,npc,npc/npc02/npc02_suspicion.png,npc02_suspicion.png,507,507,320662,7af82e5f8785139a20913f380ff78dce3658e356bc3d0a116d5df0dddd0b95fa,organized,True,
+npc03_anxiety,npc,npc/npc03/npc03_anxiety.png,npc03_anxiety.png,508,508,324711,1a0c410b263f0d3600efa9bd19d90dc6757732d7f43df197b25e92423d382cac,organized,True,
+npc03_full,npc,npc/npc03/npc03_full.png,npc/npc03_full.png,1086,1448,1827704,b90932b6e121fbc430c8d96e68b3d17de7be150b01ca193e581d5d25a01adb49,organized,True,
+npc03_guarded,npc,npc/npc03/npc03_guarded.png,npc03_guarded.png,508,508,324314,adfbcf3bc4987c365c5e8936b8e96d35838e60eda7824a974505071ceb922921,organized,True,
+npc03_guilt,npc,npc/npc03/npc03_guilt.png,npc03_guilt.png,508,508,324962,07534bdb8bf2d9fda5d75c1eedba9679f2ead2cdfe56052bdbbf90d81a9fa5a0,organized,True,
+npc03_neutral,npc,npc/npc03/npc03_neutral.png,npc/npc03_neutral.png,1086,1448,2298959,51a72236ee91f0017905675a1f7e8ff4243925c2353d8c61aa168a38becdfed4,organized,True,
+npc03_tears,npc,npc/npc03/npc03_tears.png,npc03_tears.png,508,508,326616,44fd6653807b47805548695bf532e857aaa463a7fc6ce04b7662b168ec6a427c,organized,True,
+npc03_terror,npc,npc/npc03/npc03_terror.png,npc03_terror.png,508,508,330728,72abe4c3c6f76bddcff9a35aa05ba7b27e07e5cc1fe6bbfc659ab2d77fc62ae7,organized,True,
+npc04_blank,npc,npc/npc04/npc04_blank.png,npc04_blank.png,508,508,325743,7f0151dba5fb5fd2b88926af70f2d92a966d5d47616abf002d1888889d76d819,organized,True,
+npc04_confusion,npc,npc/npc04/npc04_confusion.png,npc04_confusion.png,508,508,325154,ef841ac4d04b1a1ee9dddf24ef4cac6202d353cb0d049d028d2e46b8d5fb53c3,organized,True,
+npc04_desperation,npc,npc/npc04/npc04_desperation.png,npc04_desperation.png,508,508,318181,a46b1c7e314aef9a2b693372e30ef51b628afd1327d7c02e45dac3e10184184f,organized,True,
+npc04_fear,npc,npc/npc04/npc04_fear.png,npc04_fear.png,508,508,327538,377bdceceb00b6a1b8d86d4e6c565e9f9a5f04b30595eda18a8f1ba9ce365104,organized,True,
+npc04_full,npc,npc/npc04/npc04_full.png,npc/npc04_full.png,1086,1448,1819609,da6ebaef2f9f7425b7278f5db72cb3e6510ab5632282d801f29592b2256e7f33,organized,True,
+npc04_neutral,npc,npc/npc04/npc04_neutral.png,npc/npc04_neutral.png,1086,1448,2146529,ac3f5b596d00c3d89ae9f0e756525d9b85073547ea61de9ae7d251c33d0ee6f3,organized,True,
+npc04_worry,npc,npc/npc04/npc04_worry.png,npc04_worry.png,508,508,326609,4b66a60f4e408585b42a7d47d3ef7e513ad881a4da2d33c1913a348a2d4c419d,organized,True,
+npc05_anxiety,npc,npc/npc05/npc05_anxiety.png,npc05_anxiety.png,508,508,308106,1ddd6578b24e6aec492790c5dbb829bff3e8aeae011815d0a9586d214c383cc6,organized,True,
+npc05_cold,npc,npc/npc05/npc05_cold.png,npc05_cold.png,508,508,304785,5208ce938280cb11ec3e89143a00c75c7a8a31676ab94912fd3b9aaddaa2db53,organized,True,
+npc05_friendly,npc,npc/npc05/npc05_friendly.png,npc05_friendly.png,508,508,311731,07773928b55bf4534f86ac4d93bb323a88f0ae1c97fcc0e02d422d014dbcb970,organized,True,
+npc05_full,npc,npc/npc05/npc05_full.png,npc/npc05_full.png,1086,1448,1717349,08def117aaa382186037a66ba4ec84be15fe4b912e2e18d1cd5d2404c82abb4a,organized,True,
+npc05_neutral,npc,npc/npc05/npc05_neutral.png,npc/npc05_neutral.png,1086,1448,2091118,1faec9274c325a3346f3519a790d1b48ce993a243eacf19eb7c2e42c6fa5ed9c,organized,True,
+npc05_stare,npc,npc/npc05/npc05_stare.png,npc05_stare.png,508,508,305144,10304e0bbfbd4f99f2344fd12aa3800dd80be6001d8581e8ce6be0db8cd200b8,organized,True,
+npc05_suspicion,npc,npc/npc05/npc05_suspicion.png,npc05_suspicion.png,508,508,307629,b7dff345aa821cf7c6812735d0bf34edf5f6a9e008a8d019d1b834f54cd62ecd,organized,True,
+cg_p01,prologue,prologue/cg_p01.png,cg_p01.png,1672,940,1185013,0c899bf2abd727d2fcdb727b9d12996b024dc4c28bcd9693701e20a69fd18a00,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_p02,prologue,prologue/cg_p02.png,cg_p02.png,1672,940,1346067,1d959db38bfff062dd3a7abbd9faee9e9795fa73688358c8d8f13f4e920a6652,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_p03,prologue,prologue/cg_p03.png,cg_p03.png,1672,940,1078450,8176a54af681ec5e4476c68cd02f3fdbcc724d5ed424f1e684550ca6697c9245,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+cg_p05,prologue,prologue/cg_p05.png,cg_p05.png,1672,940,1141468,4e9bc72c5a196f6ac476f0b42136ab7eb605a2493e735ac4238001f286b132dc,review_required,True,공간 일관성 및 화면 확대 품질 확인 필요
+title01,title,title/title01.png,title01.png,1920,1080,2321630,beee60e20c44df43a21beaa92c443749340a28da3bc4e0dfb99c838d03088c57,review_required,True,P00 점등 창문 수 검수 및 소등 연출 별도
+title02,title,title/title02.png,title02.png,1080,1620,664392,59f5a22e12ba7e2cd987af9bdc6ec508282d8a5eee677c7d43eb6e6daa874711,organized,True,
+title03,title,title/title03.png,title03.png,1920,1080,2106170,a75adec30f43d0b89d6c71e9d224574efcf845c054f4f4bba8861c0532efbdc4,organized,True,
