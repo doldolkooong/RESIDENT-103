@@ -1,0 +1,69 @@
+
+# Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Node.js
+node_modules/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Database
+postgres_data/
+*.sqlite3
+*.dump
+*.backup
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.zip
+
+# Private assets
+/assets/
+/backend/server/assets/
+
+# AI knowledge and scenario data
+/backend/server/scenario/
+/docs/scenario/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.example.tfvars
