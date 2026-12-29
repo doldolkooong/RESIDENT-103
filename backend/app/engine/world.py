@@ -1,10 +1,7 @@
 from pydantic import BaseModel, Field
 
-from app.engine.content import catalog, verify_release
-
-verify_release()
-
-from server.scenario.kb.reference import rules
+from app.engine import rules
+from app.engine.content import catalog
 
 
 class Relationship(BaseModel):

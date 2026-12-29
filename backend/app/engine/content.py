@@ -31,6 +31,13 @@ def load(name: str):
 
 
 @cache
+def lines(name: str):
+    verify_release()
+    records = (ROOT / "data" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
+    return tuple(json.loads(line) for line in records if line.strip())
+
+
+@cache
 def catalog(name: str):
     rows = load(name)
     result = {row["id"]: row for row in rows}

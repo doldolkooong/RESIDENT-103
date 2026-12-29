@@ -1,9 +1,9 @@
 from dataclasses import replace
 
+from app.engine import rules
 from app.engine.content import catalog
 from app.engine.world import World
 from app.modules.horror.service import event, horror
-from server.scenario.kb.reference import rules
 
 
 def finish(world: World, key: str, events: list):

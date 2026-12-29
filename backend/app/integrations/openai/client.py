@@ -27,14 +27,23 @@ async def generate(client: httpx.AsyncClient, prompt: dict, text: str, usage: di
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": "Bearer " + settings.openai_api_key.get_secret_value()},
         json={
-            "model": settings.openai_model, "store": False,
+            "model": settings.openai_model,
+            "store": False,
             "messages": [
                 {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": json.dumps({"context": prompt, "message": text}, ensure_ascii=False)},
+                {
+                    "role": "user",
+                    "content": json.dumps({"context": prompt, "message": text}, ensure_ascii=False),
+                },
             ],
-            "response_format": {"type": "json_schema", "json_schema": {
-                "name": "dialogue", "strict": True, "schema": schema,
-            }},
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "dialogue",
+                    "strict": True,
+                    "schema": schema,
+                },
+            },
         },
         timeout=settings.openai_timeout,
     )

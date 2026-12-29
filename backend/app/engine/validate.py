@@ -1,7 +1,7 @@
 from app.engine.actions import SCENES
 from app.engine.content import catalog, load
+from app.engine.disclosure import LINES
 from app.modules.location.service import CONNECTIONS
-from server.scenario.kb.reference.context import LINES
 
 
 def validate():
@@ -29,7 +29,8 @@ def validate():
 
     for line in LINES:
         if (
-            line["npc_id"] not in characters or not set(line["fact_ids"]) <= facts.keys()
+            line["npc_id"] not in characters
+            or not set(line["fact_ids"]) <= facts.keys()
             or not set(line["proposed_event_ids"]) <= events.keys()
             or not set(line["gate"].get("shared_evidence", [])) <= evidence.keys()
         ):

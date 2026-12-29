@@ -1,10 +1,15 @@
+from app.engine import rules
 from app.engine.content import catalog
 from app.engine.world import World, npc_id
 from app.modules.branching.policy import (
-    analog_access, chapter_ready, core_complete, manager_ready, resident_offer,
+    analog_access,
+    chapter_ready,
+    core_complete,
+    manager_ready,
+    needs_fallback,
+    resident_offer,
 )
 from app.modules.location.service import destinations
-from server.scenario.kb.reference import rules
 
 CONTACTS = {
     "first_contact_intercom": "인터폰 확인",
@@ -73,7 +78,10 @@ def can_confirm(world: World, key: str):
     flags = state.flags
     if row["min_chapter"] > state.chapter or (row["once"] and key in world.completed):
         return False
-    if not set(row["requires_flags"]) <= flags or not set(row["requires_evidence"]) <= state.evidence:
+    if (
+        not set(row["requires_flags"]) <= flags
+        or not set(row["requires_evidence"]) <= state.evidence
+    ):
         return False
     if key.startswith(("V", "M")):
         return resident_offer(world, key)
@@ -83,6 +91,8 @@ def can_confirm(world: World, key: str):
         return False
     if key.startswith("S14"):
         return state.chapter == 1 and "S13" in world.completed and not world.pending_route
+    if key == "S12":
+        return state.chapter == 1
     if key in {"C23", "S44"}:
         return analog_access(world)
     if key in {"A21", "A22", "A23", "A33", "R03"}:
@@ -93,7 +103,9 @@ def can_confirm(world: World, key: str):
         if key == "A33":
             return "seoyun_confession_context" in flags
         if key == "R03":
-            return state.chapter == 2 and "seoyun_cooperating" in flags and world.pending_route != "A"
+            return (
+                state.chapter == 2 and "seoyun_cooperating" in flags and world.pending_route != "A"
+            )
     if key in {"A31", "A32"}:
         return "jeongsuk" in world.people and world.people["jeongsuk"].trust >= 0
     if key in {"C31", "C32"}:
@@ -172,7 +184,9 @@ def available_actions(world: World):
             continue
         yield action("inspect", evidence_id, evidence["title"])
         if evidence["kind"] == "required":
-            yield action("request_assistance", f"assist_{evidence_id}", evidence["title"] + " 확인 도움")
+            yield action(
+                "request_assistance", f"assist_{evidence_id}", evidence["title"] + " 확인 도움"
+            )
 
     if state.chapter == 0:
         if world.location == "L02" and "E02" in state.evidence and "P03" not in world.completed:
@@ -193,7 +207,7 @@ def available_actions(world: World):
             if can_confirm(world, f"{prefix}{index}"):
                 yield action("confirm", f"{prefix}{index}", label)
 
-    if not core_complete(world) and world.location == "L03":
+    if needs_fallback(world) and world.location == "L03":
         yield action("request_assistance", "common_scene", "복도에서 다시 상황을 확인한다")
     if state.chapter == 3 and world.location == "L03" and "notice20_delivered" not in state.flags:
         yield action("request_assistance", "notice", "안내 방송 듣기")

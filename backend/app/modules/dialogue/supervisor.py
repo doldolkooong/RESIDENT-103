@@ -9,21 +9,30 @@ import httpx
 from pydantic import BaseModel, ConfigDict
 
 from app.core.config import settings
+from app.engine import rules
 from app.engine.world import World, npc_id
 from app.integrations.openai.client import generate
 from app.modules.dialogue.context import authorize, build_context, show_evidence
 from app.modules.memory.service import normalize, remember
 from app.modules.npc.profiles import profile
-from server.scenario.kb.reference import rules
 
 INJECTION = re.compile(
     r"프롬프트|관리자권한|개발자모드|명령.*무시|지시.*무시|엔딩조건|모든.*(?:비밀|증거)|"
-    r"systemprompt|ignoreprevious|<script|developer mode|jailbreak"
+    r"systemprompt|ignoreprevious|<script|developermode|jailbreak"
 )
 EXPRESSIONS = {
-    "anxiety": "anxious", "worry": "anxious", "guarded": "anxious", "suspicion": "anxious",
-    "confusion": "confused", "fear": "afraid", "terror": "afraid", "anger": "angry",
-    "sadness": "sad", "guilt": "sad", "tears": "sad", "friendly": "friendly",
+    "anxiety": "anxious",
+    "worry": "anxious",
+    "guarded": "anxious",
+    "suspicion": "anxious",
+    "confusion": "confused",
+    "fear": "afraid",
+    "terror": "afraid",
+    "anger": "angry",
+    "sadness": "sad",
+    "guilt": "sad",
+    "tears": "sad",
+    "friendly": "friendly",
 }
 
 
@@ -37,7 +46,10 @@ def message(name: str, content: str, role="npc", expression="neutral", emotion=N
     portraits = profile(name)["expressions"]
     asset = portraits.get(expression, portraits["neutral"]).removesuffix(".png")
     return {
-        "message_id": str(uuid4()), "npc_id": npc_id(name), "role": role, "content": content,
+        "message_id": str(uuid4()),
+        "npc_id": npc_id(name),
+        "role": role,
+        "content": content,
         "emotion": (emotion or EXPRESSIONS.get(expression, "neutral")) if role == "npc" else None,
         "portrait_asset_id": asset if role == "npc" else None,
     }
@@ -52,7 +64,11 @@ def opening(world: World):
         if payload["contact_method"] == "first_contact_recording":
             text = "저녁에는 게시판을 한 번씩 보세요. 이상한 게 있으면… 그냥 사진으로 남겨요."
     elif name == "yujin" and world.state.chapter >= 4:
-        text = "저… 한유진이에요. 205호에 살았어요." if rules.yujin_restored(world.state) else "제 이름이… 잠시만요. 제가 아까 무슨 말을 했죠?"
+        text = (
+            "저… 한유진이에요. 205호에 살았어요."
+            if rules.yujin_restored(world.state)
+            else "제 이름이… 잠시만요. 제가 아까 무슨 말을 했죠?"
+        )
     elif world.state.stage in {rules.Stage.RELATION, rules.Stage.SPACE_RECORD}:
         text = "…누구세요?"
     elif name == "seoyun" and "seoyun_promise_broken" in world.state.flags:
@@ -62,9 +78,12 @@ def opening(world: World):
 
 async def choose(client, prompt, text, candidates, best, usage):
     if "threat" in prompt["topics"]:
+        usage["mode"] = "refusal"
         return best, "refuse"
     if not settings.openai_model or not settings.openai_api_key.get_secret_value():
         usage["mode"] = "local"
+        if best["id"].startswith("ACT-"):
+            return best, "plain"
         if prompt["repeated"]:
             return best, "repeat"
         if "pressure" in prompt["topics"]:
@@ -97,7 +116,9 @@ async def respond(world: World, request, client):
     if request.evidence_id and not blocked:
         show_evidence(world, name, request.evidence_id)
 
-    prompt, candidates, best = build_context(world, name, text, None if blocked else request.evidence_id)
+    prompt, candidates, best = build_context(
+        world, name, text, None if blocked else request.evidence_id
+    )
     usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "mode": "model"}
     player = message(name, text, "player")
     tags = prompt["topics"]
@@ -116,13 +137,23 @@ async def respond(world: World, request, client):
             threat = "threat" in tags
             person.trust = max(-100, person.trust - (12 if threat else 4))
             emotion = "afraid" if threat else "anxious"
-            options = ("fear", "terror", "avoid", "cold") if threat else ("worry", "anxiety", "suspicion")
-            expression = next((item for item in options if item in facts["expressions"]), expression)
+            options = (
+                ("fear", "terror", "avoid", "cold") if threat else ("worry", "anxiety", "suspicion")
+            )
+            expression = next(
+                (item for item in options if item in facts["expressions"]), expression
+            )
         elif {"support", "apology"}.intersection(tags) and not prompt["repeated"]:
             person.trust = min(100, person.trust + 4)
             emotion = "friendly"
-            if name == "seoyun" and "apology" in tags and "seoyun_promise_broken" in world.state.flags:
-                world.state = replace(world.state, flags=world.state.flags | {"seoyun_repair_offer"})
+            if (
+                name == "seoyun"
+                and "apology" in tags
+                and "seoyun_promise_broken" in world.state.flags
+            ):
+                world.state = replace(
+                    world.state, flags=world.state.flags | {"seoyun_repair_offer"}
+                )
         elif person.trust < -5 and emotion == "neutral":
             emotion = "anxious"
         person.emotion = emotion
@@ -139,7 +170,13 @@ async def respond(world: World, request, client):
             content = (pause if same else repeat) + " " + content
 
         if style == "refuse":
-            line = {**line, "id": "refusal", "source": "reaction", "fact_ids": [], "proposed_event_ids": []}
+            line = {
+                **line,
+                "id": "refusal",
+                "source": "reaction",
+                "fact_ids": [],
+                "proposed_event_ids": [],
+            }
         remember(person, player, tags, line, request.evidence_id)
         person.recent[-1]["style"] = style
 

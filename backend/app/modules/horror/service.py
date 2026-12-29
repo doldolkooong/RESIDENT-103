@@ -30,5 +30,7 @@ def horror(world: World, events: list, key: str):
     if key in world.completed:
         return
     world.completed.add(key)
-    asset = f"horror/cg_{key.lower()}" if key in {"H02", "H05", "H07", "H09", "H10", "H12"} else None
+    asset = (
+        f"horror/cg_{key.lower()}" if key in {"H02", "H05", "H07", "H09", "H10", "H12"} else None
+    )
     events.append(event("horror_triggered", scene_id=key, text=CAPTIONS[key], asset_id=asset))

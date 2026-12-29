@@ -1,6 +1,6 @@
 from app.engine.content import catalog
+from app.engine.rules import Stage
 from app.engine.world import World
-from server.scenario.kb.reference.rules import Stage
 
 CONNECTIONS = {
     "L01": ["L02"],

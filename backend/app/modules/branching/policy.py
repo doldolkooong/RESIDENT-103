@@ -1,6 +1,6 @@
+from app.engine import rules
 from app.engine.content import catalog, load
 from app.engine.world import World
-from server.scenario.kb.reference import rules
 
 RESIDENTS = ("jeongsuk", "dohyun", "seoyun")
 
@@ -33,7 +33,28 @@ def core_complete(world: World):
     routes = load("branch_rules")["core_events"].get(world.chapter)
     if not routes:
         return True
-    return set(routes[world.route]) <= world.completed or f"fallback_{world.chapter}" in world.completed
+    return (
+        set(routes[world.route]) <= world.completed
+        or f"fallback_{world.chapter}" in world.completed
+    )
+
+
+def needs_fallback(world: World):
+    if core_complete(world):
+        return False
+    if world.route == "A":
+        return "seoyun_promise_broken" in world.state.flags or any(
+            world.people[name].trust < 0 for name in ("seoyun", "jeongsuk") if name in world.people
+        )
+    if world.route == "C":
+        return (
+            world.chapter == "CH02"
+            and "yujin_contact_blocked" in world.state.flags
+            or world.chapter == "CH03"
+            and "dohyun" in world.people
+            and world.people["dohyun"].trust < 0
+        )
+    return False
 
 
 def chapter_ready(world: World):

@@ -2,6 +2,7 @@ from dataclasses import replace
 from uuid import uuid4
 
 from app.core.errors import GameError
+from app.engine import rules
 from app.engine.actions import CONTACTS, available_actions, contacts
 from app.engine.content import catalog
 from app.engine.world import World, npc_id
@@ -10,12 +11,27 @@ from app.modules.ending.service import ending_view, finish
 from app.modules.evidence.service import collect, evidence_view
 from app.modules.horror.service import event, horror
 from app.modules.location.service import location_view
-from server.scenario.kb.reference import rules
 
-TIMES = {"P02": "20:10", "P03": "20:15", "P04": "20:25", "P05": "20:30",
-         "S13": "20:50", "S29": "21:55", "S39": "23:05", "S42": "23:25"}
-SCARES = {"P02": "H01", "P04": "H03", "C22": "H05", "S29": "H04",
-          "A22": "H06", "A32": "H07", "C31": "H08", "S41": "H10"}
+TIMES = {
+    "P02": "20:10",
+    "P03": "20:15",
+    "P04": "20:25",
+    "P05": "20:30",
+    "S13": "20:50",
+    "S29": "21:55",
+    "S39": "23:05",
+    "S42": "23:25",
+}
+SCARES = {
+    "P02": "H01",
+    "P04": "H03",
+    "C22": "H05",
+    "S29": "H04",
+    "A22": "H06",
+    "A32": "H07",
+    "C31": "H08",
+    "S41": "H10",
+}
 
 
 def public_state(world: World, session_id, alias: str, revision: int):
@@ -66,10 +82,18 @@ def begin_contact(world: World, events: list, target: str):
             horror(world, events, "H09")
 
     world.person(name)
+    shareable = [
+        key for key in world.evidence if catalog("evidence")[key]["private_owner"] in {None, name}
+    ]
     open_scene(
-        world, events, "dialogue_started",
+        world,
+        events,
+        "dialogue_started",
         scene_id="P03" if target in CONTACTS else "conversation",
-        npc_id=npc_id(name), name=catalog("characters")[name]["name"], contact_method=target,
+        npc_id=npc_id(name),
+        name=catalog("characters")[name]["name"],
+        contact_method=target,
+        shareable_evidence=shareable,
     )
 
 
@@ -132,8 +156,10 @@ def confirm(world: World, key: str, alias: str, events: list):
             events.append(event("evidence_acquired", evidence_id=evidence_id))
     if key in SCARES:
         horror(world, events, SCARES[key])
-    if key == "C22" or {"P03", "P04"} <= world.completed:
-        horror(world, events, "H02" if key != "C22" else "H04")
+    if key == "C22":
+        horror(world, events, "H04")
+    if {"P03", "P04"} <= world.completed:
+        horror(world, events, "H02")
 
 
 def acknowledge(world: World, events: list, alias: str):
@@ -147,7 +173,9 @@ def acknowledge(world: World, events: list, alias: str):
 
 
 def perform(world: World, kind: str, target: str, alias: str):
-    if not any(item["type"] == kind and item["target_id"] == target for item in available_actions(world)):
+    if not any(
+        item["type"] == kind and item["target_id"] == target for item in available_actions(world)
+    ):
         if kind == "move":
             raise GameError("LOCATION_LOCKED", "현재 이동할 수 없는 장소입니다.")
         raise GameError("ACTION_NOT_AVAILABLE", "현재 실행할 수 없는 행동입니다.")
@@ -168,16 +196,31 @@ def perform(world: World, kind: str, target: str, alias: str):
         advance(world, events)
     elif target == "notice":
         world.state = replace(world.state, flags=world.state.flags | {"notice20_delivered"})
-        open_scene(world, events, "cinematic_started", scene_id="NOTICE-03",
-                   text=catalog("notices")["NOTICE-03"]["text"])
+        open_scene(
+            world,
+            events,
+            "cinematic_started",
+            scene_id="NOTICE-03",
+            text=catalog("notices")["NOTICE-03"]["text"],
+        )
     elif target == "common_scene":
         notice = "NOTICE-02" if world.chapter == "CH02" else "NOTICE-03"
-        open_scene(world, events, "cinematic_started", scene_id=f"fallback_{world.chapter}",
-                   text=catalog("notices")[notice]["text"])
+        open_scene(
+            world,
+            events,
+            "cinematic_started",
+            scene_id=f"fallback_{world.chapter}",
+            text=catalog("notices")[notice]["text"],
+        )
     elif target == "recontact":
         world.completed.add(target)
-        open_scene(world, events, "cinematic_started", scene_id=target,
-                   text="201호, 202호, 203호. 자정 전까지 다시 찾아갈 수 있다.")
+        open_scene(
+            world,
+            events,
+            "cinematic_started",
+            scene_id=target,
+            text="201호, 202호, 203호. 자정 전까지 다시 찾아갈 수 있다.",
+        )
     elif target == "distortion":
         world.state = rules.advance_erasure(world.state)
         if world.state.stage == rules.Stage.RELATION:
@@ -189,7 +232,9 @@ def perform(world: World, kind: str, target: str, alias: str):
                 person.recent.clear()
                 person.trust = 0
                 person.emotion = "neutral"
-            flags = {item for item in world.state.flags if not item.startswith("ledger_record_shown:")}
+            flags = {
+                item for item in world.state.flags if not item.startswith("ledger_record_shown:")
+            }
             world.state = replace(world.state, flags=frozenset(flags))
     else:
         if kind in {"inspect", "request_assistance"}:
@@ -200,7 +245,12 @@ def perform(world: World, kind: str, target: str, alias: str):
     if world.chapter == "CH00" and world.location == "L02" and not world.pending:
         if {"P01", "P02", "P03", "P04"} <= world.completed:
             world.time = TIMES["P05"]
-            open_scene(world, events, "cinematic_started", scene_id="P05",
-                       text="20:30  ·  인터폰에 다시 불이 들어온다.")
+            open_scene(
+                world,
+                events,
+                "cinematic_started",
+                scene_id="P05",
+                text="20:30  ·  인터폰에 다시 불이 들어온다.",
+            )
     rules.validate_state(world.state)
     return events

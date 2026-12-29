@@ -1,9 +1,9 @@
 from collections import defaultdict
 from dataclasses import replace
 
+from app.engine import rules
 from app.engine.content import catalog
 from app.engine.world import World
-from server.scenario.kb.reference import rules
 
 VOTES = {"PENDING": "미정", "SIGNED": "동의", "REFUSED": "거부", "WITHDRAWN": "철회"}
 
