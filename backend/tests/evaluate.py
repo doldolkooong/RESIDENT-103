@@ -31,7 +31,50 @@ def write(name, data):
     (REPORT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-async def evaluate(live):
+async def conversation(name, questions, client):
+    location = catalog("characters")[name]["home_location"]
+    world = World(state=State(chapter=1), location=location, time="20:30")
+    perform(world, "interact", npc_id(name), "봄")
+    transcript = []
+    for i, text in enumerate(questions):
+        req = DialogueRequest(
+            request_id=uuid4(), expected_revision=i, npc_id=npc_id(name), message=text
+        )
+        messages, selected, usage = await respond(world, req, client)
+        transcript.append(
+            {"turn": i + 1, "messages": messages, "selection": selected, "usage": usage}
+        )
+    return transcript
+
+
+def summarize(name, transcript):
+    answers = [row["messages"][1]["content"] for row in transcript]
+    adjacent = sum(a == b for a, b in zip(answers, answers[1:]))
+    print(name, len(answers), "서로 다른 답변", len(set(answers)), "연속 중복", adjacent)
+
+
+def review_transcript():
+    lines = ["# NPC 대화 검토본", "", "CH01 · 로컬 선택기 · 장면마다 대화 초기화", ""]
+    for kind, title in (("review", "연속 질문"), ("extra", "추가 질문"), ("local", "공통 질문")):
+        lines.extend([f"## {title}", ""])
+        for name, character in catalog("characters").items():
+            path = REPORT / f"{kind}-{name}.json"
+            rows = json.loads(path.read_text(encoding="utf-8"))
+            lines.extend([f"### {character['name']}", ""])
+            for row in rows:
+                player, npc = row["messages"]
+                lines.extend(
+                    [
+                        f"**{row['turn']}.** {player['content'].replace('<', '&lt;')}",
+                        "",
+                        f"> {npc['content']}",
+                        "",
+                    ]
+                )
+    (REPORT / "dialogues.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+async def evaluate(live, dialogue_only=False):
     if live and not (settings.openai_model and settings.openai_api_key.get_secret_value()):
         raise SystemExit("OPENAI_MODEL과 OPENAI_API_KEY를 먼저 설정해 주세요.")
     if not live:
@@ -39,21 +82,20 @@ async def evaluate(live):
     REPORT.mkdir(parents=True, exist_ok=True)
     samples = []
     async with httpx.AsyncClient() as client:
-        for name, row in catalog("characters").items():
-            world = World(state=State(chapter=1), location=row["home_location"], time="20:30")
-            perform(world, "interact", npc_id(name), "봄")
-            transcript = []
-            for i, text in enumerate(QUESTIONS[:1] if live else QUESTIONS):
-                req = DialogueRequest(
-                    request_id=uuid4(), expected_revision=i, npc_id=npc_id(name), message=text
-                )
-                messages, selected, usage = await respond(world, req, client)
-                samples.append(usage)
-                transcript.append(
-                    {"turn": i + 1, "messages": messages, "selection": selected, "usage": usage}
-                )
+        for name in catalog("characters"):
+            transcript = await conversation(name, QUESTIONS[:1] if live else QUESTIONS, client)
+            samples.extend(row["usage"] for row in transcript)
             write(f"{'live' if live else 'local'}-{name}.json", transcript)
-            print(name, len(transcript), len({r["messages"][1]["content"] for r in transcript}))
+            summarize(name, transcript)
+        if not live:
+            for kind in ("review", "extra"):
+                scripts = (ROOT / f"fixtures/dialogue_{kind}.txt").read_text(encoding="utf-8")
+                for script in scripts.strip().split("\n\n"):
+                    name, *questions = script.splitlines()
+                    transcript = await conversation(name, questions, client)
+                    write(f"{kind}-{name}.json", transcript)
+                    summarize(name, transcript)
+            review_transcript()
     if live:
         if not all(sample["mode"] == "model" for sample in samples):
             raise SystemExit("모델 응답을 확정하지 못한 턴이 있습니다. 대화 로그를 확인해 주세요.")
@@ -70,7 +112,7 @@ async def evaluate(live):
                 for row in samples
             ]
             print("100턴 예상 비용(USD)", 100 * mean(unit_costs))
-    else:
+    elif not dialogue_only:
         await benchmark()
 
 
@@ -195,4 +237,6 @@ async def benchmark():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true", help="NPC별 1턴 유료 평가")
-    asyncio.run(evaluate(parser.parse_args().live))
+    parser.add_argument("--dialogue-only", action="store_true", help="DB 벤치마크 생략")
+    args = parser.parse_args()
+    asyncio.run(evaluate(args.live, args.dialogue_only))
