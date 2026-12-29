@@ -6,6 +6,11 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "pydantic-settings",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
+    "asyncpg>=0.30,<1",
+    "alembic>=1.15,<2",
+    "httpx>=0.28,<1",
+    "pyjwt>=2.10,<3",
 ]
 [tool.setuptools.packages.find]
 where = ["."]
@@ -17,7 +22,7 @@ dev = [
     "pytest>=9,<10",
     "pytest-asyncio>=1.5,<2",
     "pytest-cov>=7,<8",
-    "httpx",
+    "aiosqlite>=0.21,<1",
 ]
 
 [tool.pytest.ini_options]
