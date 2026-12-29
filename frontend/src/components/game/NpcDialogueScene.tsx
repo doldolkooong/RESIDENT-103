@@ -10,6 +10,8 @@ import { GameButton } from '@/components/ui';
 import { GameApiError, getGameApi } from '@/services/api/game';
 
 import { getAssetUrl } from '@/services/assets/assetService';
+import { useTypingDelay } from '@/stores/settingsStore';
+import { npcNames } from './discovered';
 
 import {
   npcIdSchema,
@@ -94,9 +96,8 @@ function NpcPortrait({
 function NpcLine({ text }: { text: string }) {
   const characters = Array.from(text);
 
-  const [visible, setVisible] = useState(() =>
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? characters.length : 0,
-  );
+  const delay = useTypingDelay(25);
+  const [visible, setVisible] = useState(delay ? 0 : characters.length);
 
   const complete = visible >= characters.length;
 
@@ -105,10 +106,10 @@ function NpcLine({ text }: { text: string }) {
 
     const timer = window.setTimeout(() => {
       setVisible((value) => value + 1);
-    }, 25);
+    }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [visible, complete]);
+  }, [visible, complete, delay]);
 
   return (
     <>
@@ -146,7 +147,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
   const evidence = state.evidence.filter(
     (item) => Array.isArray(shareable) && shareable.includes(item.evidence_id),
   );
-  const name = typeof event.payload.name === 'string' ? event.payload.name : '한유진';
+  const name = typeof event.payload.name === 'string' ? event.payload.name : npcNames[npcId];
   const neutral = `npc/${npcId.toLowerCase()}/${npcId.toLowerCase()}_neutral`;
 
   const recording = event.payload.contact_method === 'first_contact_recording';

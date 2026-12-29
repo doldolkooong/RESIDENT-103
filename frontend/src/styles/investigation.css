@@ -1,0 +1,541 @@
+.r103-muted,
+.r103-empty,
+.r103-note-actions span {
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-xs);
+  word-break: keep-all;
+}
+
+.r103-empty {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 36px 0;
+}
+
+.r103-empty svg {
+  margin-bottom: 12px;
+  color: var(--r103-accent);
+}
+
+.r103-settings,
+.r103-decision,
+.r103-investigation,
+.r103-map,
+.r103-board form,
+.r103-board fieldset {
+  display: grid;
+  gap: var(--r103-space-4);
+  min-width: 0;
+}
+
+.r103-settings fieldset,
+.r103-board fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.r103-settings legend {
+  margin-bottom: 12px;
+}
+
+.r103-settings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--r103-border);
+  padding-top: 16px;
+  cursor: pointer;
+}
+
+.r103-settings input {
+  appearance: none;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  padding: 3px;
+  background: var(--r103-border);
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.r103-settings input::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--r103-text);
+  transition: transform var(--r103-duration-fast);
+}
+
+.r103-settings input:checked {
+  background: var(--r103-accent);
+}
+
+.r103-settings input:checked::before {
+  transform: translateX(18px);
+  background: var(--r103-bg);
+}
+
+.r103-switches {
+  display: flex;
+  border: 1px solid var(--r103-border);
+}
+
+.r103-switches button,
+.r103-map-help button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 6px;
+  background: transparent;
+  color: var(--r103-text-muted);
+  border: 0;
+  font-size: var(--r103-text-sm);
+}
+
+.r103-switches button {
+  flex: 1;
+}
+
+.r103-switches button[aria-pressed='true'] {
+  color: var(--r103-accent);
+  background: rgb(196 174 125 / 9%);
+  box-shadow: inset 0 -2px var(--r103-accent);
+}
+
+.r103-switches button:hover,
+.r103-map-help button:hover {
+  color: var(--r103-accent);
+}
+
+.r103-modal:has(.r103-investigation, .r103-map) {
+  width: min(680px, calc(100% - 24px));
+}
+
+.r103-modal:has(.r103-board) {
+  width: min(1100px, calc(100% - 24px));
+}
+
+.r103-record-filters,
+.r103-record-filters label,
+.r103-note-actions,
+.r103-map-key,
+.r103-map-key span,
+.r103-floor div > *,
+.r103-board label,
+.r103-board details label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.r103-record-filters label {
+  flex: 1;
+  color: var(--r103-text-muted);
+  min-width: 0;
+  background: var(--r103-bg);
+  padding-left: 12px;
+  border: 1px solid var(--r103-border);
+}
+
+.r103-investigation :is(input, select, textarea),
+.r103-board :is(select, textarea, input:not([type='checkbox'])) {
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--r103-border);
+  background: var(--r103-bg);
+  color: var(--r103-text);
+  font-size: var(--r103-text-sm);
+}
+
+.r103-record-filters input {
+  width: 100%;
+  padding-left: 0;
+  border: none;
+}
+
+.r103-investigation textarea,
+.r103-board textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  line-height: 1.7;
+  max-height: 25dvh;
+}
+
+.r103-entries {
+  max-height: 46dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--r103-environment) transparent;
+}
+
+.r103-entries details,
+.r103-entries article {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--r103-border);
+  font-size: var(--r103-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.r103-entries details[open] {
+  background: rgb(16 18 17 / 55%);
+  padding-inline: 18px;
+}
+
+.r103-entries summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: var(--r103-text-md);
+}
+
+.r103-entries summary svg,
+.r103-entries summary:hover,
+.r103-entries strong,
+.r103-entries .r103-votes {
+  color: var(--r103-accent);
+}
+
+.r103-entries details[open] svg {
+  transform: rotate(90deg);
+}
+
+.r103-entries strong {
+  font-size: var(--r103-text-xs);
+}
+
+.r103-entries p {
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.r103-votes {
+  margin-bottom: 12px;
+}
+
+.r103-note-actions {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.r103-note-actions span {
+  margin-right: auto;
+}
+
+.r103-note-actions .r103-button,
+.r103-entries .r103-button {
+  min-height: 34px;
+  font-size: var(--r103-text-sm);
+  padding: 5px 14px;
+}
+
+.r103-map {
+  background-image:
+    linear-gradient(90deg, #c4ae7d08 1px, transparent 1px),
+    linear-gradient(#c4ae7d08 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.r103-map-key {
+  gap: 18px;
+  flex-wrap: wrap;
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-xs);
+}
+
+.r103-map-key span:first-child,
+.r103-floor [aria-current] {
+  color: var(--r103-accent);
+}
+
+.r103-floor {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--r103-environment);
+}
+
+.r103-floor strong {
+  font-family: var(--r103-font-hud);
+  color: var(--r103-text-muted);
+}
+
+.r103-floor div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(142px, 100%), 1fr));
+  gap: 6px;
+}
+
+.r103-floor div > * {
+  padding: 12px;
+  border: 1px solid var(--r103-border);
+  font-size: var(--r103-text-sm);
+  min-height: 52px;
+  word-break: keep-all;
+}
+
+.r103-floor span {
+  color: var(--r103-text-muted);
+  background: var(--r103-surface);
+}
+
+.r103-floor span[aria-current] {
+  background: rgb(196 174 125 / 12%);
+  border-color: var(--r103-accent);
+}
+
+.r103-floor button {
+  background: var(--r103-bg);
+  border-color: var(--r103-environment);
+}
+
+.r103-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  min-height: 0;
+  gap: 22px;
+}
+
+.r103-graph {
+  height: clamp(320px, 64dvh, 620px);
+  background: var(--r103-bg);
+  border: 1px solid var(--r103-border);
+}
+
+.r103-graph .react-flow {
+  --xy-background-color: var(--r103-bg);
+}
+.r103-graph .r103-node {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  font-size: 14px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--r103-text);
+  background: var(--r103-surface);
+  border: 1px solid var(--r103-environment);
+  border-radius: 2px;
+}
+
+.r103-graph .r103-node--npc {
+  border-color: var(--r103-accent);
+  color: var(--r103-accent);
+  font-family: var(--r103-font-display);
+  font-size: 17px;
+}
+
+.r103-board form {
+  overflow: auto;
+  max-height: clamp(320px, 64dvh, 620px);
+  align-content: start;
+  scrollbar-width: thin;
+  padding-right: 5px;
+}
+
+.r103-board fieldset {
+  gap: 10px;
+}
+
+.r103-board label,
+.r103-board details {
+  min-width: 0;
+  color: var(--r103-text-muted);
+  font-size: var(--r103-text-xs);
+}
+
+.r103-board select {
+  flex: 1;
+  width: 0;
+}
+
+.r103-board summary {
+  cursor: pointer;
+  padding-block: 4px;
+  color: var(--r103-accent);
+}
+
+.r103-board details label {
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.r103-board input {
+  accent-color: var(--r103-accent);
+}
+
+[data-large-text='true']
+  :is(
+    .r103-cinematic-text,
+    .r103-npc-line p,
+    .r103-ending-caption p,
+    .r103-story-scene p,
+    .r103-entries p
+  ) {
+  font-size: clamp(18px, 1.9vw, 30px);
+}
+
+[data-reduce-effects='true'] * {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+@media (max-width: 760px) {
+  .r103-modal {
+    padding: 16px;
+  }
+
+  .r103-board {
+    grid-template-columns: 1fr;
+  }
+
+  .r103-graph {
+    height: 260px;
+  }
+
+  .r103-board form {
+    max-height: none;
+  }
+
+  .r103-switches button {
+    gap: 4px;
+    padding-inline: 2px;
+    font-size: 13px;
+  }
+}
+
+/* 세로 화면에서는 배경 비율을 보존하고 조작 영역을 사진 아래로 옮긴다. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .r103-game-viewport .r103-game-stage {
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .r103-game-stage:not(:has(.r103-stage-content)) .r103-scene-image {
+    object-fit: cover;
+  }
+
+  .r103-game-stage:has(.r103-stage-content) .r103-scene-background {
+    top: 82px;
+    bottom: auto;
+    height: min(56.25vw, 38dvh);
+  }
+
+  .r103-game-stage .r103-stage-content {
+    inset: calc(88px + min(56.25vw, 38dvh)) 10px 84px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-content: start;
+    overflow: auto;
+    pointer-events: auto;
+  }
+
+  .r103-game-stage .r103-hotspot {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .r103-hotspot .r103-hotspot-label {
+    position: static;
+    width: 100%;
+    height: 100%;
+    min-height: 46px;
+    transform: none;
+    white-space: normal;
+    word-break: keep-all;
+    text-align: left;
+    border-color: var(--r103-border);
+  }
+
+  .r103-game-stage .r103-stage-content :is(.r103-story-actions, .r103-npc-contacts) {
+    position: static;
+    grid-column: 1 / -1;
+    max-height: none;
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .r103-story-actions h2 {
+    grid-column: 1 / -1;
+  }
+
+  .r103-stage-content .r103-story-scene {
+    padding: 16px;
+  }
+
+  .r103-game-stage .r103-game-bottom {
+    width: calc(100% - 20px);
+    justify-content: space-between;
+    padding: 4px;
+  }
+
+  .r103-game-bottom .r103-hud-button {
+    min-width: 0;
+    font-size: 11px;
+    padding: 4px;
+    flex: 1;
+  }
+
+  .r103-hud-button kbd {
+    display: none;
+  }
+
+  .r103-game-topbar .r103-hud-panel {
+    padding: 6px 9px;
+    gap: 0;
+    max-width: 49%;
+  }
+
+  .r103-hud-panel .r103-hud-chapter {
+    font-size: 14px;
+  }
+
+  .r103-game-stage .r103-npc-layout {
+    inset: 8% 3% 2%;
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 35%) minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .r103-npc-layout .r103-npc-portrait {
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .r103-npc-panel :is(.r103-npc-form textarea, .r103-npc-line p) {
+    font-size: 16px;
+  }
+
+  .r103-game-stage .r103-title-heading {
+    font-size: clamp(30px, 9vw, 52px);
+  }
+
+  .r103-game-stage .r103-title-content {
+    width: 86%;
+  }
+
+  .r103-game-stage .r103-title-menu .r103-button {
+    min-height: 46px;
+  }
+
+  .r103-game-stage .r103-title-footer {
+    font-size: 11px;
+  }
+}

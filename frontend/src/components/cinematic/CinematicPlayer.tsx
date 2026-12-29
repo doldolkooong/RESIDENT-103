@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SceneBackground } from '@/components/game';
 import { GameButton } from '@/components/ui';
+import { useTypingDelay } from '@/stores/settingsStore';
 
 import '@/styles/cinematic.css';
 
@@ -30,13 +31,11 @@ interface CinematicCaptionProps {
 function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const [reducedMotion] = useState(
-    () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-  );
+  const delay = useTypingDelay(35);
 
   const characters = Array.from(frame.text);
 
-  const [visibleCount, setVisibleCount] = useState(reducedMotion ? characters.length : 0);
+  const [visibleCount, setVisibleCount] = useState(delay ? 0 : characters.length);
 
   const complete = visibleCount >= characters.length;
 
@@ -49,10 +48,10 @@ function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
 
     const timer = window.setTimeout(() => {
       setVisibleCount((count) => count + 1);
-    }, 35);
+    }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [visibleCount, complete]);
+  }, [visibleCount, complete, delay]);
 
   function advance() {
     if (!complete) {

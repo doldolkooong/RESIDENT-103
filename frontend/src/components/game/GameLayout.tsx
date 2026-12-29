@@ -6,6 +6,7 @@ import { useGameStore } from '@/stores/gameStore';
 
 import { GameHud } from './GameHud';
 import { SceneBackground } from './SceneBackground';
+import { GameSettings } from './GameSettings';
 
 type Overlay = Exclude<ReturnType<typeof useGameStore.getState>['overlay'], 'none'>;
 
@@ -58,7 +59,11 @@ export function GameLayout({
 
         {overlay !== 'none' && (
           <GameModal open title={overlayTitles[overlay]} onClose={() => setOverlay('none')}>
-            {overlayContent?.[overlay] ?? <p>기능 준비 중입니다.</p>}
+            {overlay === 'settings' ? (
+              <GameSettings />
+            ) : (
+              (overlayContent?.[overlay] ?? <p>표시할 기록이 없습니다.</p>)
+            )}
           </GameModal>
         )}
       </div>

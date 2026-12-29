@@ -36,7 +36,7 @@ export function useGameShortcuts() {
       const { overlay, setOverlay } = useGameStore.getState();
 
       // 열린 모달의 ESC 처리는 네이티브 dialog에 위임한다.
-      if (overlay !== 'none') return;
+      if (overlay !== 'none' || document.querySelector('dialog[open]')) return;
 
       const action = shortcuts[event.key.toLowerCase()];
 

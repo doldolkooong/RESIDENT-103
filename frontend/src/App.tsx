@@ -9,6 +9,8 @@ import { getHealth } from '@/services/api/health';
 import { getApiErrorMessage } from '@/services/api/error';
 import { useGameStore } from '@/stores/gameStore';
 import { env } from '@/constants/env';
+import { useSettingsStore } from '@/stores/settingsStore';
+import '@/styles/investigation.css';
 
 function Home() {
   const { data, isPending, error } = useQuery({
@@ -41,19 +43,27 @@ function Home() {
 }
 
 export default function App() {
+  const largeText = useSettingsStore((state) => state.largeText);
+  const reduceEffects = useSettingsStore((state) => state.reduceEffects);
+
   return (
-    <Routes>
-      {import.meta.env.DEV && <Route path="/dev/cinematic" element={<CinematicPreview />} />}
-      <Route path="/title" element={<TitlePage />} />
-      <Route path="/game/:sessionId" element={<GameEntryPage />} />
-      {import.meta.env.DEV && <Route path="/dev/game-layout" element={<GameLayoutPreview />} />}
-      {import.meta.env.DEV && <Route path="/dev/ui" element={<DesignSystemPage />} />}
-      <Route path="/" element={<TitlePage />} />
-      {import.meta.env.DEV && <Route path="/dev/health" element={<Home />} />}
-      {import.meta.env.DEV && (
-        <Route path="/dev/health/game" element={<Link to="/dev/health">타이틀로 돌아가기</Link>} />
-      )}
-      <Route path="*" element={<Link to="/">잘못된 경로입니다. 돌아가기</Link>} />
-    </Routes>
+    <div data-large-text={largeText} data-reduce-effects={reduceEffects}>
+      <Routes>
+        {import.meta.env.DEV && <Route path="/dev/cinematic" element={<CinematicPreview />} />}
+        <Route path="/title" element={<TitlePage />} />
+        <Route path="/game/:sessionId" element={<GameEntryPage />} />
+        {import.meta.env.DEV && <Route path="/dev/game-layout" element={<GameLayoutPreview />} />}
+        {import.meta.env.DEV && <Route path="/dev/ui" element={<DesignSystemPage />} />}
+        <Route path="/" element={<TitlePage />} />
+        {import.meta.env.DEV && <Route path="/dev/health" element={<Home />} />}
+        {import.meta.env.DEV && (
+          <Route
+            path="/dev/health/game"
+            element={<Link to="/dev/health">타이틀로 돌아가기</Link>}
+          />
+        )}
+        <Route path="*" element={<Link to="/">잘못된 경로입니다. 돌아가기</Link>} />
+      </Routes>
+    </div>
   );
 }

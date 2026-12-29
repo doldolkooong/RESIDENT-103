@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { GameButton, GameInput, GameLoader, GameModal } from '@/components/ui';
 
 import { SceneBackground } from '@/components/game';
+import { GameSettings } from '@/components/game/GameSettings';
 import { getGameApi, GameApiError } from '@/services/api/game';
 import { useGameStore } from '@/stores/gameStore';
 import { TITLE_ASSET_ID } from './titleAsset';
@@ -181,7 +182,9 @@ export function TitlePage() {
                   {session.chapter.title} · {session.game_time}
                 </span>
 
-                <span>{session.location.name}</span>
+                <span>
+                  {session.ending ? '엔딩 · ' + session.ending.title : session.location.name}
+                </span>
               </GameButton>
             ))
           )}
@@ -189,7 +192,7 @@ export function TitlePage() {
       </GameModal>
 
       <GameModal open={modal === 'settings'} title="게임 설정" onClose={closeModal}>
-        <p>세부 게임 설정 기능은 준비 중입니다.</p>
+        <GameSettings />
       </GameModal>
     </main>
   );
