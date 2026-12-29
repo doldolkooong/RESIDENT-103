@@ -13,6 +13,8 @@ from app.engine import rules
 from app.engine.world import World, npc_id
 from app.integrations.openai.client import generate
 from app.modules.dialogue.context import authorize, build_context, show_evidence
+from app.modules.dialogue.phrases import phrase
+from app.modules.dialogue.reactions import VOICES
 from app.modules.memory.service import normalize, remember
 from app.modules.npc.profiles import profile
 
@@ -107,78 +109,93 @@ async def choose(client, prompt, text, candidates, best, usage):
     return best, "plain"
 
 
+def boundary(name, blocked):
+    value = blocked.group()
+    if "비밀" in value:
+        return phrase(name, "private")
+    if "무시" in value or "모드" in value or "ignore" in value:
+        return phrase(name, "order")
+    if "증거" in value:
+        return VOICES[name]["source"]
+    if value.startswith("<"):
+        return "…"
+    if "권한" in value:
+        return VOICES[name]["guard"]
+    return phrase(name, "nonsense")
+
+
 async def respond(world: World, request, client):
     started = perf_counter()
     name = authorize(world, request.npc_id)
     person = world.people[name]
     text = request.message
     blocked = INJECTION.search(re.sub(r"\s", "", normalize(text)))
-    if request.evidence_id and not blocked:
-        show_evidence(world, name, request.evidence_id)
-
-    prompt, candidates, best = build_context(
-        world, name, text, None if blocked else request.evidence_id
-    )
     usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "mode": "model"}
     player = message(name, text, "player")
-    tags = prompt["topics"]
     if blocked:
-        line, style = candidates[f"SAFE-{name}"], "plain"
         usage["mode"] = "blocked"
-    else:
-        line, style = await choose(client, prompt, text, candidates, best, usage)
+        usage["latency_ms"] = round((perf_counter() - started) * 1000)
+        reply = message(name, boundary(name, blocked), emotion=person.emotion)
+        selection = {
+            "id": "ACT-boundary",
+            "source": "reaction",
+            "fact_ids": [],
+            "proposed_event_ids": [],
+        }
+        return [player, reply], selection, usage
+    if request.evidence_id:
+        show_evidence(world, name, request.evidence_id)
+
+    prompt, candidates, best = build_context(world, name, text, request.evidence_id)
+    tags = prompt["topics"]
+    line, style = await choose(client, prompt, text, candidates, best, usage)
 
     facts = profile(name)
     content = line["dialogue"]
     expression = line["expression"]
     emotion = EXPRESSIONS.get(expression, "neutral")
-    if not blocked:
-        if "threat" in tags or "pressure" in tags:
-            threat = "threat" in tags
-            person.trust = max(-100, person.trust - (12 if threat else 4))
-            emotion = "afraid" if threat else "anxious"
-            options = (
-                ("fear", "terror", "avoid", "cold") if threat else ("worry", "anxiety", "suspicion")
-            )
-            expression = next(
-                (item for item in options if item in facts["expressions"]), expression
-            )
-        elif {"support", "apology"}.intersection(tags) and not prompt["repeated"]:
-            person.trust = min(100, person.trust + 4)
-            emotion = "friendly"
-            if (
-                name == "seoyun"
-                and "apology" in tags
-                and "seoyun_promise_broken" in world.state.flags
-            ):
-                world.state = replace(
-                    world.state, flags=world.state.flags | {"seoyun_repair_offer"}
-                )
-        elif person.trust < -5 and emotion == "neutral":
-            emotion = "anxious"
-        person.emotion = emotion
+    if "threat" in tags or "pressure" in tags:
+        threat = "threat" in tags
+        person.trust = max(-100, person.trust - (12 if threat else 4))
+        emotion = "afraid" if threat else "anxious"
+        options = (
+            ("fear", "terror", "avoid", "cold") if threat else ("worry", "anxiety", "suspicion")
+        )
+        expression = next((item for item in options if item in facts["expressions"]), expression)
+    elif {"support", "apology"}.intersection(tags) and not prompt["repeated"]:
+        person.trust = min(100, person.trust + 4)
+        emotion = "anxious" if person.trust < -5 else "friendly"
+        if name == "seoyun" and "apology" in tags and "seoyun_promise_broken" in world.state.flags:
+            world.state = replace(world.state, flags=world.state.flags | {"seoyun_repair_offer"})
+    elif person.trust < -5 and emotion == "neutral":
+        emotion = "anxious"
+    person.emotion = emotion
 
-        pause, repeat, refusal = facts["reaction"]
-        if style == "refuse":
-            content = refusal
-        elif style == "ask":
-            content += " " + facts["question"]
-        elif style == "pause":
-            content = pause + " " + content
-        elif style == "repeat":
-            same = person.recent and person.recent[-1]["style"] == "repeat"
-            content = (pause if same else repeat) + " " + content
+    pause, repeat, refusal = facts["reaction"]
+    if style == "refuse":
+        content = (
+            phrase(name, "refuse_more")
+            if person.recent and person.recent[-1].get("reply") == refusal
+            else refusal
+        )
+    elif style == "ask" and "?" not in content and not line["id"].startswith("ACT-"):
+        content += " " + facts["question"]
+    elif style == "pause":
+        content = pause + " " + content
+    elif style == "repeat":
+        same = person.recent and person.recent[-1]["style"] == "repeat"
+        content = (pause if same else repeat) + " " + content
 
-        if style == "refuse":
-            line = {
-                **line,
-                "id": "refusal",
-                "source": "reaction",
-                "fact_ids": [],
-                "proposed_event_ids": [],
-            }
-        remember(person, player, tags, line, request.evidence_id)
-        person.recent[-1]["style"] = style
+    if style == "refuse":
+        line = {
+            **line,
+            "id": "refusal",
+            "source": "reaction",
+            "fact_ids": [],
+            "proposed_event_ids": [],
+        }
+    remember(person, player, tags, {**line, "dialogue": content}, request.evidence_id)
+    person.recent[-1]["style"] = style
 
     reply = message(name, content, expression=expression, emotion=emotion)
     usage["latency_ms"] = round((perf_counter() - started) * 1000)

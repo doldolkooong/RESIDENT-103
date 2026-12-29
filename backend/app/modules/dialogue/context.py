@@ -7,9 +7,17 @@ from app.engine.actions import can_confirm, contacts
 from app.engine.content import catalog
 from app.engine.world import World, npc_id
 from app.modules.branching.policy import RESIDENTS, analog_access
-from app.modules.dialogue.reactions import reaction
-from app.modules.memory.service import normalize, recall, topics
+from app.modules.dialogue.answers import act
+from app.modules.dialogue.reactions import VOICES, reaction, vary_reply
+from app.modules.memory.service import available, compact, recall
 from app.modules.npc.profiles import profile
+
+ALTERNATIVES = {
+    "ACT-neighbor": ("SC-001", "LN-MEM028"),
+    "ACT-recipient": ("LN-MEM025",),
+    "ACT-footage": ("LN-MEM013",),
+    "ACT-camera": ("LN-MEM013",),
+}
 
 
 def authorize(world: World, target: str):
@@ -85,44 +93,11 @@ def build_context(world: World, name: str, message: str, evidence_id: str | None
     person = world.people[name]
     approved = allowed_lines(world, name)
     tags, memory = recall(person, message, approved)
-    repeated = any(normalize(item["claim"]) == normalize(message) for item in person.recent)
+    repeated = any(
+        compact(item["claim"]) == compact(message) and available(item, approved)
+        for item in person.recent
+    )
     facts = profile(name)
-
-    def score(line):
-        key = line["id"]
-        matches = set(tags).intersection(topics(line["dialogue"])) - {
-            "follow",
-            "pressure",
-            "support",
-        }
-        value = len(matches) * 4
-        if "identity" in tags and facts["name"] in line["dialogue"]:
-            value += 10
-        if name == "yujin" and key == "LN-MEM024" and "identity" not in tags:
-            value -= 6
-        if key == "SC-018":
-            value -= 10
-        if key in {"LN-MEM037", "SC-023"} and "neighbor" in tags:
-            value += 5
-        if key == "LN-MEM013" and "record" in tags:
-            value += 4
-        if evidence_id and key.startswith(f"RX-{evidence_id}-"):
-            value += 30
-        if evidence_id == "E14" and key in {"SC-007", "SC-008"}:
-            value += 40
-        if key.startswith("LOST-") and not person.recent and not evidence_id:
-            value += 25
-        if key.startswith("SAFE-"):
-            value += 1
-        if key in person.disclosures and not key.startswith("SAFE-"):
-            value -= 1
-        return value
-
-    ranked = sorted(approved.values(), key=score, reverse=True)
-    safe = approved[f"SAFE-{name}"]
-    candidates = [row for row in ranked if row != safe][:7] + [safe]
-    if evidence_id:
-        candidates = [row for row in candidates if score(row) >= 20] or [safe]
     prompt = {
         "voice": facts["voice"],
         "attitude": facts["attitude"],
@@ -134,15 +109,69 @@ def build_context(world: World, name: str, message: str, evidence_id: str | None
         "topics": tags,
         "repeated": repeated,
     }
-    best = max(candidates, key=score)
-    if (
-        not evidence_id
-        and not best["id"].startswith("LOST-")
-        and (name != "yujin" or world.state.chapter < 4 or rules.yujin_restored(world.state))
-    ):
-        response = reaction(name, person, prompt, message, best)
-        if response:
-            candidates.insert(0, response)
-            best = response
-    prompt["lines"] = [{"id": row["id"], "text": row["dialogue"]} for row in candidates]
-    return prompt, {row["id"]: row for row in candidates}, best
+    safe = approved[f"SAFE-{name}"]
+    weak = name == "yujin" and world.state.chapter >= 4 and not rules.yujin_restored(world.state)
+    lost = approved.get(f"LOST-{name}")
+    candidates = {}
+    if weak:
+        prompt["memory"] = []
+    if evidence_id:
+        if evidence_id == "E14":
+            candidates = {key: approved[key] for key in ("SC-007", "SC-008") if key in approved}
+            if candidates and "record" not in tags:
+                tags.append("record")
+        if not candidates:
+            candidates = {
+                key: row for key, row in approved.items() if key.startswith(f"RX-{evidence_id}-")
+            }
+    elif lost and (not person.recent or "identity" in tags):
+        candidates[lost["id"]] = lost
+    elif weak:
+        line = approved.get("SC-021", safe)
+        if person.recent and person.recent[-1]["line"] == "SC-021":
+            line = act(
+                "fading", "여보세요? …잠깐만요. 아까 하던 얘기가 생각이 안 나요.", ["SC-021"]
+            )
+        candidates[line["id"]] = line
+    elif name == "seoyun" and "SC-014" in approved:
+        line = approved["SC-014"]
+        if "apology" in tags or "SC-015" in approved:
+            line = approved.get("SC-015") or act(
+                "repair", "미안하다는 말만으로는… 이번엔 정말 지켜 줄 수 있어요?"
+            )
+        candidates[line["id"]] = line
+    else:
+        line = reaction(name, person, prompt, message, approved)
+        if (
+            line["id"].startswith("ACT-")
+            and person.recent
+            and person.recent[-1].get("reply") == line["dialogue"]
+        ):
+            voice = VOICES[name]
+            line = vary_reply(
+                [item["reply"] for item in memory],
+                "repeat",
+                voice["repeat"],
+                voice["guard"],
+                voice["avoid"],
+            )
+        candidates[line["id"]] = line
+        if line["id"] in {"SC-023", "LN-MEM037"} and not repeated and not line.get("sources"):
+            for key in ("SC-023", "LN-MEM037"):
+                if key in approved:
+                    candidates.setdefault(key, approved[key])
+        if line["id"] == "ACT-clarify":
+            # 분류되지 않은 질문은 모델이 말투와 이전 주제에 맞춰 되묻도록 한다.
+            for key in ("clarify", "avoid", "source"):
+                row = act(key, VOICES[name][key])
+                if row["dialogue"] not in [item["reply"] for item in memory]:
+                    candidates.setdefault(row["id"], row)
+            candidates[safe["id"]] = safe
+        elif not repeated and not line.get("sources"):
+            for key in ALTERNATIVES.get(line["id"], ()):
+                if key in approved and key not in person.disclosures:
+                    candidates[key] = approved[key]
+    if not candidates:
+        candidates[safe["id"]] = safe
+    prompt["lines"] = [{"id": key, "text": row["dialogue"]} for key, row in candidates.items()]
+    return prompt, candidates, next(iter(candidates.values()))
