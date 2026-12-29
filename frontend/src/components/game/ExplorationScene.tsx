@@ -6,13 +6,16 @@ import { Link } from 'react-router-dom';
 import { GameLayout } from './GameLayout';
 import { SceneHotspot } from './SceneHotspot';
 import { EvidenceViewer } from './EvidenceViewer';
+import { SessionControls } from './SessionControls';
+import { HorrorEvent, StoryScene } from './StoryScene';
+import { useGameStore } from '@/stores/gameStore';
 
 import { MOVE_HOTSPOTS } from './explorationHotspots';
 import { EVIDENCE_HOTSPOTS } from './evidenceHotspots';
 
 import { GameApiError, getGameApi } from '@/services/api/game';
 
-import type { GameState, GameActionRequest, GameAction } from '@/types/game';
+import type { GameState, GameActionRequest, GameAction, GameEvent } from '@/types/game';
 
 import '@/styles/exploration.css';
 
@@ -23,6 +26,8 @@ interface ExplorationSceneProps {
 export function ExplorationScene({ state }: ExplorationSceneProps) {
   const queryClient = useQueryClient();
   const requestLock = useRef(false);
+  const setOverlay = useGameStore((store) => store.setOverlay);
+  const [scare, setScare] = useState<GameEvent>();
 
   const [selected, setSelected] = useState<{
     id: string;
@@ -45,18 +50,28 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
       return api.performAction(state.session_id, request);
     },
 
-    onSuccess: ({ state: nextState }, request) => {
+    onSuccess: ({ state: nextState, events }, request) => {
       const current = queryClient.setQueryData<GameState>(sessionKey, (previous) =>
         previous && previous.revision > nextState.revision ? previous : nextState,
       );
 
+      const horror = events.find((item) => item.type === 'horror_triggered');
+      if (horror) setScare(horror);
+      const acquired = events.find((item) => item.type === 'evidence_acquired')?.payload
+        .evidence_id;
+      const evidenceId =
+        typeof acquired === 'string'
+          ? acquired
+          : request.action.type === 'inspect'
+            ? request.action.target_id
+            : null;
       if (
-        request.action.type === 'inspect' &&
+        evidenceId &&
         current?.location.id === state.location.id &&
-        current.evidence.some((item) => item.evidence_id === request.action.target_id)
+        current.evidence.some((item) => item.evidence_id === evidenceId)
       ) {
         setSelected({
-          id: request.action.target_id,
+          id: evidenceId,
           newlyAcquired: true,
         });
       }
@@ -132,17 +147,24 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
 
   const pendingEvent = state.pending_events[0];
 
-  if (
-    pendingEvent?.type === 'dialogue_started' &&
-    pendingEvent.payload.scene_id === 'P03' &&
-    pendingEvent.payload.npc_id === 'NPC04'
-  ) {
+  if (pendingEvent?.type === 'dialogue_started') {
     return <NpcDialogueScene key={pendingEvent.event_id} state={state} event={pendingEvent} />;
   }
 
   const contactActions = state.available_actions.filter(
     (action) => action.type === 'interact' && action.target_id.startsWith('first_contact_'),
   );
+  const extraActions = state.available_actions.filter((action) => {
+    if (state.chapter.id === 'CH00') return false;
+    if (action.type === 'move') return !moveHotspots?.[action.target_id];
+    if (action.type === 'inspect')
+      return !evidenceHotspots.some((item) => item.evidenceId === action.target_id);
+    return (
+      !contactActions.includes(action) &&
+      action.type !== 'acknowledge_event' &&
+      !action.target_id.startsWith('assist_')
+    );
+  });
 
   return (
     <>
@@ -153,9 +175,85 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
         locationName={state.location.name}
         backgroundAssetId={backgroundId}
         overlayContent={{
-          pause: <Link to="/title">타이틀로 돌아가기</Link>,
+          pause: (
+            <>
+              <SessionControls state={state} />
+              <Link to="/title">타이틀로 돌아가기</Link>
+            </>
+          ),
+          notebook: (
+            <section className="r103-session-controls">
+              {!state.evidence.length && <p>아직 조사한 증거가 없습니다.</p>}
+              {state.evidence.map((item) => (
+                <details key={item.evidence_id}>
+                  <summary>
+                    {item.acquired_game_time} · {item.title}
+                  </summary>
+                  <p className="r103-record-text">{String(item.snapshot.text ?? '')}</p>
+                  {item.overlay_values.current_votes ? (
+                    <p>
+                      현재 회신 ·{' '}
+                      {Object.entries(item.overlay_values.current_votes)
+                        .map(([house, vote]) => house + '호 ' + String(vote))
+                        .join(' / ')}
+                    </p>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="r103-npc-contact-button"
+                    onClick={() => {
+                      setOverlay('none');
+                      inspect(item.evidence_id);
+                    }}
+                  >
+                    자세히 보기
+                  </button>
+                </details>
+              ))}
+            </section>
+          ),
+          map: (
+            <section className="r103-session-controls">
+              {moveActions.map((item) => (
+                <button
+                  type="button"
+                  className="r103-npc-contact-button"
+                  key={item.target_id}
+                  onClick={() => {
+                    setOverlay('none');
+                    perform({ type: item.type, target_id: item.target_id });
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </section>
+          ),
         }}
       >
+        <StoryScene
+          state={state}
+          busy={actionMutation.isPending}
+          onContinue={() =>
+            perform({ type: 'acknowledge_event', target_id: pendingEvent.event_id })
+          }
+        />
+        {scare && <HorrorEvent key={scare.event_id} event={scare} />}
+        {extraActions.length > 0 && (
+          <section className="r103-npc-contacts r103-story-actions" aria-label="주변 행동">
+            {extraActions.map(({ type, target_id, label }) => (
+              <button
+                key={target_id}
+                type="button"
+                className="r103-npc-contact-button"
+                disabled={actionMutation.isPending}
+                onClick={() => perform({ type, target_id })}
+              >
+                {label}
+              </button>
+            ))}
+          </section>
+        )}
         {contactActions.length > 0 && (
           <section className="r103-npc-contacts" aria-label="현관 상호작용">
             {contactActions.map((action) => (

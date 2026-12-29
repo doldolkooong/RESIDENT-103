@@ -150,6 +150,9 @@ test('zooms the evidence image and closes by clicking outside', async ({ page })
 
   await expect(image).toBeVisible();
 
+  await image.evaluate(async (element) => {
+    await Promise.all(element.getAnimations().map((animation) => animation.finished));
+  });
   const initial = await image.boundingBox();
 
   expect(initial).not.toBeNull();

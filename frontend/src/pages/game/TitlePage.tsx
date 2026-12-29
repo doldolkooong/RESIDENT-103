@@ -35,6 +35,8 @@ export function TitlePage() {
 
   const createGame = useMutation({
     mutationFn: async () => {
+      // 첫 방문의 세션 목록 응답에서 게스트 쿠키를 발급한다.
+      if (sessions.isPending) await sessions.refetch({ cancelRefetch: false });
       const api = await getGameApi();
 
       return api.createSession({

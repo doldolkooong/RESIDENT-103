@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -11,7 +11,13 @@ import { GameApiError, getGameApi } from '@/services/api/game';
 
 import { getAssetUrl } from '@/services/assets/assetService';
 
-import type { DialogueRequest, GameActionRequest, GameEvent, GameState } from '@/types/game';
+import {
+  npcIdSchema,
+  type DialogueRequest,
+  type GameActionRequest,
+  type GameEvent,
+  type GameState,
+} from '@/types/game';
 
 import '@/styles/npc-dialogue.css';
 
@@ -23,11 +29,15 @@ interface NpcDialogueSceneProps {
 type Operation =
   { kind: 'send'; request: DialogueRequest } | { kind: 'finish'; request: GameActionRequest };
 
-const NPC_ID = 'NPC04';
-
-const NEUTRAL_PORTRAIT = 'npc/npc04/npc04_neutral';
-
-function NpcPortrait({ assetId }: { assetId: string }) {
+function NpcPortrait({
+  assetId,
+  neutral,
+  name,
+}: {
+  assetId: string;
+  neutral: string;
+  name: string;
+}) {
   const [url, setUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -39,7 +49,7 @@ function NpcPortrait({ assetId }: { assetId: string }) {
         let result = await getAssetUrl(assetId);
 
         if (result.includes('fallback.svg')) {
-          result = await getAssetUrl(NEUTRAL_PORTRAIT);
+          result = await getAssetUrl(neutral);
         }
 
         if (!active) return;
@@ -59,7 +69,7 @@ function NpcPortrait({ assetId }: { assetId: string }) {
     return () => {
       active = false;
     };
-  }, [assetId]);
+  }, [assetId, neutral]);
 
   if (failed) {
     return <p role="status">인물 이미지를 불러올 수 없습니다.</p>;
@@ -73,7 +83,7 @@ function NpcPortrait({ assetId }: { assetId: string }) {
     <img
       className="r103-npc-portrait"
       src={url}
-      alt="한유진"
+      alt={name}
       data-portrait-asset={assetId}
       draggable={false}
       onError={() => setFailed(true)}
@@ -128,6 +138,16 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
   const historyRef = useRef<HTMLDivElement>(null);
 
   const [draft, setDraft] = useState('');
+  const [evidenceId, setEvidenceId] = useState('');
+  const [partial, setPartial] = useState('');
+  const [streamed, setStreamed] = useState('');
+  const npcId = npcIdSchema.parse(event.payload.npc_id);
+  const shareable = event.payload.shareable_evidence;
+  const evidence = state.evidence.filter(
+    (item) => Array.isArray(shareable) && shareable.includes(item.evidence_id),
+  );
+  const name = typeof event.payload.name === 'string' ? event.payload.name : '한유진';
+  const neutral = `npc/${npcId.toLowerCase()}/${npcId.toLowerCase()}_neutral`;
 
   const recording = event.payload.contact_method === 'first_contact_recording';
 
@@ -149,11 +169,11 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
     staleTime: 0,
   });
 
-  const messages = (history.data ?? []).filter((message) => message.npc_id === NPC_ID);
+  const messages = (history.data ?? []).filter((message) => message.npc_id === npcId);
 
   const latestNpc = [...messages].reverse().find((message) => message.role === 'npc');
 
-  const portrait = latestNpc?.portrait_asset_id ?? NEUTRAL_PORTRAIT;
+  const portrait = latestNpc?.portrait_asset_id ?? neutral;
 
   useEffect(() => {
     const element = historyRef.current;
@@ -161,7 +181,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
     if (element) {
       element.scrollTop = element.scrollHeight;
     }
-  }, [history.data]);
+  }, [history.data, partial]);
 
   const operation = useMutation({
     retry: false,
@@ -182,6 +202,12 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
       const api = await getGameApi();
 
       if (input.kind === 'send') {
+        if (api.streamDialogue) {
+          const response = await api.streamDialogue(state.session_id, input.request, setPartial);
+          setStreamed(response.message.message_id);
+          return response.state;
+        }
+
         const response = await api.sendDialogue(state.session_id, input.request);
 
         return response.state;
@@ -203,6 +229,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
 
       if (input.kind === 'send') {
         setDraft('');
+        setEvidenceId('');
 
         await queryClient.invalidateQueries({
           queryKey: dialogueKey,
@@ -227,6 +254,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
     },
 
     onSettled: () => {
+      setPartial('');
       requestLock.current = false;
     },
   });
@@ -238,7 +266,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
   }
 
   function send() {
-    const message = draft.trim();
+    const message = draft.trim() || (evidenceId ? '이것 좀 봐 주시겠어요?' : '');
 
     if (
       recording ||
@@ -266,7 +294,8 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
       request: {
         request_id: crypto.randomUUID(),
         expected_revision: current.revision,
-        npc_id: NPC_ID,
+        npc_id: npcId,
+        ...(evidenceId ? { evidence_id: evidenceId } : {}),
         message,
       },
     });
@@ -325,15 +354,23 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
                 <p>인터폰 녹음 기록</p>
               </div>
             ) : (
-              <NpcPortrait key={portrait} assetId={portrait} />
+              <NpcPortrait key={portrait} assetId={portrait} neutral={neutral} name={name} />
             )}
           </section>
 
           <section className="r103-npc-panel">
             <header className="r103-npc-header">
-              <p>{recording ? '녹음 메시지' : intercom ? '인터폰 연결' : '205호 입주민'}</p>
+              <p>
+                {recording
+                  ? '녹음 메시지'
+                  : intercom
+                    ? '인터폰 연결'
+                    : npcId === 'NPC04'
+                      ? '205호 입주민'
+                      : state.location.name}
+              </p>
 
-              <h1>한유진</h1>
+              <h1>{name}</h1>
             </header>
 
             <div ref={historyRef} className="r103-npc-history" aria-label="대화 기록">
@@ -355,10 +392,11 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
                   className={`r103-npc-line r103-npc-line--${message.role}`}
                 >
                   <span className="r103-npc-speaker">
-                    {message.role === 'player' ? '나' : '한유진'}
+                    {message.role === 'player' ? '나' : name}
                   </span>
 
-                  {message.message_id === latestNpc?.message_id ? (
+                  {message.message_id === latestNpc?.message_id &&
+                  streamed !== message.message_id ? (
                     <NpcLine text={message.content} />
                   ) : (
                     <p>{message.content}</p>
@@ -368,7 +406,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
 
               {busy && operation.variables?.kind === 'send' && (
                 <p role="status" className="r103-npc-thinking">
-                  한유진이 답변하고 있습니다...
+                  {partial || `${name}이 답변하고 있습니다...`}
                 </p>
               )}
             </div>
@@ -389,6 +427,21 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
                   send();
                 }}
               >
+                {evidence.length > 0 ? (
+                  <select
+                    aria-label="증거 제시"
+                    value={evidenceId}
+                    disabled={busy}
+                    onChange={(event) => setEvidenceId(event.target.value)}
+                  >
+                    <option value="">증거 제시</option>
+                    {evidence.map((item) => (
+                      <option key={item.evidence_id} value={item.evidence_id}>
+                        {item.title}
+                      </option>
+                    ))}
+                  </select>
+                ) : null}
                 <textarea
                   aria-label="대화 입력"
                   placeholder="대화를 입력하세요..."
@@ -408,7 +461,9 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
                 <button
                   type="submit"
                   aria-label="메시지 전송"
-                  disabled={busy || history.isPending || history.isError || !draft.trim()}
+                  disabled={
+                    busy || history.isPending || history.isError || (!draft.trim() && !evidenceId)
+                  }
                 >
                   <Send size={20} />
                 </button>

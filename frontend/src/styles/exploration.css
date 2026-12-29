@@ -22,3 +22,75 @@
   border-color: var(--r103-danger);
   color: var(--r103-danger);
 }
+
+.r103-story-actions.r103-npc-contacts {
+  z-index: 3;
+  right: auto;
+  left: 3%;
+  width: 20%;
+  max-height: 58%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.r103-story-scene,
+.r103-horror-event {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  gap: 1em;
+  padding: 10%;
+  background: rgb(8 9 8 / 85%);
+  text-align: center;
+  font-family: var(--r103-font-display);
+  line-height: 1.9;
+}
+
+.r103-stage-content > .r103-horror-event {
+  z-index: 5;
+  background: transparent;
+  pointer-events: none;
+  align-content: end;
+  padding-bottom: 18%;
+}
+
+.r103-horror-event p {
+  position: relative;
+  padding: 10px 20px;
+  background: rgb(0 0 0 / 85%);
+}
+
+.r103-horror-event img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.r103-session-controls {
+  display: grid;
+  max-height: 48dvh;
+  gap: 12px;
+  overflow: auto;
+  margin: 12px 0;
+}
+
+.r103-session-controls summary {
+  color: var(--r103-accent);
+  cursor: pointer;
+}
+
+.r103-record-text {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  padding-block: 12px;
+}
+
+.r103-npc-form select {
+  max-width: 25%;
+  background: #191b19;
+  color: var(--r103-accent);
+  border: 1px solid var(--r103-border);
+}

@@ -2,6 +2,7 @@
 import { z } from 'zod';
 
 import { apiClient } from '@/services/api/client';
+import { env } from '@/constants/env';
 
 import {
   createSessionSchema,
@@ -130,6 +131,53 @@ export class RealGameApi implements GameApi {
       `${sessionPath(sessionId)}/dialogues`,
       validateInput(dialogueRequestSchema, request),
     );
+  }
+
+  async streamDialogue(
+    sessionId: string,
+    request: DialogueRequest,
+    onText: (text: string) => void,
+  ) {
+    const input = validateInput(dialogueRequestSchema, request);
+    const url = env.VITE_API_BASE_URL + sessionPath(sessionId) + '/dialogues/stream';
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+        signal: AbortSignal.timeout(env.VITE_API_TIMEOUT),
+      });
+
+      if (!response.ok) {
+        const { error } = errorEnvelopeSchema.parse(await response.json());
+        throw new GameApiError(error.code, error.message, response.status);
+      }
+
+      const reader = response.body?.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = '';
+      let text = '';
+
+      while (reader) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const lines = (buffer + value).split('\n');
+        buffer = lines.pop() ?? '';
+
+        for (const line of lines) {
+          const row: unknown = JSON.parse(line);
+          const chunk = z.object({ delta: z.string() }).safeParse(row);
+          if (!chunk.success) return successEnvelopeSchema(dialogueResponseSchema).parse(row).data;
+          text += chunk.data.delta;
+          onText(text);
+        }
+      }
+    } catch (error) {
+      if (error instanceof GameApiError) throw error;
+    }
+
+    // 연결이 끊긴 경우 동일 요청 ID로 확정된 응답을 다시 조회한다.
+    return this.sendDialogue(sessionId, input);
   }
 
   async listDialogues(sessionId: string) {

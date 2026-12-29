@@ -9,3 +9,10 @@ export const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+apiClient.interceptors.request.use((request) => {
+  if (request.method === 'post' && request.url === '/v1/sessions') {
+    request.headers.set('Idempotency-Key', crypto.randomUUID(), false);
+  }
+  return request;
+});

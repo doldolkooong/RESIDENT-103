@@ -31,6 +31,11 @@ export interface GameApi {
   saveInvestigation(sessionId: string, request: InvestigationRequest): Promise<InvestigationState>;
 
   sendDialogue(sessionId: string, request: DialogueRequest): Promise<DialogueResponse>;
+  streamDialogue?(
+    sessionId: string,
+    request: DialogueRequest,
+    onText: (text: string) => void,
+  ): Promise<DialogueResponse>;
 
   listDialogues(sessionId: string): Promise<DialogueMessage[]>;
   createSession(request: CreateSessionRequest): Promise<GameState>;

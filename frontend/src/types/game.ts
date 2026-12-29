@@ -114,6 +114,7 @@ export const gameStateSchema = z.object({
   discovered_npcs: z.array(npcIdSchema),
   discovered_locations: z.array(locationIdSchema),
   pending_events: z.array(gameEventSchema),
+  ending: z.object({ id: z.string(), title: z.string(), scenes: z.array(z.string()) }).nullish(),
 });
 
 export const actionResponseSchema = z.object({
@@ -139,6 +140,7 @@ export const dialogueRequestSchema = z
     expected_revision: z.number().int().nonnegative(),
     npc_id: npcIdSchema,
     message: z.string().trim().min(1).max(1000),
+    evidence_id: evidenceIdSchema.optional(),
   })
   .strict();
 

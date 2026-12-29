@@ -151,7 +151,11 @@ export function EvidenceViewer({ evidence, newlyAcquired, onClose }: EvidenceVie
         }}
       >
         {!assetId ? (
-          <p>표시할 증거 이미지가 없습니다.</p>
+          <p className="r103-record-text">
+            {typeof evidence.snapshot.text === 'string'
+              ? evidence.snapshot.text
+              : '표시할 증거 이미지가 없습니다.'}
+          </p>
         ) : failed ? (
           <div className="r103-evidence-error">
             <p role="alert">증거 이미지를 불러올 수 없습니다.</p>
