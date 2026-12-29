@@ -1,5 +1,7 @@
 # 게임 서버 검증 결과
 
+NPC 대화 개선 후의 575턴 기록과 8개 항목 재평가는 [대화 품질 검증](dialogue-quality.md)에 정리했다. 아래 수치는 개선 전 기준이다.
+
 ## 실행 범위
 
 기준은 feature/39-game-engine, Python 3.13, Windows, Docker PostgreSQL 16 및 Chromium이다.
