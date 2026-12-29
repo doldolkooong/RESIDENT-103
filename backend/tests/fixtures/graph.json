@@ -1,0 +1,1531 @@
+{
+  "chapters": [
+    {
+      "id": "CH00",
+      "start": "20:00",
+      "requirements": {
+        "evidence": [
+          "E01",
+          "E02",
+          "E04"
+        ],
+        "common": [
+          "P03",
+          "P05"
+        ],
+        "tutorial_fallback": true
+      },
+      "event_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "I03",
+        "I06",
+        "P00",
+        "P05"
+      ]
+    },
+    {
+      "id": "CH01",
+      "start": "20:30",
+      "requirements": {
+        "evidence": [
+          "E05",
+          "E07"
+        ],
+        "common": [
+          "S11",
+          "S13"
+        ],
+        "route_choice_any": [
+          "S14A",
+          "S14B",
+          "S14C"
+        ]
+      },
+      "event_ids": [
+        "S11",
+        "S13",
+        "S14A",
+        "S14B",
+        "S14C",
+        "I09",
+        "I10",
+        "S12"
+      ]
+    },
+    {
+      "id": "CH02",
+      "start": "21:10",
+      "requirements": {
+        "evidence": [
+          "E08"
+        ],
+        "common": [
+          "S29"
+        ],
+        "require_route_core": true,
+        "fallback_core_scene_required": true
+      },
+      "event_ids": [
+        "A21",
+        "A22",
+        "A23",
+        "A24",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "S29",
+        "A31",
+        "C31",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "CH03",
+      "start": "22:00",
+      "requirements": {
+        "evidence": [],
+        "common": [
+          "S39"
+        ],
+        "notice20_delivered": true,
+        "require_route_core": true,
+        "fallback_core_scene_required": true
+      },
+      "event_ids": [
+        "A32",
+        "A33",
+        "A34",
+        "B31",
+        "B32",
+        "B33",
+        "B34",
+        "C32",
+        "C33",
+        "C34",
+        "C35",
+        "C36",
+        "S39",
+        "I13",
+        "I20"
+      ]
+    },
+    {
+      "id": "CH04",
+      "start": "23:10",
+      "requirements": {
+        "evidence": [
+          "E24",
+          "E25"
+        ],
+        "common": [
+          "S41",
+          "S42"
+        ],
+        "recontact_opportunity": true
+      },
+      "event_ids": [
+        "S41",
+        "S42",
+        "S43",
+        "S44",
+        "S45",
+        "T01",
+        "T02",
+        "V1",
+        "M1",
+        "V2",
+        "M2",
+        "V3",
+        "M3"
+      ]
+    },
+    {
+      "id": "CH05",
+      "start": "23:50",
+      "requirements": {
+        "evidence": [],
+        "final_actions": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05"
+        ],
+        "wall_clock_timeout": false
+      },
+      "event_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ]
+    }
+  ],
+  "chapter_events": [
+    {
+      "id": "P01",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E01"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "P02",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E01"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E02"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "P03",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E02"
+      ],
+      "sets_flags": [
+        "first_contact"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "P04",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E02"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E04"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S11",
+      "min_chapter": 1,
+      "requires_flags": [
+        "first_contact"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E05"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S13",
+      "min_chapter": 1,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E05"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E07"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S14A",
+      "min_chapter": 1,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E05",
+        "E10"
+      ],
+      "sets_flags": [
+        "yujin_helped"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": "A"
+    },
+    {
+      "id": "S14B",
+      "min_chapter": 1,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E05"
+      ],
+      "sets_flags": [
+        "yujin_reported",
+        "yujin_contact_blocked"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": "B"
+    },
+    {
+      "id": "S14C",
+      "min_chapter": 1,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E05"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": "C"
+    },
+    {
+      "id": "A21",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E10"
+      ],
+      "sets_flags": [
+        "seoyun_cooperating"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "A22",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E17",
+        "E18"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "A23",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "seoyun_promise_made"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "A24",
+      "min_chapter": 2,
+      "requires_flags": [
+        "seoyun_cooperating"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "B21",
+      "min_chapter": 2,
+      "requires_flags": [
+        "yujin_reported"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "B22",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "management_task_accepted"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": "B"
+    },
+    {
+      "id": "B23",
+      "min_chapter": 2,
+      "requires_flags": [
+        "management_task_accepted"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [
+        "management_task_completed"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "B24",
+      "min_chapter": 2,
+      "requires_flags": [
+        "management_task_accepted"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E21",
+        "E22"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C21",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "door205_plate_missing"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C22",
+      "min_chapter": 2,
+      "requires_flags": [
+        "door205_plate_missing"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [
+        "door205_vanished"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C23",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C24",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "archive_accessible"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S29",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "door205_vanished",
+        "door205_plate_missing"
+      ],
+      "grants_evidence": [
+        "E08"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "A31",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E11"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "A32",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E11"
+      ],
+      "sets_flags": [
+        "jeongsuk_memory_fragment"
+      ],
+      "grants_evidence": [
+        "E12"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "A33",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "seoyun_secret_known"
+      ],
+      "grants_evidence": [
+        "E19"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "A34",
+      "min_chapter": 3,
+      "requires_flags": [
+        "jeongsuk_memory_fragment"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [
+        "archive_accessible"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "B31",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E22"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "B32",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E21",
+        "E23"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "B33",
+      "min_chapter": 3,
+      "requires_flags": [
+        "management_task_accepted"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [
+        "management_task_completed"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "B34",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E22"
+      ],
+      "sets_flags": [
+        "archive_accessible"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C31",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E14"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C32",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E14"
+      ],
+      "sets_flags": [
+        "dohyun_record_verified"
+      ],
+      "grants_evidence": [
+        "E16"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C33",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "archive_accessible"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C34",
+      "min_chapter": 3,
+      "requires_flags": [
+        "archive_accessible"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E26",
+        "E27"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C35",
+      "min_chapter": 3,
+      "requires_flags": [
+        "archive_accessible"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [
+        "original_ledger_found"
+      ],
+      "grants_evidence": [
+        "E28"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "C36",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E28"
+      ],
+      "sets_flags": [
+        "restoration_method_known"
+      ],
+      "grants_evidence": [
+        "E29"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S39",
+      "min_chapter": 3,
+      "requires_flags": [
+        "notice20_delivered"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [
+        "player_marked_for_erasure"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S41",
+      "min_chapter": 4,
+      "requires_flags": [
+        "player_marked_for_erasure"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E24",
+        "E25"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S42",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E24",
+        "E25"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S43",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E14"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E15"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S44",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S45",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E30"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "T01",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "sacrifice_offer"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "T02",
+      "min_chapter": 4,
+      "requires_flags": [
+        "management_task_completed"
+      ],
+      "requires_evidence": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "sets_flags": [
+        "management_offer_received"
+      ],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "R01",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "seoyun_promise_broken"
+      ],
+      "grants_evidence": [],
+      "once": false,
+      "pending_route": null
+    },
+    {
+      "id": "R02",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "seoyun_cooperating"
+      ],
+      "grants_evidence": [],
+      "once": false,
+      "pending_route": null
+    },
+    {
+      "id": "R03",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": false,
+      "pending_route": "A"
+    },
+    {
+      "id": "R04",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [
+        "management_task_accepted"
+      ],
+      "grants_evidence": [],
+      "once": false,
+      "pending_route": "B"
+    },
+    {
+      "id": "R05",
+      "min_chapter": 2,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": false,
+      "pending_route": "C"
+    },
+    {
+      "id": "V1",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "M1",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E28",
+        "E29"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "V2",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "M2",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E28",
+        "E29"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "V3",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "M3",
+      "min_chapter": 4,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E28",
+        "E29"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "F01",
+      "min_chapter": 5,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E28",
+        "E29"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "F02",
+      "min_chapter": 5,
+      "requires_flags": [
+        "sacrifice_offer"
+      ],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "F03",
+      "min_chapter": 5,
+      "requires_flags": [
+        "management_offer_received"
+      ],
+      "requires_evidence": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "F04",
+      "min_chapter": 5,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "F05",
+      "min_chapter": 5,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "I03",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E03"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "I06",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E06"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "I09",
+      "min_chapter": 1,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E09"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "I13",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E13"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "I20",
+      "min_chapter": 3,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E20"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "I10",
+      "min_chapter": 1,
+      "requires_flags": [],
+      "requires_evidence": [
+        "E05"
+      ],
+      "sets_flags": [],
+      "grants_evidence": [
+        "E10"
+      ],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "P00",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "P05",
+      "min_chapter": 0,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    },
+    {
+      "id": "S12",
+      "min_chapter": 1,
+      "requires_flags": [],
+      "requires_evidence": [],
+      "sets_flags": [],
+      "grants_evidence": [],
+      "once": true,
+      "pending_route": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "min_chapter": 0,
+      "location_ids": [
+        "L01"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "P01"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E02",
+      "min_chapter": 0,
+      "location_ids": [
+        "L02"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "P02"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E03",
+      "min_chapter": 0,
+      "location_ids": [
+        "L02"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "I03"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E04",
+      "min_chapter": 0,
+      "location_ids": [
+        "L03"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "P04"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E05",
+      "min_chapter": 1,
+      "location_ids": [
+        "L02",
+        "L07"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "S11"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E06",
+      "min_chapter": 0,
+      "location_ids": [
+        "L03",
+        "L07"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "I06"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E07",
+      "min_chapter": 1,
+      "location_ids": [
+        "L03"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "S13"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E08",
+      "min_chapter": 2,
+      "location_ids": [
+        "L03"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "S29"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E09",
+      "min_chapter": 1,
+      "location_ids": [
+        "L12"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "I09"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E10",
+      "min_chapter": 1,
+      "location_ids": [
+        "L08"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "I10"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E11",
+      "min_chapter": 2,
+      "location_ids": [
+        "L04"
+      ],
+      "private_owner": "jeongsuk",
+      "acquisition_event_ids": [
+        "A31"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E12",
+      "min_chapter": 3,
+      "location_ids": [
+        "L04"
+      ],
+      "private_owner": "jeongsuk",
+      "acquisition_event_ids": [
+        "A32"
+      ],
+      "kind": "hidden"
+    },
+    {
+      "id": "E13",
+      "min_chapter": 3,
+      "location_ids": [
+        "L04"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "I13"
+      ],
+      "kind": "hidden"
+    },
+    {
+      "id": "E14",
+      "min_chapter": 2,
+      "location_ids": [
+        "L05"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "C31"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E15",
+      "min_chapter": 4,
+      "location_ids": [
+        "L05"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "S43"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E16",
+      "min_chapter": 3,
+      "location_ids": [
+        "L05"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "C32"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E17",
+      "min_chapter": 2,
+      "location_ids": [
+        "L06"
+      ],
+      "private_owner": "seoyun",
+      "acquisition_event_ids": [
+        "A22"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E18",
+      "min_chapter": 2,
+      "location_ids": [
+        "L06"
+      ],
+      "private_owner": "seoyun",
+      "acquisition_event_ids": [
+        "A22"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E19",
+      "min_chapter": 3,
+      "location_ids": [
+        "L06",
+        "L10"
+      ],
+      "private_owner": "seoyun",
+      "acquisition_event_ids": [
+        "A33"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E20",
+      "min_chapter": 3,
+      "location_ids": [
+        "L03"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "I20"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E21",
+      "min_chapter": 2,
+      "location_ids": [
+        "L10"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "B24",
+        "B32"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E22",
+      "min_chapter": 2,
+      "location_ids": [
+        "L10"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "B24",
+        "B31"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E23",
+      "min_chapter": 3,
+      "location_ids": [
+        "L10"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "B32"
+      ],
+      "kind": "branch"
+    },
+    {
+      "id": "E24",
+      "min_chapter": 4,
+      "location_ids": [
+        "L02",
+        "L10",
+        "L12"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "S41"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E25",
+      "min_chapter": 4,
+      "location_ids": [
+        "L02",
+        "L10",
+        "L12"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "S41"
+      ],
+      "kind": "required"
+    },
+    {
+      "id": "E26",
+      "min_chapter": 3,
+      "location_ids": [
+        "L11"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "C34"
+      ],
+      "kind": "hidden"
+    },
+    {
+      "id": "E27",
+      "min_chapter": 3,
+      "location_ids": [
+        "L11"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "C34"
+      ],
+      "kind": "hidden"
+    },
+    {
+      "id": "E28",
+      "min_chapter": 3,
+      "location_ids": [
+        "L11"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "C35"
+      ],
+      "kind": "hidden"
+    },
+    {
+      "id": "E29",
+      "min_chapter": 3,
+      "location_ids": [
+        "L11"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "C36"
+      ],
+      "kind": "hidden"
+    },
+    {
+      "id": "E30",
+      "min_chapter": 4,
+      "location_ids": [
+        "L03",
+        "L10"
+      ],
+      "private_owner": null,
+      "acquisition_event_ids": [
+        "S45"
+      ],
+      "kind": "hidden"
+    }
+  ],
+  "branch_rules": {
+    "core_events": {
+      "CH02": {
+        "A": [
+          "A21",
+          "A22"
+        ],
+        "B": [
+          "B22",
+          "B23",
+          "B24"
+        ],
+        "C": [
+          "C21",
+          "C22",
+          "C23",
+          "C24"
+        ]
+      },
+      "CH03": {
+        "A": [
+          "A32",
+          "A33",
+          "A34"
+        ],
+        "B": [
+          "B31",
+          "B32",
+          "B33",
+          "B34"
+        ],
+        "C": [
+          "C31",
+          "C32",
+          "C33",
+          "C34",
+          "C35",
+          "C36"
+        ]
+      }
+    },
+    "cooperation": {
+      "jeongsuk": {
+        "requires_evidence": [
+          "E11",
+          "E12"
+        ],
+        "requires_flags": [
+          "jeongsuk_memory_fragment"
+        ],
+        "requires_voluntary_acceptance": true
+      },
+      "dohyun": {
+        "requires_evidence": [
+          "E14",
+          "E16"
+        ],
+        "requires_flags": [
+          "dohyun_record_verified"
+        ],
+        "requires_voluntary_acceptance": true
+      },
+      "seoyun": {
+        "requires_evidence": [
+          "E17",
+          "E18"
+        ],
+        "any_evidence": [
+          "E10",
+          "E19"
+        ],
+        "requires_flags": [
+          "seoyun_secret_known",
+          "seoyun_confession_context"
+        ],
+        "requires_no_unresolved_betrayal": true,
+        "requires_voluntary_acceptance": true
+      }
+    },
+    "manager_offer": {
+      "requires_evidence": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "requires_flags": [
+        "management_task_completed",
+        "manager_relationship_ok"
+      ],
+      "flags_none": [
+        "manager_betrayal_unresolved"
+      ],
+      "recheck_on_completion": true
+    }
+  }
+}
