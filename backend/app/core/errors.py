@@ -26,4 +26,6 @@ async def handle_error(request: Request, error: Exception):
 
 
 async def handle_validation_error(request: Request, error: Exception):
-    return await handle_error(request, GameError("VALIDATION_ERROR", "입력값을 확인해 주세요.", 422))
+    return await handle_error(
+        request, GameError("VALIDATION_ERROR", "입력값을 확인해 주세요.", 422)
+    )

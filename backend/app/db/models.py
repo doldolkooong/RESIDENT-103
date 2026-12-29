@@ -34,7 +34,9 @@ class GameSession(Base):
 class Operation(Base):
     __tablename__ = "action_log"
 
-    session_id: Mapped[UUID] = mapped_column(ForeignKey("game_session.session_id"), primary_key=True)
+    session_id: Mapped[UUID] = mapped_column(
+        ForeignKey("game_session.session_id"), primary_key=True
+    )
     request_id: Mapped[UUID] = mapped_column(primary_key=True)
     fingerprint: Mapped[str]
     result: Mapped[dict]
@@ -55,7 +57,9 @@ class Checkpoint(Base):
 class DialogueTurn(Base):
     __tablename__ = "dialogue_turn"
 
-    session_id: Mapped[UUID] = mapped_column(ForeignKey("game_session.session_id"), primary_key=True)
+    session_id: Mapped[UUID] = mapped_column(
+        ForeignKey("game_session.session_id"), primary_key=True
+    )
     revision: Mapped[int] = mapped_column(primary_key=True)
     npc_id: Mapped[str]
     messages: Mapped[dict]
