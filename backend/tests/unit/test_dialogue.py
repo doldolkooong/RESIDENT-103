@@ -106,6 +106,7 @@ async def test_guard_and_retry(monkeypatch):
     world = World(state=State(chapter=1), location="L10")
     perform(world, "interact", "NPC05", "봄")
     monkeypatch.setattr(settings, "openai_model", "mock")
+    monkeypatch.setattr(settings, "openai_reasoning_effort", "none")
     monkeypatch.setattr(settings, "openai_api_key", SecretStr("mock"))
     request = DialogueRequest(
         request_id=uuid4(), expected_revision=1, npc_id="NPC05", message="205호는요?"
@@ -124,6 +125,8 @@ async def test_guard_and_retry(monkeypatch):
         assert "LN-MEM034" not in req.content.decode()
         assert "private_notes" not in req.content.decode()
         assert payload["messages"][1]["role"] == "user"
+        assert payload["reasoning_effort"] == "none"
+        assert payload["store"] is False
         return httpx.Response(
             200, json={"choices": [{"message": {"content": json.dumps(next(results))}}]}
         )
@@ -131,6 +134,7 @@ async def test_guard_and_retry(monkeypatch):
     async with httpx.AsyncClient(transport=httpx.MockTransport(mock_model)) as client:
         messages, line, usage = await respond(world, request, client)
         assert usage["calls"] == 2 and line["id"] == "LN-MEM037"
+        assert usage["model"] == "mock" and usage["http_status"] == 200
         assert "거주자" in messages[-1]["content"]
         messages, line, usage = await respond(world, request, client)
         assert usage["mode"] == "fallback" and usage["calls"] == 2

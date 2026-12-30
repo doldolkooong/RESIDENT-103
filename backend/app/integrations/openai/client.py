@@ -24,11 +24,15 @@ async def generate(client: httpx.AsyncClient, prompt: dict, text: str, usage: di
         "additionalProperties": False,
         "required": ["line_id", "style"],
     }
+    options = {}
+    if settings.openai_reasoning_effort:
+        options["reasoning_effort"] = settings.openai_reasoning_effort
     usage["calls"] += 1
     response = await client.post(
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": "Bearer " + settings.openai_api_key.get_secret_value()},
         json={
+            **options,
             "model": settings.openai_model,
             "store": False,
             "messages": [
@@ -49,8 +53,10 @@ async def generate(client: httpx.AsyncClient, prompt: dict, text: str, usage: di
         },
         timeout=settings.openai_timeout,
     )
+    usage["http_status"] = response.status_code
     response.raise_for_status()
     data = response.json()
+    usage["model"] = data.get("model", settings.openai_model)
     for key in ("prompt_tokens", "completion_tokens"):
         usage[key] += data.get("usage", {}).get(key, 0)
     return json.loads(data["choices"][0]["message"]["content"])
