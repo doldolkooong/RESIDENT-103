@@ -34,6 +34,21 @@ async def ask(world, text, key=None):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("reply, expected", [("아뇨", "ACT-mail_declined"), ("네", "ACT-mail_thanks")])
+async def test_missing_mail_does_not_assume_the_player_has_an_envelope(reply, expected):
+    from app.engine.game import begin_contact
+    from app.engine.world import World
+
+    world = World(location="L02")
+    begin_contact(world, [], "first_contact_intercom")
+    await ask(world, "누구세요?")
+    _, key = await ask(world, "우편물은 오지 않았어요.")
+    assert key == "ACT-no_mail"
+    text, key = await ask(world, reply)
+    assert key == expected and "봉투" not in text
+
+
+@pytest.mark.asyncio
 async def test_blocked_message_does_not_replace_context():
     world = start("seoyun")
     await ask(world, "서명하신 적 있나요?")

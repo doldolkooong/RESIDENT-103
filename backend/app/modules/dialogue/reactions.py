@@ -228,8 +228,19 @@ def reaction(name, person, prompt, text, approved):
         return say("thanks")
     if "apology" in tags and "threat" in last.get("topics", []):
         return say("repair")
+    if name == "yujin" and "mail" in tags and has(
+        r"(?:안왔|오지않았|못받았|받지못했|받은적없|온게없|안보이|우편물[은이는]?없)"
+        r"(?:어|어요|습니다|는데요|네요|다|죠|요)?$"
+    ):
+        return act("no_mail", "아… 그럼 제가 잘못 짚었나 봐요. 혹시 나중에 오면 알려 주실래요?")
     if last and has("^(네|응|맞아요|그래요|그렇죠|있어요|아뇨|아니요|없어요|몰라요|잘모르겠어요)$"):
         yes = has("^(네|응|맞아요|그래요|그렇죠|있어요)$")
+        if name == "yujin" and last["line"] == "ACT-no_mail":
+            if yes:
+                return act("mail_thanks", "고마워요. 이사 첫날부터 번거롭게 해 드렸네요.")
+            return act("mail_declined", "…네. 제가 직접 찾아볼게요. 늦은 시간에 죄송해요.")
+        if name == "yujin" and last["line"] == "LN-MEM025" and not yes:
+            return act("mail_absent", "아, 그쪽에도 안 왔군요. 제가 다시 확인해 볼게요.")
         if last["line"] in {"LN-MEM025", "ACT-recipient", "ACT-address"}:
             if yes and name == "yujin" and "LN-MEM025" in approved:
                 return act("place", phrase(name, "place"), ["LN-MEM025"])
