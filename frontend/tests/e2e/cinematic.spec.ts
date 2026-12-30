@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+﻿import { test, expect, type Page } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({
@@ -12,15 +12,26 @@ test('displays opening narration', async ({ page }) => {
   await expect(page.getByText('안내 방송', { exact: true })).toBeVisible();
 });
 
+async function enterRoom(page: Page) {
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+  await click('다음 장면');
+  await click('다음 장면');
+  await click('꺼진 창을 올려다본다');
+  await click('공동현관으로 들어간다');
+  await click('다음 장면');
+  await click('잠시 귀를 기울인다');
+  await click('204호 열쇠를 돌린다');
+  await click('다음 장면');
+  await click('창밖을 본다');
+  await click('싱크대를 살핀다');
+  await click('짐 상자를 뜯는다');
+  await click('문자를 확인한다');
+}
+
 test('reveals phone messages sequentially', async ({ page }) => {
   await page.goto('/dev/cinematic');
 
-  await page
-    .getByRole('button', {
-      name: '다음 장면',
-      exact: true,
-    })
-    .click();
+  await enterRoom(page);
 
   const bubbles = page.locator('.r103-phone-bubble');
 
@@ -36,12 +47,26 @@ test('reveals phone messages sequentially', async ({ page }) => {
 
   await expect(bubbles).toHaveCount(3);
   await expect(bubbles.nth(2)).toContainText('입주 축하드립니다.');
+  for (const [width, height] of [
+    [1280, 720],
+    [390, 844],
+    [320, 568],
+    [1024, 768],
+    [1366, 768],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const messages = page.locator('.r103-phone-messages');
+    expect(await messages.evaluate((el) => el.scrollHeight <= el.clientHeight)).toBe(true);
+  }
 });
 
 test('completes the cinematic normally', async ({ page }) => {
   await page.goto('/dev/cinematic');
 
-  for (let index = 0; index < 3; index++) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await enterRoom(page);
+  for (let index = 0; index < 4; index++) {
     await page
       .getByRole('button', {
         name: '다음 장면',
@@ -52,7 +77,7 @@ test('completes the cinematic normally', async ({ page }) => {
 
   await page
     .getByRole('button', {
-      name: '게임 시작',
+      name: '테이블을 살펴본다',
       exact: true,
     })
     .click();

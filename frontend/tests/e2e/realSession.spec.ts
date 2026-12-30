@@ -1,7 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import type { GameState } from '../../src/types/game';
 
-test('streams a reply and restores a save after the first contact', async ({ page }) => {
+async function reachFirstContact(page: Page) {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const button = (name: string) => page.getByRole('button', { name, exact: true });
@@ -16,12 +16,65 @@ test('streams a reply and restores a save after the first contact', async ({ pag
   await sessions;
   await button('새 게임').click();
   await button('입주 시작').click();
-  await button('건너뛰기').click();
+  for (const label of [
+    '다음 장면',
+    '다음 장면',
+    '공동현관으로 들어간다',
+    '다음 장면',
+    '204호 열쇠를 돌린다',
+    '다음 장면',
+    '싱크대를 살핀다',
+    '짐 상자를 뜯는다',
+    '문자를 확인한다',
+    '다음 장면',
+    '다음 장면',
+    '다음 장면',
+    '다음 장면',
+    '테이블을 살펴본다',
+  ])
+    await button(label).click();
+  await inspect('임대차계약서');
+  await button('다음 장면').click();
+  await button('다음 장면').click();
+  await expect(page.locator('[data-scene-asset="prologue/cg_p02"]')).toBeVisible();
+  await button('현관 쪽을 살핀다').click();
   await inspect('임대차계약서');
   await button('204호 현관').click();
   await inspect('205호 우편물');
   await inspect('최초 생활 수칙');
+  await button('다음 장면').click();
+  await expect(page.locator('[data-frame="P02-knock"]')).toBeVisible();
+  await button('다음 장면').click();
+  await button('문구멍을 들여다본다').click();
+  await button('조금 더 기다린다').click();
+  await expect(page.locator('[data-frame="P02-last"]')).toBeVisible();
+  await button('다음 장면').click();
+  await button('연락 방법을 고른다').click();
+  return { button, inspect };
+}
+
+test('shows the neighbour at the door only after choosing to open it', async ({ page }) => {
+  const { button } = await reachFirstContact(page);
+  await button('현관문 열기').click();
+  await expect(page.locator('[data-scene-asset="prologue/cg_p03"]')).toBeVisible();
+  await button('인사를 듣는다').click();
+  await expect(page.getByLabel('대화 입력')).toBeVisible();
+});
+
+test('leaves a missed call as a read-only recording', async ({ page }) => {
+  const { button } = await reachFirstContact(page);
+  await button('연락 종료 후 녹음 확인').click();
+  await expect(page.locator('[data-frame="P03-record"]')).toBeVisible();
+  await expect(page.locator('[data-scene-asset="prologue/cg_p03"]')).toHaveCount(0);
+  await button('녹음을 재생한다').click();
+  await expect(button('확인 완료')).toBeVisible();
+  await expect(page.getByLabel('대화 입력')).toHaveCount(0);
+});
+
+test('streams a reply and restores a save after the first contact', async ({ page }) => {
+  const { button, inspect } = await reachFirstContact(page);
   await button('인터폰 확인').click();
+  await button('수화기를 귀에 댄다').click();
   await page.getByLabel('증거 제시').selectOption('E03');
   const stream = page.waitForResponse((response) => response.url().endsWith('/dialogues/stream'));
   await page.getByLabel('대화 입력').fill('이 우편물 맞아요?');
@@ -57,7 +110,12 @@ test('streams a reply and restores a save after the first contact', async ({ pag
   await page.keyboard.press('Escape');
   await button('공동 복도·게시판').click();
   await inspect('최초 입주민 명단');
+  await button('다음 장면').click();
+  await button('게시판에서 물러선다').click();
   await button('204호 현관').click();
+  await button('다음 장면').click();
+  await expect(page.locator('[data-scene-asset="prologue/cg_p05"]')).toBeVisible();
+  await button('인터폰을 확인한다').click();
   await button('계속').click();
   await button('일시정지').click();
   await button('현재 진행 저장').click();

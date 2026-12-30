@@ -71,14 +71,27 @@ describe('Cinematic Player', () => {
     expect(screen.getByRole('button', { name: '게임 시작' })).toBeVisible();
   });
 
+  it('lets the player explore before unpacking without advancing the story', () => {
+    render(<CinematicPlayer frames={PROLOGUE_FRAMES} initialId="P01-room" onComplete={vi.fn()} />);
+    clickButton('창밖을 본다');
+    expect(screen.getByRole('button', { name: '창밖을 본다' })).toBeDisabled();
+    expect(screen.getAllByText(/비어 있는 그네/)).toHaveLength(2);
+    clickButton('싱크대를 살핀다');
+    expect(screen.getByRole('button', { name: '짐 상자를 뜯는다' })).toHaveFocus();
+    clickButton('짐 상자를 뜯는다');
+    expect(screen.getByRole('button', { name: '문자를 확인한다' })).toBeVisible();
+  });
+
   it('reveals phone messages one at a time', () => {
-    const { container } = render(<CinematicPlayer frames={PROLOGUE_FRAMES} onComplete={vi.fn()} />);
+    const { container } = render(
+      <CinematicPlayer frames={PROLOGUE_FRAMES} initialId="P01-phone" onComplete={vi.fn()} />,
+    );
 
     const bubbles = () => container.querySelectorAll('.r103-phone-bubble');
 
     expect(bubbles()).toHaveLength(0);
 
-    clickButton('다음 장면');
+    clickButton('문자를 확인한다');
     expect(bubbles()).toHaveLength(1);
 
     clickButton('다음 장면');
@@ -156,7 +169,7 @@ describe('Opening Cinematic', () => {
     expect(screen.getByText('게임 플레이 화면')).toBeVisible();
   });
 
-  it('replays an interrupted opening', () => {
+  it('resumes the last scene of an interrupted opening', () => {
     const view = renderOpening();
 
     clickButton('다음 장면');
@@ -164,7 +177,7 @@ describe('Opening Cinematic', () => {
 
     renderOpening();
 
-    expect(screen.getByText('안내 방송', { exact: true })).toBeVisible();
+    expect(screen.getAllByText(/택시가 골목을/)[0]).toBeVisible();
   });
 
   it('continues when browser storage is unavailable', () => {
