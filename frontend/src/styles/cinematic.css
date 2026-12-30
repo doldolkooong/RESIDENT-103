@@ -119,3 +119,148 @@
     opacity: 1;
   }
 }
+
+.r103-cinematic-stage .r103-cinematic-caption {
+  border-top: 1px solid rgb(210 184 130 / 58%);
+  background: linear-gradient(105deg, rgb(10 12 11 / 97%), rgb(12 14 13 / 84%));
+  box-shadow: 0 12px 42px #0006;
+  word-break: keep-all;
+}
+
+.r103-cinematic-stage .r103-cinematic-time {
+  color: var(--r103-accent);
+  font-family: var(--r103-font-hud);
+}
+
+.r103-cinematic-stage .r103-cinematic-text {
+  font-family: var(--r103-font-display);
+  min-height: 3.6em;
+}
+
+.r103-cinematic-actions {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+}
+
+.r103-cinematic-actions button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgb(207 185 141 / 58%);
+  border-radius: 3px;
+  background: rgb(12 14 13 / 90%);
+  color: var(--r103-text);
+  font-size: clamp(13px, 1.05vw, 17px);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #0006;
+}
+
+.r103-cinematic-actions svg {
+  color: var(--r103-accent);
+}
+
+.r103-cinematic-actions button:last-child {
+  border-color: var(--r103-accent);
+  color: var(--r103-accent);
+}
+
+.r103-cinematic-actions button:disabled {
+  cursor: default;
+  color: var(--r103-text-muted);
+  border-color: transparent;
+}
+
+.r103-cinematic-actions button:is(:hover, :focus-visible):enabled {
+  border-color: var(--r103-accent);
+  background: #393322;
+}
+
+.r103-cinematic-stage[data-frame^='P02-'] .r103-cinematic-text {
+  letter-spacing: 0.035em;
+}
+
+@media (orientation: portrait) {
+  .r103-game-viewport .r103-cinematic-stage {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 16px;
+    padding: 0 5% max(4dvh, env(safe-area-inset-bottom));
+  }
+
+  .r103-cinematic-stage .r103-scene-image {
+    object-fit: cover;
+    object-position: 55% center;
+  }
+
+  .r103-cinematic-stage:has(.r103-cinematic-window-out) .r103-scene-image {
+    object-position: 73% center;
+  }
+
+  .r103-cinematic-stage .r103-cinematic-window-out {
+    clip-path: none;
+    background: linear-gradient(transparent, #0004);
+    backdrop-filter: none;
+  }
+
+  .r103-cinematic-stage .r103-cinematic-caption {
+    position: relative;
+    inset: auto;
+    min-height: min(230px, 36dvh);
+    align-content: start;
+    padding: 16px;
+  }
+
+  .r103-cinematic-actions {
+    position: relative;
+    display: grid;
+    gap: 8px;
+  }
+
+  .r103-cinematic-actions button {
+    position: static;
+    transform: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px),
+  (orientation: landscape) and (max-width: 980px) {
+  .r103-cinematic-stage .r103-cinematic-caption {
+    bottom: 3%;
+    inset-inline: 4%;
+    gap: 4px;
+    padding: 10px 14px;
+  }
+
+  .r103-cinematic-stage .r103-cinematic-text {
+    font-size: 15px;
+    min-height: 2.9em;
+    line-height: 1.45;
+  }
+
+  .r103-cinematic-actions button {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+
+  .r103-cinematic-stage .r103-cinematic-actions {
+    bottom: 20%;
+  }
+
+  .r103-cinematic-controls {
+    top: 2%;
+    right: 2%;
+  }
+}

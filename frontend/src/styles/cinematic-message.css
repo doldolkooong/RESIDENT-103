@@ -3,7 +3,7 @@
   top: 50%;
   right: 8%;
   z-index: 21;
-  width: clamp(250px, 27%, 390px);
+  width: clamp(300px, 29%, 390px);
   max-width: 90%;
   transform: translateY(-50%);
   pointer-events: none;
@@ -155,7 +155,7 @@
   }
 }
 
-@media (max-height: 650px), (max-width: 900px) {
+@media (max-height: 720px), (max-width: 1200px) {
   .r103-phone {
     height: 70dvh;
     gap: 6px;
@@ -193,7 +193,7 @@
 }
 
 .r103-phone {
-  height: min(72dvh, 40vw, 680px);
+  height: min(77dvh, 43vw, 680px);
 }
 
 /* 기존 대화가 있으면 휴대전화 등장 효과를 생략한다. */
@@ -205,4 +205,69 @@
   padding: 6px 12px;
   border-radius: 4px;
   background: rgb(0 0 0 / 60%);
+}
+
+@media (orientation: portrait) {
+  .r103-cinematic-stage .r103-phone {
+    height: min(68dvh, 580px);
+  }
+
+  .r103-phone-wrapper {
+    width: min(82vw, 350px);
+  }
+
+  .r103-phone-bubble {
+    font-size: 14px;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 690px) {
+  .r103-phone :is(.r103-phone-input, .r103-phone-home) {
+    display: none;
+  }
+
+  .r103-phone-bubble {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px),
+  (orientation: landscape) and (max-width: 980px) {
+  .r103-phone-wrapper {
+    width: min(50vw, 400px);
+  }
+
+  .r103-cinematic-stage .r103-phone {
+    height: min(81dvh, 46vw);
+    gap: 4px;
+    padding: 8px 14px;
+    border-radius: 20px;
+  }
+
+  .r103-phone
+    :is(
+      .r103-phone-notch,
+      .r103-phone-input,
+      .r103-phone-home,
+      .r103-phone-avatar,
+      .r103-phone-date,
+      .r103-phone-header p
+    ) {
+    display: none;
+  }
+
+  .r103-phone-header {
+    padding-block: 2px;
+  }
+
+  .r103-phone-messages {
+    gap: 5px;
+  }
+
+  .r103-phone-bubble {
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
 }

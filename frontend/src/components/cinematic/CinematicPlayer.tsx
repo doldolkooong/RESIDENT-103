@@ -1,10 +1,20 @@
 ﻿import { CinematicMessage, type CinematicMessageData } from './CinematicMessage';
 import { useEffect, useRef, useState } from 'react';
+import { Search, ArrowRight, Check } from 'lucide-react';
 import { SceneBackground } from '@/components/game';
 import { GameButton } from '@/components/ui';
 import { useTypingDelay } from '@/stores/settingsStore';
 
+import { useKnock } from './useKnock';
 import '@/styles/cinematic.css';
+
+interface SceneAction {
+  label: string;
+  x: number;
+  y: number;
+  detail?: string;
+}
+export type CinematicFrames = readonly [CinematicFrame, ...CinematicFrame[]];
 
 export interface CinematicFrame {
   id: string;
@@ -14,10 +24,16 @@ export interface CinematicFrame {
   caption?: string;
   effect?: 'window-out';
   message?: CinematicMessageData;
+  actions?: readonly SceneAction[];
+  actionLabel?: string;
+  sound?: 'double' | 'single';
 }
 
 interface CinematicPlayerProps {
-  frames: readonly [CinematicFrame, ...CinematicFrame[]];
+  frames: CinematicFrames;
+  initialId?: string;
+  onChange?: (id: string) => void;
+  onSkip?: () => void;
   onComplete: () => void;
   skippable?: boolean;
 }
@@ -29,19 +45,31 @@ interface CinematicCaptionProps {
 }
 
 function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
+  const [detail, setDetail] = useState<SceneAction>();
+  const [seen, setSeen] = useState<string[]>([]);
+  const optionsRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const delay = useTypingDelay(35);
 
-  const characters = Array.from(frame.text);
+  const text = detail?.detail ?? frame.text;
+  const characters = Array.from(text);
+  const nextLabel = frame.actionLabel ?? (isLast ? '게임 시작' : '다음 장면');
+  useKnock(frame.sound);
 
   const [visibleCount, setVisibleCount] = useState(delay ? 0 : characters.length);
 
   const complete = visibleCount >= characters.length;
 
   useEffect(() => {
-    buttonRef.current?.focus({ preventScroll: true });
-  }, []);
+    if (complete && frame.actions) {
+      optionsRef.current
+        ?.querySelector<HTMLButtonElement>('button:enabled')
+        ?.focus({ preventScroll: true });
+    } else {
+      buttonRef.current?.focus({ preventScroll: true });
+    }
+  }, [complete, frame.actions, detail]);
 
   useEffect(() => {
     if (complete) return;
@@ -59,7 +87,17 @@ function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
       return;
     }
 
-    onAdvance();
+    if (!frame.actions) onAdvance();
+  }
+
+  function inspect(action: SceneAction) {
+    if (!action.detail) {
+      onAdvance();
+      return;
+    }
+    setDetail(action);
+    setSeen((previous) => [...previous, action.label]);
+    setVisibleCount(delay ? 0 : Array.from(action.detail).length);
   }
 
   return (
@@ -68,9 +106,36 @@ function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
         ref={buttonRef}
         type="button"
         className="r103-cinematic-advance"
-        aria-label={!complete ? '자막 전체 표시' : isLast ? '게임 시작' : '다음 장면'}
+        hidden={complete && !!frame.actions}
+        aria-label={!complete ? '자막 전체 표시' : nextLabel}
         onClick={advance}
       />
+
+      {frame.actions && complete && (
+        <div
+          ref={optionsRef}
+          className="r103-cinematic-actions"
+          role="group"
+          aria-label="주변 살펴보기"
+        >
+          {frame.actions.map((action) => {
+            const checked = seen.includes(action.label);
+            const Icon = checked ? Check : action.detail ? Search : ArrowRight;
+            return (
+              <button
+                key={action.label}
+                type="button"
+                disabled={checked}
+                style={{ left: action.x + '%', top: action.y + '%' }}
+                onClick={() => inspect(action)}
+              >
+                <Icon size={16} aria-hidden="true" />
+                {action.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {frame.message ? (
         <CinematicMessage
@@ -91,8 +156,8 @@ function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
 
           {frame.speaker && <p className="r103-cinematic-speaker">{frame.speaker}</p>}
 
-          <p className="r103-cinematic-text">
-            <span className="r103-sr-only">{frame.text}</span>
+          <p className="r103-cinematic-text" aria-live="polite">
+            <span className="r103-sr-only">{text}</span>
 
             <span aria-hidden="true">{characters.slice(0, visibleCount).join('')}</span>
           </p>
@@ -100,9 +165,9 @@ function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
           <p className="r103-cinematic-hint">
             {!complete
               ? '클릭 또는 Space · 자막 전체 표시'
-              : isLast
-                ? '클릭 또는 Space · 게임 시작'
-                : '클릭 또는 Space · 계속'}
+              : frame.actions
+                ? '화면에서 행동을 선택하세요'
+                : '클릭 또는 Space · ' + nextLabel}
           </p>
         </div>
       )}
@@ -110,18 +175,31 @@ function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
   );
 }
 
-export function CinematicPlayer({ frames, onComplete, skippable = true }: CinematicPlayerProps) {
-  const [index, setIndex] = useState(0);
+export function CinematicPlayer({
+  frames,
+  onComplete,
+  onSkip,
+  initialId,
+  onChange,
+  skippable = true,
+}: CinematicPlayerProps) {
+  const [index, setIndex] = useState(() =>
+    Math.max(
+      0,
+      frames.findIndex((frame) => frame.id === initialId),
+    ),
+  );
   const finished = useRef(false);
 
   const frame = frames[index] ?? frames[0];
   const isLast = index === frames.length - 1;
 
-  function finish() {
+  function finish(skip = false) {
     if (finished.current) return;
 
     finished.current = true;
-    onComplete();
+    if (skip && onSkip) onSkip();
+    else onComplete();
   }
 
   function advance() {
@@ -130,12 +208,14 @@ export function CinematicPlayer({ frames, onComplete, skippable = true }: Cinema
       return;
     }
 
-    setIndex((value) => Math.min(value + 1, frames.length - 1));
+    const next = frames[index + 1];
+    if (next) onChange?.(next.id);
+    setIndex(index + 1);
   }
 
   return (
     <main className="r103-game-viewport" aria-label="시네마틱">
-      <div className="r103-game-stage">
+      <div className="r103-game-stage r103-cinematic-stage" data-frame={frame.id}>
         <SceneBackground assetId={frame.assetId} />
 
         {frame.effect === 'window-out' && (
@@ -150,7 +230,7 @@ export function CinematicPlayer({ frames, onComplete, skippable = true }: Cinema
           </span>
 
           {skippable && (
-            <GameButton variant="ghost" onClick={finish}>
+            <GameButton variant="ghost" onClick={() => finish(true)}>
               건너뛰기
             </GameButton>
           )}

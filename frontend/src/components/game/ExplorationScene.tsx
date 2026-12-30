@@ -1,10 +1,12 @@
 ﻿import { NpcDialogueScene } from './NpcDialogueScene';
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useContext, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 
 import { ArrowRight, CircleCheck, Footprints, MessageCircle, Search } from 'lucide-react';
 import { GameButton, GameModal } from '@/components/ui';
+import { CinematicPlayer, type CinematicFrames } from '@/components/cinematic/CinematicPlayer';
+import { prologueScene, PrologueContext } from '@/pages/game/prologueFrames';
 import { ApartmentMap } from './ApartmentMap';
 import { InvestigationNotebook } from './InvestigationNotebook';
 import { GameLayout } from './GameLayout';
@@ -39,6 +41,8 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
   const queryClient = useQueryClient();
   const requestLock = useRef(false);
   const setOverlay = useGameStore((store) => store.setOverlay);
+  const showPrologue = useContext(PrologueContext);
+  const [interlude, setInterlude] = useState<CinematicFrames>();
   const [scare, setScare] = useState<GameEvent>();
   const [decision, setDecision] = useState<AvailableAction>();
 
@@ -71,7 +75,13 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
       const notice =
         events.find((item) => item.type === 'notification') ??
         events.find((item) => item.type === 'horror_triggered');
-      setScare(notice);
+      const frames =
+        showPrologue && current?.revision === nextState.revision
+          ? prologueScene(nextState, events)
+          : undefined;
+      setInterlude(frames);
+      // 노크와 방송 잡음은 같은 서버 이벤트의 시네마틱과 중복해서 띄우지 않는다.
+      setScare(frames && notice?.type === 'horror_triggered' ? undefined : notice);
       const acquired = events.find((item) => item.type === 'evidence_acquired')?.payload
         .evidence_id;
       const evidenceId =
@@ -162,6 +172,10 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
   const selectedEvidence = state.evidence.find((item) => item.evidence_id === selected?.id);
 
   const pendingEvent = state.pending_events[0];
+
+  if (interlude && !selectedEvidence) {
+    return <CinematicPlayer frames={interlude} onComplete={() => setInterlude(undefined)} />;
+  }
 
   if (pendingEvent?.type === 'dialogue_started') {
     return <NpcDialogueScene key={pendingEvent.event_id} state={state} event={pendingEvent} />;
