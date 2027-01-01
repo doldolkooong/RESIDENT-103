@@ -1,81 +1,153 @@
-﻿.r103-title-gradient {
+.r103-title-gradient {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 88%) 0%,
-    rgb(0 0 0 / 65%) 30%,
-    rgb(0 0 0 / 15%) 70%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, #090d0bf7 0%, #090d0bdb 25%, #090d0b73 51%, transparent 80%);
 }
 
 .r103-title-content {
   position: absolute;
   z-index: 2;
-  top: 50%;
-  left: 7%;
+  top: 12%;
+  left: 6%;
   width: 65%;
-  transform: translateY(-50%);
 }
 
 .r103-title-caption {
-  margin-bottom: 20px;
   color: var(--r103-accent);
-  font-family: var(--r103-font-hud);
-  font-size: 14px;
-  letter-spacing: 5px;
+  font: 500 clamp(12px, 1.25vw, 22px)/1.2 var(--r103-font-hud);
+  letter-spacing: 0.12em;
+  margin-bottom: 3.1vw;
 }
 
 .r103-title-heading {
-  font-family: var(--r103-font-display);
-  font-size: clamp(28px, 4.5vw, 76px);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -2px;
-  text-shadow: 0 4px 24px rgb(0 0 0 / 65%);
+  font: 600 clamp(28px, 4.68vw, 90px)/1.32 var(--r103-font-display);
+  letter-spacing: -0.04em;
+  text-shadow: 0 4px 24px #0009;
 }
 
 .r103-title-subtitle {
-  margin-top: 16px;
-  color: var(--r103-text-muted);
-  font-size: 14px;
-  letter-spacing: 3px;
+  margin-top: 1.5vw;
+  font-size: clamp(12px, 1.28vw, 23px);
+  line-height: 1.55;
+  color: #bab6a6;
+}
+
+.r103-title-subtitle::before {
+  content: '';
+  display: block;
+  width: 6vw;
+  border-top: 1px solid var(--r103-accent);
+  margin-bottom: 1.35vw;
 }
 
 .r103-title-menu {
   display: grid;
-  gap: 12px;
-  width: min(270px, 100%);
-  margin-top: clamp(20px, 4vw, 64px);
+  gap: 0.42vw;
+  width: clamp(178px, 20vw, 400px);
+  margin-top: 3.3vw;
 }
 
 .r103-title-menu .r103-button {
   justify-content: flex-start;
-  min-height: 48px;
-  padding-left: 24px;
+  min-height: clamp(35px, 3.45vw, 74px);
+  padding: 0.45vw 1vw;
+  font-size: clamp(14px, 1.4vw, 25px);
+  color: var(--r103-text);
+  border: 1px solid transparent;
+  background: none;
+  gap: 0.55em;
 }
 
-.r103-title-menu .r103-button--secondary {
-  background: rgb(0 0 0 / 60%);
+.r103-title-menu .r103-button::before {
+  content: '';
+  display: inline-block;
+  width: 0.37em;
+  height: 0.37em;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+  visibility: hidden;
+}
+.r103-title-menu .r103-button:is(:focus-visible, :hover),
+.r103-title-menu:not(:has(:hover, :focus-visible)) .r103-button--primary {
+  border-color: #b59a6066;
+  background: #c1a56424;
+  color: #dfc48b;
+}
+.r103-title-menu .r103-button:is(:focus-visible, :hover)::before,
+.r103-title-menu:not(:has(:hover, :focus-visible)) .r103-button--primary::before {
+  visibility: visible;
 }
 
 .r103-title-footer {
   position: absolute;
   z-index: 2;
-  right: 4%;
+  right: 5%;
   bottom: 4%;
-  left: 7%;
+  left: 6%;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
-  color: var(--r103-text-muted);
-  font-size: var(--r103-text-xs);
+  color: #999d92;
+  font: 400 clamp(10px, 0.85vw, 15px)/1.4 var(--r103-font-hud);
+  letter-spacing: 0.08em;
 }
 
+@media (max-aspect-ratio: 1/1) {
+  .r103-title-content {
+    top: 24%;
+  }
+  .r103-title-caption {
+    margin-bottom: 28px;
+  }
+  .r103-title-subtitle {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .r103-title-subtitle::before {
+    width: 55px;
+    margin-bottom: 14px;
+  }
+  .r103-title-menu {
+    margin-top: 36px;
+    gap: 8px;
+    width: 200px;
+  }
+  .r103-title-menu .r103-button {
+    font-size: 17px;
+    padding-left: 14px;
+  }
+  .r103-title-footer span {
+    display: none;
+  }
+  .r103-title-stage .r103-scene-image {
+    object-position: 70% center;
+  }
+  .r103-title-gradient {
+    background: linear-gradient(90deg, #090d0bdc, #090d0b44);
+  }
+}
+@media (min-aspect-ratio: 16/9) {
+  .r103-title-heading {
+    font-size: 8.2dvh;
+  }
+  .r103-title-caption {
+    margin-bottom: 5.5dvh;
+  }
+  .r103-title-menu {
+    margin-top: 5dvh;
+  }
+  .r103-title-menu .r103-button {
+    min-height: 6.2dvh;
+    font-size: max(13px, 2.5dvh);
+    padding-block: 0.45dvh;
+  }
+  .r103-title-subtitle {
+    margin-top: 2dvh;
+    font-size: max(12px, 2.25dvh);
+  }
+}
 .r103-title-form {
   display: grid;
   gap: var(--r103-space-4);

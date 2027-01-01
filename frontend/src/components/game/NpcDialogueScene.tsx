@@ -332,7 +332,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
 
   return (
     <main className="r103-game-viewport" aria-label="NPC 대화">
-      <div className="r103-game-stage">
+      <div className="r103-game-stage r103-conversation">
         <SceneBackground assetId={state.location.background_asset_id} />
 
         <div className="r103-npc-dim" />
@@ -472,7 +472,7 @@ export function NpcDialogueScene({ state, event }: NpcDialogueSceneProps) {
             )}
 
             <footer className="r103-npc-footer">
-              {!recording && <span>{draft.length}/1000</span>}
+              {!recording && <span>ENTER 전송 {draft.length}/1000</span>}
 
               <GameButton variant="ghost" disabled={busy || history.isPending} onClick={finish}>
                 {recording ? '확인 완료' : '대화 종료'}

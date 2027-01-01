@@ -1,5 +1,15 @@
 ﻿import { getAssetUrl, FALLBACK_IMAGE } from './assetService';
 
+import arrival from '@/assets/arrival.png';
+import hallway from '@/assets/hallway.png';
+import neighbour from '@/assets/neighbour.png';
+
+const artwork: Record<string, string> = {
+  'title/title01': arrival,
+  'bg/l03_normal': hallway,
+  'prologue/cg_p03': neighbour,
+};
+
 async function decodeImage(url: string): Promise<HTMLImageElement> {
   const image = new Image();
 
@@ -10,7 +20,7 @@ async function decodeImage(url: string): Promise<HTMLImageElement> {
 }
 
 export async function loadAssetImage(id: string): Promise<HTMLImageElement> {
-  const url = await getAssetUrl(id);
+  const url = artwork[id] ?? (await getAssetUrl(id));
 
   try {
     return await decodeImage(url);

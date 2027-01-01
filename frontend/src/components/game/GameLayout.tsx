@@ -11,6 +11,7 @@ import { GameSettings } from './GameSettings';
 type Overlay = Exclude<ReturnType<typeof useGameStore.getState>['overlay'], 'none'>;
 
 interface GameLayoutProps {
+  objective?: string;
   chapterId: string;
   chapterTitle: string;
   gameTime: string;
@@ -29,6 +30,7 @@ const overlayTitles: Record<Overlay, string> = {
 };
 
 export function GameLayout({
+  objective,
   chapterId,
   chapterTitle,
   gameTime,
@@ -45,12 +47,13 @@ export function GameLayout({
 
   return (
     <main className="r103-game-viewport" aria-label="게임 화면">
-      <div className="r103-game-stage">
+      <div className="r103-game-stage r103-explore-stage">
         <SceneBackground assetId={backgroundAssetId} />
 
         <div className="r103-stage-content">{children}</div>
 
         <GameHud
+          objective={objective}
           chapterId={chapterId}
           chapterTitle={chapterTitle}
           gameTime={gameTime}

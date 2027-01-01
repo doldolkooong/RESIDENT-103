@@ -37,9 +37,9 @@ export const EVIDENCE_HOTSPOTS: Record<string, readonly EvidenceHotspot[]> = {
   'bg/l03_normal': [
     {
       evidenceId: 'E04',
-      x: 25,
+      x: 21,
       y: 24,
-      width: 40,
+      width: 23,
       height: 45,
     },
     {

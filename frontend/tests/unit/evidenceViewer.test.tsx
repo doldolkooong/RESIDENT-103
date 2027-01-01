@@ -84,6 +84,41 @@ function renderViewer(overrides: Partial<Evidence> = {}, newlyAcquired = true) {
 }
 
 describe('Evidence Viewer', () => {
+  it('navigates between new findings and compares a previously collected record', async () => {
+    const record = {
+      ...evidence,
+      evidence_id: 'E06',
+      title: '205호 표찰 기록',
+      snapshot: {
+        story: {
+          title: '문이 있었다',
+          paragraphs: ['사진에 남긴 문틀을 살펴봤다.'],
+          links: [{ id: 'E04', title: '최초 입주민 명단', text: '호수는 그대로다.' }],
+        },
+      },
+    };
+    const next = { ...evidence, evidence_id: 'E07', title: '두 번째 공지' };
+    const onSelect = vi.fn();
+    render(
+      <EvidenceViewer
+        evidence={record}
+        newlyAcquired
+        batch={[record, next]}
+        onSelect={onSelect}
+        onClose={vi.fn()}
+      />,
+    );
+    await screen.findByRole('img', { name: record.title });
+    const body = screen.getByText('호수는 그대로다.').parentElement!.parentElement!;
+    Object.defineProperty(body, 'scrollHeight', { value: 740 });
+    fireEvent.click(screen.getByRole('button', { name: /연결된 기록/ }));
+    expect(body.scrollTop).toBe(740);
+    fireEvent.click(screen.getByRole('button', { name: /기록 대조/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'E06' }));
+    fireEvent.click(screen.getByRole('button', { name: /다음 단서/ }));
+    expect(onSelect.mock.calls).toEqual([['E04'], ['E06'], ['E07']]);
+  });
+
   it('opens the evidence and displays its acquired alias', async () => {
     const { container } = renderViewer();
 

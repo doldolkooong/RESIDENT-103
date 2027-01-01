@@ -152,6 +152,11 @@ function CinematicCaption({ frame, onAdvance, isLast }: CinematicCaptionProps) {
         />
       ) : (
         <div className="r103-cinematic-caption">
+          {frame.id === 'P00-01' && (
+            <div className="r103-address">
+              2026년 늦장마<strong>서림아파트 103동</strong>
+            </div>
+          )}
           {frame.caption && <p className="r103-cinematic-time">{frame.caption}</p>}
 
           {frame.speaker && <p className="r103-cinematic-speaker">{frame.speaker}</p>}

@@ -7,6 +7,7 @@ import { ArrowRight, CircleCheck, Footprints, MessageCircle, Search } from 'luci
 import { GameButton, GameModal } from '@/components/ui';
 import { CinematicPlayer, type CinematicFrames } from '@/components/cinematic/CinematicPlayer';
 import { prologueScene, PrologueContext } from '@/pages/game/prologueFrames';
+import { GameSettings } from './GameSettings';
 import { ApartmentMap } from './ApartmentMap';
 import { InvestigationNotebook } from './InvestigationNotebook';
 import { GameLayout } from './GameLayout';
@@ -37,18 +38,36 @@ interface ExplorationSceneProps {
   state: GameState;
 }
 
+function objectiveText(state: GameState) {
+  if (state.pending_events.length) return;
+  const has = (id: string) => state.evidence.some((item) => item.evidence_id === id);
+  if (state.chapter.id === 'CH00') {
+    if (!has('E01')) return '계약서 모서리에 남은 자국을 살펴보자.';
+    if (!has('E02')) return '현관 쪽에서 종이 스치는 소리가 났다.';
+    if (state.available_actions.some((item) => item.target_id.startsWith('first_contact_')))
+      return '문밖에서 들린 노크에 어떻게 답할까.';
+    if (!has('E04')) return '복도 게시판에서 내 이름을 확인하자.';
+    if (!state.discovered_npcs.includes('NPC04')) return '현관에서 연락을 확인하자.';
+    return '204호 현관으로 돌아가자.';
+  }
+  return state.available_actions.find(
+    (item) => item.type !== 'move' && item.type !== 'request_assistance',
+  )?.label;
+}
+
 export function ExplorationScene({ state }: ExplorationSceneProps) {
   const queryClient = useQueryClient();
   const requestLock = useRef(false);
   const setOverlay = useGameStore((store) => store.setOverlay);
   const showPrologue = useContext(PrologueContext);
   const [interlude, setInterlude] = useState<CinematicFrames>();
+  const [chapter, setChapter] = useState(false);
   const [scare, setScare] = useState<GameEvent>();
   const [decision, setDecision] = useState<AvailableAction>();
 
   const [selected, setSelected] = useState<{
     id: string;
-    newlyAcquired: boolean;
+    acquired: string[];
   } | null>(null);
 
   const sessionKey = ['game', 'session', state.session_id];
@@ -67,7 +86,7 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
       return api.performAction(state.session_id, request);
     },
 
-    onSuccess: ({ state: nextState, events }, request) => {
+    onSuccess: ({ state: nextState, events }) => {
       const current = queryClient.setQueryData<GameState>(sessionKey, (previous) =>
         previous && previous.revision > nextState.revision ? previous : nextState,
       );
@@ -80,25 +99,25 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
           ? prologueScene(nextState, events)
           : undefined;
       setInterlude(frames);
+      if (showPrologue && state.chapter.id !== nextState.chapter.id) setChapter(true);
       // 노크와 방송 잡음은 같은 서버 이벤트의 시네마틱과 중복해서 띄우지 않는다.
       setScare(frames && notice?.type === 'horror_triggered' ? undefined : notice);
-      const acquired = events.find((item) => item.type === 'evidence_acquired')?.payload
-        .evidence_id;
-      const evidenceId =
-        typeof acquired === 'string'
-          ? acquired
-          : request.action.type === 'inspect'
-            ? request.action.target_id
-            : null;
-      if (
-        evidenceId &&
-        current?.location.id === state.location.id &&
-        current.evidence.some((item) => item.evidence_id === evidenceId)
-      ) {
-        setSelected({
-          id: evidenceId,
-          newlyAcquired: true,
-        });
+      if (current?.revision === nextState.revision) {
+        // 한 번의 행동으로 여러 증거가 들어오면 서버의 획득 순서대로 함께 보여 준다.
+        const acquired = events.flatMap(({ type, payload }) =>
+          type === 'evidence_acquired' && typeof payload.evidence_id === 'string'
+            ? [payload.evidence_id]
+            : [],
+        );
+        for (const item of nextState.evidence) {
+          if (
+            !acquired.includes(item.evidence_id) &&
+            !state.evidence.some((before) => before.evidence_id === item.evidence_id)
+          ) {
+            acquired.push(item.evidence_id);
+          }
+        }
+        if (acquired.length) setSelected({ id: acquired[0], acquired });
       }
 
       void queryClient.invalidateQueries({
@@ -149,7 +168,7 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
       setScare(undefined);
       setSelected({
         id: evidenceId,
-        newlyAcquired: false,
+        acquired: [],
       });
 
       return;
@@ -173,15 +192,27 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
 
   const pendingEvent = state.pending_events[0];
 
+  if (chapter && !selectedEvidence) {
+    return (
+      <main className="r103-game-viewport">
+        <button type="button" className="r103-chapter" onClick={() => setChapter(false)}>
+          <span>CHAPTER {state.chapter.id.slice(2)}</span>
+          <strong>{state.chapter.title}</strong>
+          <small>{state.game_time} / 서림아파트 103동</small>
+          <span>계속 ›</span>
+        </button>
+      </main>
+    );
+  }
   if (interlude && !selectedEvidence) {
     return <CinematicPlayer frames={interlude} onComplete={() => setInterlude(undefined)} />;
   }
 
-  if (pendingEvent?.type === 'dialogue_started') {
+  if (!selectedEvidence && pendingEvent?.type === 'dialogue_started') {
     return <NpcDialogueScene key={pendingEvent.event_id} state={state} event={pendingEvent} />;
   }
 
-  if (state.ending) {
+  if (!selectedEvidence && state.ending) {
     return <StoryScene state={state} busy={false} onContinue={() => undefined} />;
   }
 
@@ -203,6 +234,7 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
   return (
     <>
       <GameLayout
+        objective={objectiveText(state)}
         chapterId={state.chapter.id}
         chapterTitle={state.chapter.title}
         gameTime={state.game_time}
@@ -212,7 +244,11 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
           pause: (
             <>
               <SessionControls state={state} />
+              <GameButton variant="ghost" onClick={() => setOverlay('none')}>
+                계속하기
+              </GameButton>
               <Link to="/title">타이틀로 돌아가기</Link>
+              <GameSettings />
             </>
           ),
           notebook: (
@@ -403,7 +439,11 @@ export function ExplorationScene({ state }: ExplorationSceneProps) {
         <EvidenceViewer
           key={selectedEvidence.evidence_id}
           evidence={selectedEvidence}
-          newlyAcquired={selected.newlyAcquired}
+          newlyAcquired={selected.acquired.includes(selected.id)}
+          batch={selected.acquired.flatMap((id) =>
+            state.evidence.filter((item) => item.evidence_id === id),
+          )}
+          onSelect={(id) => setSelected({ ...selected, id })}
           onClose={() => setSelected(null)}
         />
       )}

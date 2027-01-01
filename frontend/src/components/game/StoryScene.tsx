@@ -110,7 +110,11 @@ export function HorrorEvent({ event }: { event: GameEvent }) {
   if (!visible) return null;
 
   return (
-    <aside className="r103-horror-event" role="status">
+    <aside
+      className="r103-horror-event"
+      data-disturbance={!reduceEffects && event.type === 'horror_triggered'}
+      role="status"
+    >
       {asset && !reduceEffects && <img src={asset} alt="" />}
       <p>{String(event.payload.text)}</p>
     </aside>

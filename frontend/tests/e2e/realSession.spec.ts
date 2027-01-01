@@ -117,6 +117,7 @@ test('streams a reply and restores a save after the first contact', async ({ pag
   await expect(page.locator('[data-scene-asset="prologue/cg_p05"]')).toBeVisible();
   await button('인터폰을 확인한다').click();
   await button('계속').click();
+  await page.getByRole('button', { name: /CHAPTER 01/ }).click();
   await button('일시정지').click();
   await button('현재 진행 저장').click();
   await expect(page.getByRole('button', { name: /불러오기/ })).toBeVisible();
@@ -160,6 +161,19 @@ test('plays a complete route using the available scene controls', async ({ page 
     const previous = state;
     state = (await result.json()).data.state;
     if (state.evidence.length > previous.evidence.length) {
+      await expect(page.locator('.r103-reading-body > p')).toHaveCount(4);
+      if (state.evidence.length - previous.evidence.length > 1) {
+        await page.getByRole('button', { name: /다음 단서/ }).click();
+        await expect(page.locator('.r103-reading-body > p')).toHaveCount(4);
+        await expect(page.getByRole('dialog')).toHaveAccessibleName(state.evidence.at(-1)!.title);
+      }
+      if (id === 'E06') {
+        const earlier = previous.evidence.find((item) => item.evidence_id === 'E04')!;
+        await button('기록 대조 · ' + earlier.title + ' ↗').click();
+        await expect(page.getByRole('dialog')).toHaveAccessibleName(earlier.title);
+        await expect(page.locator('.r103-reading-body > p')).toHaveCount(4);
+        await expect(page.locator('.r103-evidence-sr-only')).toHaveCount(0);
+      }
       await button('증거 닫기').click();
     }
   }

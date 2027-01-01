@@ -33,10 +33,10 @@ export const MOVE_HOTSPOTS: Partial<Record<string, Partial<Record<string, Hotspo
 
   'bg/l03_normal': {
     L02: {
-      x: 83,
-      y: 10,
-      width: 16,
-      height: 80,
+      x: 3,
+      y: 72,
+      width: 17,
+      height: 10,
     },
   },
 };

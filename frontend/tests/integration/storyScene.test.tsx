@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { MockGameApi } from '@/mocks/game/mockGameApi';
 import { RealGameApi } from '@/services/api/game/realGameApi';
+import { ApartmentMap } from '@/components/game/ApartmentMap';
 import { ExplorationScene } from '@/components/game/ExplorationScene';
 import { HorrorEvent, StoryScene } from '@/components/game/StoryScene';
 import { useGameStore } from '@/stores/gameStore';
@@ -18,6 +19,19 @@ vi.mock('@/services/assets/assetService', () => ({ getAssetUrl: async () => '/sc
 vi.mock('@/components/game/SceneBackground', () => ({ SceneBackground: () => null }));
 
 describe('Story scenes', () => {
+  it('shows only known floors and lets the player move back from another floor plan', async () => {
+    const state = await api.createSession({});
+    state.discovered_locations.push('L10');
+    const move = state.available_actions.find((action) => action.type === 'move')!;
+    const onAction = vi.fn();
+    render(<ApartmentMap state={state} onAction={onAction} />);
+    expect(screen.getByRole('button', { name: 'B1' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: '1F' }));
+    expect(screen.getByRole('button', { name: '1F' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: move.label }));
+    expect(onAction).toHaveBeenCalledWith(move);
+  });
+
   it('acknowledges scenes and presents the ending', async () => {
     const state = await api.createSession({});
     const onContinue = vi.fn();
@@ -54,6 +68,11 @@ describe('Story scenes', () => {
       expected_revision: 0,
       action: { type: 'inspect', target_id: 'E01' },
     });
+    state.evidence[0].snapshot.story = {
+      title: '계약서의 흔적',
+      paragraphs: ['종이를 기울이자 눌린 글씨가 보였다.', '볼펜 자국이 두 줄이었다.'],
+      links: [],
+    };
     state.chapter.id = 'CH01';
     state.available_actions.push({ type: 'confirm', target_id: 'advance', label: '다음 장으로' });
     const client = new QueryClient();
@@ -70,8 +89,12 @@ describe('Story scenes', () => {
     const click = (name: string) =>
       fireEvent.click(screen.getByRole('button', { name, exact: true }));
     click('조사 노트');
-    fireEvent.click(screen.getByText(/20:00 · 임대차계약서/));
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '볼펜' } });
+    fireEvent.click(screen.getByRole('button', { name: /임대차계약서/, pressed: true }));
+    expect(screen.getByText(/103동 \/ 20:00/)).toBeVisible();
+    expect(screen.getByText('계약서의 흔적')).toBeVisible();
     click('자세히 보기');
+    expect(screen.getByText('볼펜 자국이 두 줄이었다.')).toBeVisible();
     click('증거 닫기');
     click('일시정지');
     click('현재 진행 저장');

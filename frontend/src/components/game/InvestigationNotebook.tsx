@@ -6,6 +6,7 @@ import { GameButton } from '@/components/ui';
 import { useInvestigation } from '@/hooks/useInvestigation';
 import { getGameApi } from '@/services/api/game';
 import type { GameState, NpcId } from '@/types/game';
+import { readStory } from './evidenceStory';
 import { npcNames } from './discovered';
 
 const tabs = [
@@ -23,6 +24,7 @@ interface NotebookProps {
 
 export function InvestigationNotebook({ state, onInspect }: NotebookProps) {
   const [tab, setTab] = useState<Tab>('evidence');
+  const [active, setActive] = useState('');
   const [search, setSearch] = useState('');
   const [person, setPerson] = useState<NpcId | ''>('');
 
@@ -34,9 +36,21 @@ export function InvestigationNotebook({ state, onInspect }: NotebookProps) {
   });
 
   const matches = (value: string) => value.toLowerCase().includes(search.trim().toLowerCase());
-  const evidence = state.evidence.filter((item) =>
-    matches(item.title + ' ' + String(item.snapshot.text ?? '')),
-  );
+  const evidence = state.evidence.filter((item) => {
+    if (!search.trim()) return true;
+    const story = readStory(item);
+    return matches(
+      [
+        item.title,
+        item.snapshot.text,
+        story?.title,
+        ...(story?.paragraphs ?? []),
+        ...(story?.links.map((link) => link.text) ?? []),
+      ].join(' '),
+    );
+  });
+  const current = evidence.find((item) => item.evidence_id === active) ?? evidence.at(-1);
+  const entry = current && readStory(current);
   const messages = history.data?.filter(
     (message) => (!person || message.npc_id === person) && matches(message.content),
   );
@@ -89,30 +103,44 @@ export function InvestigationNotebook({ state, onInspect }: NotebookProps) {
         </div>
       )}
       {tab === 'evidence' && (
-        <div className="r103-entries">
-          {!evidence.length && (
+        <div className="r103-files">
+          {!current ? (
             <p className="r103-empty">
               {search ? '일치하는 증거가 없습니다.' : '아직 조사한 증거가 없습니다.'}
             </p>
+          ) : (
+            <>
+              <div className="r103-file-list">
+                {evidence.map((item) => (
+                  <button
+                    type="button"
+                    key={item.evidence_id}
+                    aria-pressed={item === current}
+                    onClick={() => setActive(item.evidence_id)}
+                  >
+                    <span>{item.evidence_id.slice(1)}</span>
+                    {item.title}
+                    <ChevronRight size={15} />
+                  </button>
+                ))}
+              </div>
+              <article className="r103-paper" key={current.evidence_id}>
+                <small>서림아파트 103동 / {current.acquired_game_time}</small>
+                <h3>{entry?.title ?? '조사 기록'}</h3>
+                <p className="r103-record-text">{String(current.snapshot.text ?? '')}</p>
+                {current.overlay_values.current_votes ? (
+                  <p className="r103-votes">
+                    현재 회신 ·{' '}
+                    {Object.entries(current.overlay_values.current_votes)
+                      .map(([house, vote]) => house + '호 ' + String(vote))
+                      .join(' / ')}
+                  </p>
+                ) : null}
+                {entry && <p>{entry.paragraphs[0]}</p>}
+                <GameButton onClick={() => onInspect(current.evidence_id)}>자세히 보기</GameButton>
+              </article>
+            </>
           )}
-          {evidence.map((item) => (
-            <details key={item.evidence_id}>
-              <summary>
-                <ChevronRight size={16} />
-                {item.acquired_game_time} · {item.title}
-              </summary>
-              <p className="r103-record-text">{String(item.snapshot.text ?? '')}</p>
-              {item.overlay_values.current_votes ? (
-                <p className="r103-votes">
-                  현재 회신 ·{' '}
-                  {Object.entries(item.overlay_values.current_votes)
-                    .map(([house, vote]) => house + '호 ' + String(vote))
-                    .join(' / ')}
-                </p>
-              ) : null}
-              <GameButton onClick={() => onInspect(item.evidence_id)}>자세히 보기</GameButton>
-            </details>
-          ))}
         </div>
       )}
       {tab === 'dialogues' && (

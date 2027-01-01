@@ -64,7 +64,7 @@ export function TitlePage() {
 
   return (
     <main className="r103-game-viewport">
-      <div className="r103-game-stage">
+      <div className="r103-game-stage r103-title-stage">
         <SceneBackground assetId={TITLE_ASSET_ID} />
 
         <div className="r103-title-gradient" />
@@ -78,7 +78,11 @@ export function TitlePage() {
             안내드립니다
           </h1>
 
-          <p className="r103-title-subtitle">서림아파트 103동</p>
+          <p className="r103-title-subtitle">
+            입주민 명단에 없는 사람은
+            <br />
+            이곳에 거주한 적이 없습니다.
+          </p>
 
           <nav className="r103-title-menu" aria-label="시작 메뉴">
             <GameButton
@@ -110,9 +114,9 @@ export function TitlePage() {
         </div>
 
         <footer className="r103-title-footer">
-          <p>본 게임의 저장 기록은 입주 사실을 증명하지 않습니다.</p>
+          <p>BUILD 0.2 / RESIDENT RECORD SYSTEM</p>
 
-          <span>VERSION 0.1.0</span>
+          <span>서림아파트 103동</span>
         </footer>
       </div>
 
@@ -127,7 +131,7 @@ export function TitlePage() {
             }
           }}
         >
-          <p>서림아파트 103동 204호에 오신 것을 환영합니다.</p>
+          <p>서림아파트 103동 · 204호</p>
 
           <GameInput
             label="입주민 이름"
@@ -140,7 +144,7 @@ export function TitlePage() {
             hint="가상의 이름을 입력해 주세요."
           />
 
-          <p className="r103-title-hint">이름을 입력하지 않으면 204호 입주민으로 등록됩니다.</p>
+          <p className="r103-title-hint">비워 두면 ‘204호 입주민’으로 기록됩니다.</p>
 
           {createGame.isError && (
             <p role="alert" className="r103-field-error">

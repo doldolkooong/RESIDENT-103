@@ -6,6 +6,7 @@ import { useGameStore } from '@/stores/gameStore';
 type Overlay = ReturnType<typeof useGameStore.getState>['overlay'];
 
 interface GameHudProps {
+  objective?: string;
   chapterId: string;
   chapterTitle: string;
   gameTime: string;
@@ -50,7 +51,13 @@ const menu = [
   Icon: typeof BookOpen;
 }[];
 
-export function GameHud({ chapterId, chapterTitle, gameTime, locationName }: GameHudProps) {
+export function GameHud({
+  objective,
+  chapterId,
+  chapterTitle,
+  gameTime,
+  locationName,
+}: GameHudProps) {
   const overlay = useGameStore((state) => state.overlay);
 
   const setOverlay = useGameStore((state) => state.setOverlay);
@@ -62,12 +69,19 @@ export function GameHud({ chapterId, chapterTitle, gameTime, locationName }: Gam
           <span className="r103-hud-label">CHAPTER {chapterId.replace('CH', '')}</span>
 
           <h1 className="r103-hud-chapter">{chapterTitle}</h1>
+          <span className="r103-hud-place">103동 · {locationName}</span>
+          {objective && (
+            <div className="r103-objective">
+              <small>목표</small>
+              {objective}
+            </div>
+          )}
         </div>
 
         <div className="r103-hud-panel r103-hud-clock">
           <time className="r103-hud-time">{gameTime}</time>
 
-          <span className="r103-hud-location">103동 · {locationName}</span>
+          <span className="r103-hud-location">늦장마 / PM</span>
         </div>
       </header>
 
