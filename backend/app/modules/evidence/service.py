@@ -4,6 +4,7 @@ from dataclasses import replace
 from app.engine import rules
 from app.engine.content import catalog
 from app.engine.world import World
+from app.modules.evidence.story import story
 
 VOTES = {"PENDING": "미정", "SIGNED": "동의", "REFUSED": "거부", "WITHDRAWN": "철회"}
 
@@ -51,4 +52,5 @@ def evidence_view(world: World):
             overlay["current_votes"] = {
                 house: VOTES[vote] for house, vote in zip(rules.HOUSEHOLDS, world.state.votes)
             }
-        yield {**item, "overlay_values": overlay}
+        snapshot = {**item["snapshot"], "story": story(key, world.evidence)}
+        yield {**item, "snapshot": snapshot, "overlay_values": overlay}
